@@ -297,11 +297,11 @@
    "real": true,
    "title": "5-Star Reviews: Brooklyn N. + 3 more",
    "slides": [
-    "img/mon-t4v2-1.jpg",
-    "img/mon-t4v2-2.jpg",
-    "img/mon-t4v2-3.jpg",
-    "img/mon-t4v2-4.jpg",
-    "img/mon-t4v2-5.jpg"
+    "img/mon-t4v3-1.jpg",
+    "img/mon-t4v3-2.jpg",
+    "img/mon-t4v3-3.jpg",
+    "img/mon-t4v3-4.jpg",
+    "img/mon-t4v3-5.jpg"
    ],
    "caption": {
     "ig": "Four more 5-star reviews from our Kalidy Kia family! ⭐⭐⭐⭐⭐ Swipe to read what they said.\n\nThank you Brooklyn N., Kaylene U., Jekeva C. and Robin C. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #CustomerReview #5StarReview",
@@ -340,6 +340,24 @@
      },
      "note": "Now a carousel: cover slide plus four 5-star reviews (Brooklyn N., Kaylene U., Jekeva C., Robin C.)",
      "at": "2026-12-21T15:50:00-06:00"
+    },
+    {
+     "v": 3,
+     "folder": "2026-12-21_TYPE-04_Review-BrooklynN_v3",
+     "slides": [
+      "img/mon-t4v3-1.jpg",
+      "img/mon-t4v3-2.jpg",
+      "img/mon-t4v3-3.jpg",
+      "img/mon-t4v3-4.jpg",
+      "img/mon-t4v3-5.jpg"
+     ],
+     "slides_n": 5,
+     "caption": {
+      "ig": "Four more 5-star reviews from our Kalidy Kia family! ⭐⭐⭐⭐⭐ Swipe to read what they said.\n\nThank you Brooklyn N., Kaylene U., Jekeva C. and Robin C. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #CustomerReview #5StarReview",
+      "fb": "Four more 5-star reviews from our Kalidy Kia family! ⭐⭐⭐⭐⭐ Swipe to read what they said.\n\nThank you Brooklyn N., Kaylene U., Jekeva C. and Robin C. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Removed the \"Review 1 of 4\" labels; each slide now just says Customer Review",
+     "at": "2026-12-21T15:52:00-06:00"
     }
    ]
   },
