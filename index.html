@@ -273,6 +273,8 @@ dialog::backdrop{background:#0b131bb3}
     <div class="cmts" id="pvCmts"></div>
    </div>
    <form class="compose" id="compose">
+    <label for="myName" class="muted" style="font-size:13px">Your name</label>
+    <input id="myName" autocomplete="name" placeholder="So the team knows who commented" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;width:100%;box-sizing:border-box">
     <label for="cmtText" class="muted" style="font-size:13px">Add a comment</label>
     <textarea id="cmtText" placeholder="What should change, or what's your take?"></textarea>
     <div class="row"><div class="seg" role="group" aria-label="Comment type"><button type="button" id="kFb" aria-pressed="true">Change request</button><button type="button" id="kDs" aria-pressed="false">Discussion</button></div><button class="btn primary" type="submit">Post comment</button></div>
@@ -285,6 +287,12 @@ dialog::backdrop{background:#0b131bb3}
 <script>
 {
 const $=id=>document.getElementById(id);
+/* Shared saving for the GitHub copy: fill these two values from Supabase (Project Settings > API). The anon key is meant to be public. Never put the service_role key here. */
+const SB={url:'',key:''};
+function supa(){if(!SB.url||!SB.key)return null;const H={apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'};const subs={};
+ const pull=async t=>{const r=await fetch(`${SB.url}/rest/v1/${t}?select=id,data`,{headers:H,cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();(subs[t]||[]).forEach(f=>f({docs:rows.map(x=>({id:x.id,data:()=>x.data}))}))};
+ return{doc(p){const[t,id]=p.split('/');return{async set(d){const r=await fetch(`${SB.url}/rest/v1/${t}`,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,data:d})});if(!r.ok)throw new Error(r.status);pull(t).catch(()=>{})}}},
+  collection(t){return{onSnapshot(cb,err){(subs[t]=subs[t]||[]).push(cb);const go=()=>pull(t).catch(e=>err&&err(e));go();setInterval(go,8000)}}}}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={pending:'Pending Review',approved:'Approved',posted:'Posted',revisions:'Needs Changes',denied:'Denied / Not Posted'};
 const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisions:'var(--warn)',denied:'var(--bad)'};
@@ -299,7 +307,7 @@ const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolv
 const dayOf=k=>data.days.find(d=>d.key===k);
 const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
 const todayKey='mon';
-function nm(id){return id?(names[id]||'A teammate'):'Someone'}
+function nm(id){return id?(names[id]||id):'Someone'}
 function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
 
@@ -415,7 +423,7 @@ function drawCmts(){
  $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b> moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}</div>`:
  `<div class="cmt ${c.kind==='feedback'?'fbk':''} ${c.resolved?'done':''}"><div class="who"><span><b>${esc(nm(c.by))}</b> · ${c.kind==='feedback'?'Change request':'Discussion'}${c.resolved?' · addressed':''}</span><span>${esc(ago(c.at))}</span></div><p>${esc(c.text)}</p>
  ${c.kind==='feedback'&&!c.resolved?`<div class="addr"><button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px" data-resolve="${esc(c.id)}">Mark addressed</button></div>`:''}</div>`).join(''):'<p class="empty" style="margin:0">No comments yet.</p>';
- $('dbState').textContent=db?'Comments and status changes are saved and visible to everyone with this page.':'Saving is unavailable in this view, so comments stay on this screen only.';
+ $('dbState').textContent=db?'Comments and status changes save for everyone with this link. Updates show within about 10 seconds.':'Saving is unavailable in this view, so comments stay on this screen only.';
 }
 function go(i){const n=open.slides_n;slideI=Math.max(0,Math.min(n-1,i));$('slides').children[slideI]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
 $('prev').addEventListener('click',()=>go(slideI-1));$('next').addEventListener('click',()=>go(slideI+1));
@@ -430,28 +438,30 @@ $('copyCap').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 $('kFb').addEventListener('click',()=>{kind='feedback';$('kFb').setAttribute('aria-pressed','true');$('kDs').setAttribute('aria-pressed','false')});
 $('kDs').addEventListener('click',()=>{kind='discussion';$('kDs').setAttribute('aria-pressed','true');$('kFb').setAttribute('aria-pressed','false')});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function needName(){me=($('myName').value||'').trim();if(!me){toast('Add your name first so the team knows who it was.');$('myName').focus();return true}try{localStorage.setItem('kkName',me)}catch(e){}return false}
 async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;
  if(db){try{await db.doc('comments/'+c.id).set(c)}catch(e){toast('That didn\'t save: you may only have view access.');return false}}else{comments.push(c);drawCmts();render()}return true}
-$('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
+$('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;if(needName())return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
  const rec={status:to,by:me,at:new Date().toISOString()};
  if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save: you may only have view access.');b.disabled=false;return}}else{status[open.id]=rec}
  await addComment({post:open.id,kind:'status',from,to});
  if(!db){drawPost();render()}toast(ST[to]);
 });
-$('pvCmts').addEventListener('click',async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const c=comments.find(x=>x.id===b.dataset.resolve);if(!c)return;
+$('pvCmts').addEventListener('click',async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const c=comments.find(x=>x.id===b.dataset.resolve);if(!c||needName())return;
  const u={...c,resolved:true,resolvedBy:me,resolvedAt:new Date().toISOString()};
  if(db){try{await db.doc('comments/'+c.id).set(u)}catch(err){toast('That didn\'t save.')}}else{Object.assign(c,u);drawCmts();render()}});
-$('compose').addEventListener('submit',async e=>{e.preventDefault();const t=$('cmtText').value.trim();if(!t||!open)return;
+$('compose').addEventListener('submit',async e=>{e.preventDefault();const t=$('cmtText').value.trim();if(!t||!open||needName())return;
  if(await addComment({post:open.id,kind,text:t,resolved:false}))$('cmtText').value='';});
 
 /* load */
 Promise.all([fetch('posts.json').then(r=>r.json()),fetch('log.json').then(r=>r.json())]).then(([d,l])=>{data=d;log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'});
 view();
 (async()=>{
- try{user=await window.claude?.use?.('user')}catch(e){}
+ 
  if(user){try{me=await user.id()}catch(e){}}
  const fillNames=async()=>{if(!user)return;const ids=[...new Set([...comments.map(c=>c.by),...comments.map(c=>c.resolvedBy),...Object.values(status).map(s=>s.by),me].filter(Boolean))];try{const ps=await user.profiles(ids);for(const i of ids)names[i]=ps[i]?.name||names[i]||''}catch(e){}if(me)$('whoami').textContent=names[me]?'Signed in as '+names[me]:'';};
- try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ try{$('myName').value=localStorage.getItem('kkName')||''}catch(e){}me=$('myName').value.trim()||null;
+ db=supa();
  if(!db){$('pvNotice').hidden=false;if(open)drawCmts();return}
  const t=setTimeout(()=>toast('Still connecting to saved reviews…'),10000);
  db.collection('posts').onSnapshot(s=>{clearTimeout(t);status={};s.docs.forEach(d=>status[d.id]=d.data());fillNames().then(()=>{render();if(open)drawPost()})},()=>clearTimeout(t));
