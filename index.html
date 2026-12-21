@@ -288,8 +288,8 @@ dialog::backdrop{background:#0b131bb3}
 {
 const $=id=>document.getElementById(id);
 /* Shared saving for the GitHub copy: fill these two values from Supabase (Project Settings > API). The anon key is meant to be public. Never put the service_role key here. */
-const SB={url:'',key:''};
-function supa(){if(!SB.url||!SB.key)return null;const H={apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'};const subs={};
+const SB={url:'https://tselmkzuwacnkrtwvqcp.supabase.co',key:'sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1'};
+function supa(){if(!SB.url||!SB.key)return null;const H={apikey:SB.key,'Content-Type':'application/json'};const subs={};
  const pull=async t=>{const r=await fetch(`${SB.url}/rest/v1/${t}?select=id,data`,{headers:H,cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();(subs[t]||[]).forEach(f=>f({docs:rows.map(x=>({id:x.id,data:()=>x.data}))}))};
  return{doc(p){const[t,id]=p.split('/');return{async set(d){const r=await fetch(`${SB.url}/rest/v1/${t}`,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,data:d})});if(!r.ok)throw new Error(r.status);pull(t).catch(()=>{})}}},
   collection(t){return{onSnapshot(cb,err){(subs[t]=subs[t]||[]).push(cb);const go=()=>pull(t).catch(e=>err&&err(e));go();setInterval(go,8000)}}}}}
