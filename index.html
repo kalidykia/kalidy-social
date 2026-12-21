@@ -247,6 +247,14 @@ dialog::backdrop{background:#0b131bb3}
 .cmt .addr{margin-top:6px}
 .compose textarea{width:100%;min-height:80px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface);color:var(--ink)}
 .compose .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.vers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.vers .lab{font-size:12.5px;color:var(--muted);margin-right:2px}
+.vers .lab{color:#ffffffa8}
+.vers button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;cursor:pointer}
+.vers button[aria-pressed=true]{background:#fff;color:#0B1A24;border-color:#fff}
+.vnote{font-size:13px;color:#ffffffb8;margin:-4px 0 10px}.vnote b{color:#fff}
+.vtag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--muted)}
+.card .vb{position:absolute;top:8px;left:8px;background:#000000b0;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{border:0;background:none;padding:6px 12px;min-height:38px;cursor:pointer;font-size:13.5px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
@@ -255,6 +263,7 @@ dialog::backdrop{background:#0b131bb3}
 <dialog id="pv" aria-label="Post review">
  <div class="pv">
   <div class="pv-l">
+   <div class="vers" id="pvVers"></div><div class="vnote" id="pvVnote"></div>
    <div class="slides" id="slides" tabindex="0" aria-label="Slides"></div>
    <div class="snav"><button id="prev" aria-label="Previous slide">‹</button><div><div id="scount" style="text-align:center;font-size:13px;margin-bottom:6px"></div><div class="dots" id="dots"></div></div><button id="next" aria-label="Next slide">›</button></div>
   </div>
@@ -299,9 +308,12 @@ const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisio
 const OLD={gm:'pending',saved:'pending',scheduled:'approved',published:'posted',missed:'denied'}; // statuses saved by the first version
 const TYPES={1:'Inventory slideshow',2:'Vehicle highlight',3:'Sold / deliveries',4:'Five-star review'};
 const BTN=[['Approve','approved','primary'],['Mark posted','posted',''],['Needs changes','revisions',''],['Deny / not posted','denied','danger'],['Back to pending','pending','']];
-let data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=null,me=null,names={},open=null,slideI=0,capTab='ig',kind='feedback';
+let ver=1,data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=null,me=null,names={},open=null,slideI=0,capTab='ig',kind='feedback';
 
-const stOf=p=>{if(p.waiting&&!status[p.id])return 'waiting';const s=status[p.id]?.status||'pending';return OLD[s]||s};
+const latest=p=>p.versions?.length?p.versions[p.versions.length-1].v:1;
+const vObj=(p,v)=>{const vs=p.versions;if(!vs?.length)return p;return vs.find(x=>x.v===v)||vs[vs.length-1]};
+const stOf=p=>{if(p.waiting&&!status[p.id])return 'waiting';const r=status[p.id];let s=OLD[r?.status]||r?.status||'pending';
+ if(r&&(r.v||1)<latest(p)&&(s==='revisions'||s==='approved'))s='pending';return s};
 const chip=s=>{s=OLD[s]||s;return `<span class="chip s-${s}">${s==='waiting'?'Not generated yet':ST[s]}</span>`};
 const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolved).length;
 const dayOf=k=>data.days.find(d=>d.key===k);
@@ -311,17 +323,18 @@ function nm(id){return id?(names[id]||id):'Someone'}
 function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
 
-function visual(p,i=0,big=false){
+function visual(p,i=0,big=false,v){
+ const o=vObj(p,v);if(p.real&&o.slides?.[i])return `<img src="${esc(o.slides[i])}" alt="${esc(p.title)} V${o.v||1} slide ${i+1}" loading="lazy">`;
  if(p.real&&p.slides?.[i])return `<img src="${esc(p.slides[i])}" alt="${esc(p.title)} slide ${i+1}" loading="lazy">`;
  return `<div class="ph t${p.type}"><em>${p.waiting?'Waiting on photos':'Placeholder'}</em><b>${esc(p.theme)}</b><span>Type ${p.type}: ${TYPES[p.type]}${big?` · slide ${i+1} of ${p.slides_n}`:''}</span></div>`;
 }
 function card(p){
  const s=stOf(p),f=fbOpen(p);
- return `<button class="card" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.slides_n>1?`<span class="badge">${p.slides_n} slides</span>`:''}</div>
+ return `<button class="card" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
  <div class="body"><div class="row"><span class="meta">${esc(p.time)} · Type ${p.type}</span>${chip(s)}</div>
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
  <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>
- ${p.real?`<div class="cap">${esc(p.caption.ig)}</div>`:''}
+ ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
  ${f?`<div class="fb">${f} open feedback</div>`:''}</div></button>`;
 }
 function counts(ps){const c={};ps.forEach(p=>{const s=stOf(p);c[s]=(c[s]||0)+1});return c}
@@ -398,10 +411,13 @@ $('logToggle').addEventListener('click',e=>{const b=$('logBody');b.hidden=!b.hid
 document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){e.preventDefault();openPost(b.dataset.post)}});
 
 /* post review */
-function openPost(id){open=data.posts.find(p=>p.id===id);if(!open)return;slideI=0;capTab='ig';drawPost();if(!$('pv').open)$('pv').showModal();$('slides').scrollTo({left:0})}
+function openPost(id){open=data.posts.find(p=>p.id===id);if(!open)return;slideI=0;ver=latest(open);capTab='ig';drawPost();if(!$('pv').open)$('pv').showModal();$('slides').scrollTo({left:0})}
 function drawPost(){
- const p=open,s=stOf(p),n=p.slides_n;
- $('slides').innerHTML=Array.from({length:n},(_,i)=>`<div class="slide">${visual(p,i,true)}</div>`).join('');
+ const p=open,s=stOf(p),o=vObj(p,ver),n=o.slides_n||p.slides_n,L=latest(p);
+ const vs=p.versions||[];
+ $('pvVers').innerHTML=p.real?`<span class="lab">Version</span>`+(vs.length?vs:[{v:1}]).map(x=>`<button data-v="${x.v}" aria-pressed="${x.v===o.v||(!o.v&&x.v===1)}">V${x.v}${x.v===L?' · latest':''}</button>`).join(''):'';
+ $('pvVnote').innerHTML=p.real&&o.note?`<b>V${o.v}:</b> ${esc(o.note)}${o.at?` · ${esc(new Date(o.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}`:''}${o.v!==L?' · <b>older version</b>, view only':''}`:'';
+ $('slides').innerHTML=Array.from({length:n},(_,i)=>`<div class="slide">${visual(p,i,true,ver)}</div>`).join('');
  $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
  $('scount').textContent=n>1?`Slide ${slideI+1} of ${n}`:'Single image';
  $('prev').hidden=$('next').hidden=n<2;
@@ -409,27 +425,29 @@ function drawPost(){
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
  $('pvNote').innerHTML=p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'';
- $('pvStatus').innerHTML=chip(s)+(status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
- $('pvActions').innerHTML=s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
+ const r=status[p.id],stale=r&&(r.v||1)<L&&s==='pending'&&(OLD[r.status]||r.status)!=='pending';
+ $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
+ $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
   BTN.filter(b=>b[1]!==s).map(([l,to,st])=>`<button class="btn ${st}" data-to="${to}">${esc(l)}</button>`).join('')+(db?'':' <span class="muted" style="font-size:12.5px;align-self:center">Saving is unavailable here, so changes won\'t stick.</span>');
  drawCap();drawCmts();
 }
 function drawCap(){
  $('tabIg').setAttribute('aria-selected',capTab==='ig');$('tabFb').setAttribute('aria-selected',capTab==='fb');
- $('pvCap').textContent=open.real?open.caption[capTab]:'The caption is written when the system generates this post.';
+ $('pvCap').textContent=open.real?(vObj(open,ver).caption||open.caption)[capTab]:'The caption is written when the system generates this post.';
 }
 function drawCmts(){
  const list=comments.filter(c=>c.post===open.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
- $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b> moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}</div>`:
- `<div class="cmt ${c.kind==='feedback'?'fbk':''} ${c.resolved?'done':''}"><div class="who"><span><b>${esc(nm(c.by))}</b> · ${c.kind==='feedback'?'Change request':'Discussion'}${c.resolved?' · addressed':''}</span><span>${esc(ago(c.at))}</span></div><p>${esc(c.text)}</p>
+ $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}</div>`:
+ `<div class="cmt ${c.kind==='feedback'?'fbk':''} ${c.resolved?'done':''}"><div class="who"><span><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} · ${c.kind==='feedback'?'Change request':'Discussion'}${c.resolved?' · addressed':''}</span><span>${esc(ago(c.at))}</span></div><p>${esc(c.text)}</p>
  ${c.kind==='feedback'&&!c.resolved?`<div class="addr"><button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px" data-resolve="${esc(c.id)}">Mark addressed</button></div>`:''}</div>`).join(''):'<p class="empty" style="margin:0">No comments yet.</p>';
  $('dbState').textContent=db?'Comments and status changes save for everyone with this link. Updates show within about 10 seconds.':'Saving is unavailable in this view, so comments stay on this screen only.';
 }
-function go(i){const n=open.slides_n;slideI=Math.max(0,Math.min(n-1,i));$('slides').children[slideI]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+function go(i){const n=(vObj(open,ver).slides_n||open.slides_n);slideI=Math.max(0,Math.min(n-1,i));$('slides').children[slideI]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
 $('prev').addEventListener('click',()=>go(slideI-1));$('next').addEventListener('click',()=>go(slideI+1));
 $('dots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
-$('slides').addEventListener('scroll',()=>{const el=$('slides'),i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slideI){slideI=i;$('scount').textContent=`Slide ${i+1} of ${open.slides_n}`;$('dots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}},{passive:true});
+$('slides').addEventListener('scroll',()=>{const el=$('slides'),i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slideI){slideI=i;$('scount').textContent=`Slide ${i+1} of ${(vObj(open,ver).slides_n||open.slides_n)}`;$('dots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}},{passive:true});
 $('pv').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')go(slideI-1);if(e.key==='ArrowRight')go(slideI+1)});
+$('pvVers').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!open)return;ver=+b.dataset.v;slideI=0;drawPost();$('slides').scrollTo({left:0})});
 $('pvClose').addEventListener('click',()=>$('pv').close());
 $('pv').addEventListener('close',()=>{open=null});
 $('pv').addEventListener('click',e=>{if(e.target===$('pv'))$('pv').close()});
@@ -439,10 +457,10 @@ $('kFb').addEventListener('click',()=>{kind='feedback';$('kFb').setAttribute('ar
 $('kDs').addEventListener('click',()=>{kind='discussion';$('kDs').setAttribute('aria-pressed','true');$('kFb').setAttribute('aria-pressed','false')});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function needName(){me=($('myName').value||'').trim();if(!me){toast('Add your name first so the team knows who it was.');$('myName').focus();return true}try{localStorage.setItem('kkName',me)}catch(e){}return false}
-async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;
+async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;if(open?.real&&c.v==null)c.v=ver;
  if(db){try{await db.doc('comments/'+c.id).set(c)}catch(e){toast('That didn\'t save: you may only have view access.');return false}}else{comments.push(c);drawCmts();render()}return true}
 $('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;if(needName())return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
- const rec={status:to,by:me,at:new Date().toISOString()};
+ const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open)};
  if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save: you may only have view access.');b.disabled=false;return}}else{status[open.id]=rec}
  await addComment({post:open.id,kind:'status',from,to});
  if(!db){drawPost();render()}toast(ST[to]);
