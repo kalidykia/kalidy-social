@@ -70,6 +70,8 @@ const gate=async()=>{const{data:{session}}=await SBC.auth.getSession();if(!sessi
 const signedIn=gate();
 $('signOut').addEventListener('click',async e=>{e.preventDefault();await SBC.auth.signOut();top.location.href='/'});
 signedIn.then(ok=>ok&&Promise.all([fetch(BASE+'posts.json',{cache:'no-store'}).then(r=>r.json()),fetch(BASE+'log.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,l])=>{data=abs(d);log=l;view()})""")
+rep("{data=abs(d);log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'});",
+    "{data=abs(d);log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'}));")
 rep("try{$('myName').value=localStorage.getItem('kkName')||''}catch(e){}me=$('myName').value.trim()||null;",
     "if(!(await signedIn))return;$('myName').value=me;$('myName').closest('form').querySelector('label[for=myName]').hidden=true;$('myName').hidden=true;$('whoami').textContent='Signed in as '+me;")
 (root / "cadence.html").write_text(s, encoding="utf-8")
