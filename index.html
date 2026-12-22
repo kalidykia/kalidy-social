@@ -386,8 +386,8 @@ function renderDay(k){
 }
 /* Live analytics: saved by the analytics builder (Composio) into the dashboard database. */
 const AN_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics?id=eq.latest&select=data',AN_KEY='sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1';
-let AN=null,anErr=false,plat='Instagram';
-const PLATS=[['Instagram','Instagram'],['Search','Google Search'],['Facebook','Facebook'],['GBP','Google Business']];
+let AN=null,anErr=false,plat='Facebook';
+const PLATS=[['Facebook','Facebook'],['Instagram','Instagram'],['Search','Google Search'],['GBP','Google Business']];
 const nf=n=>n==null?'–':n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':Math.round(n).toLocaleString();
 const pct=(a,b)=>a==null||!b?null:Math.round((a-b)/b*100);
 const sum=(arr,k)=>arr.reduce((t,x)=>t+(x[k]||0),0);
