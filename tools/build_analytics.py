@@ -60,6 +60,41 @@ instagram = {"username": info.get("username"), "followers": info.get("followers_
              "last7": ig_totals(D(7), today), "prev7": ig_totals(D(14), D(7)),
              "last28": ig_totals(D(28), today), "prev28": ig_totals(D(56), D(28)), "posts": posts}
 
+# Facebook Page (Kalidy Kia)
+PAGE = "294663328040151"
+def fb_daily(since, until):
+    d = call("FACEBOOK_GET_PAGE_INSIGHTS", {"page_id": PAGE, "period": "day", "since": iso(since), "until": iso(until),
+             "metrics": "page_follows,page_daily_follows_unique,page_daily_unfollows_unique,page_media_view,page_total_media_view_unique,page_post_engagements,page_video_views"})
+    names = {"page_follows": "followers", "page_daily_follows_unique": "new_follows", "page_daily_unfollows_unique": "unfollows", "page_media_view": "views",
+             "page_total_media_view_unique": "viewers", "page_post_engagements": "engagements", "page_video_views": "video_views"}
+    out = {}
+    for m in (d.get("data") or []):
+        k = names.get(m.get("name"))
+        if not k: continue
+        for v in m.get("values") or []:
+            day = (dt.datetime.fromisoformat(v["end_time"].replace("+0000", "+00:00")) - dt.timedelta(days=1)).date().isoformat()
+            out.setdefault(day, {"date": day})[k] = v.get("value")
+    return out
+fbd = fb_daily(D(57), today)
+fdaily = [fbd[k] for k in sorted(fbd) if k <= iso(D(1))][-56:]
+fsum = lambda rows, k: sum((r.get(k) or 0) for r in rows)
+def fbtot(rows): return {k: fsum(rows, k) for k in ("views", "engagements", "video_views", "new_follows", "unfollows")} | {"avg_daily_viewers": round(fsum(rows, "viewers") / len(rows)) if rows else None}
+fposts_raw = call("FACEBOOK_GET_PAGE_POSTS", {"page_id": PAGE, "since": iso(D(30)), "limit": 100,
+                  "fields": "id,created_time,message,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0),insights.metric(post_media_view,post_total_media_view_unique)"})
+fposts = []
+for p in fposts_raw.get("data") or []:
+    ins = {}
+    for x in ((p.get("insights") or {}).get("data") or []):
+        v = (x.get("values") or [{}])[0].get("value")
+        if v and not ins.get(x.get("name")): ins[x.get("name")] = v
+    r = ((p.get("reactions") or {}).get("summary") or {}).get("total_count") or 0
+    c = ((p.get("comments") or {}).get("summary") or {}).get("total_count") or 0
+    sh = (p.get("shares") or {}).get("count") or 0
+    fposts.append({"id": p.get("id"), "date": (p.get("created_time") or "")[:10], "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90],
+                   "views": ins.get("post_media_view"), "viewers": ins.get("post_total_media_view_unique"), "reactions": r, "comments": c, "shares": sh, "interactions": r + c + sh})
+facebook = {"page": "Kalidy Kia", "followers": (fdaily[-1].get("followers") if fdaily else None), "daily": fdaily,
+            "last7": fbtot(fdaily[-7:]), "prev7": fbtot(fdaily[-14:-7]), "last28": fbtot(fdaily[-28:]), "prev28": fbtot(fdaily[-56:-28]), "posts": fposts}
+
 # Google Search Console (data runs about 2 days behind)
 end = D(1)
 gd = gsc(["date"], end - dt.timedelta(days=55), end)
@@ -71,11 +106,11 @@ search = {"site": "kalidykia.com",
           "pages": [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"]} for r in gsc(["page"], end - dt.timedelta(days=27), end, 10)]}
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
-       "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "not_connected", "google_business": "csv_pending"},
-       "instagram": instagram, "search": search, "errors": errors}
+       "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
+       "instagram": instagram, "facebook": facebook, "search": search, "errors": errors}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
