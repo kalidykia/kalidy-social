@@ -327,8 +327,11 @@ const isoLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-
 function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
  const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
  data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
-  const st=stOf(p),stay=st==='posted'||st==='denied';const d=stay||p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td;
-  p.day=d.key;p.date=d.date;p.moved=!stay&&p.orig_date<td.date});
+  const st=stOf(p),stay=st==='posted'||st==='denied';
+  /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
+  const when=stay&&status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null;
+  const d=stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
+  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date});
  const hasReal=new Set(data.posts.filter(p=>p.real).map(p=>p.day));data.posts.forEach(p=>{if(!p.real)p.hidden=hasReal.has(p.day)})}
 const shown=()=>data.posts.filter(p=>!p.hidden);
 function nm(id){return id?(names[id]||id):'Someone'}
