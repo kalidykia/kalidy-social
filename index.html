@@ -114,7 +114,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .secthead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 </style>
 <section id="v-overview" hidden>
- <div class="top"><div><h1>Week of December 21</h1><p id="ovSub">Loading the week…</p></div><a class="btn primary" href="#day-mon">Review today's posts</a></div>
+ <div class="top"><div><h1>Week of December 21</h1><p id="ovSub">Loading the week…</p></div><a class="btn primary" id="goToday" href="#day-mon">Review today's posts</a></div>
 
  <div class="secthead" style="margin-top:8px"><h2>Performance</h2><span class="sample">Sample data, not real platform numbers. Live Meta and TikTok numbers connect later.</span></div>
  <div class="plat" id="ovPlat"></div>
@@ -154,7 +154,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
  <div class="top"><div><h1>This week</h1><p>Five posts a day, Monday to Friday. Times are proposed slots. Click a day to review it, or a post to open it.</p></div></div>
  <div class="legend" id="legend"></div>
  <div class="weekgrid" id="weekGrid"></div>
- <p class="muted" style="margin:0;font-size:13px">Monday is a real test run. Tuesday to Friday show the planned mix as placeholders until the system generates them.</p>
+ <p class="muted" style="margin:0;font-size:13px">The 5 test posts show on today until they're approved and posted. The other days show the planned mix as placeholders until the system generates them.</p>
 </section>
 
 <style>
@@ -318,7 +318,16 @@ const chip=s=>{s=OLD[s]||s;return `<span class="chip s-${s}">${s==='waiting'?'No
 const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolved).length;
 const dayOf=k=>data.days.find(d=>d.key===k);
 const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-const todayKey='mon';
+let todayKey='mon';
+/* Test posts roll forward: any real post not yet posted or denied shows on today until it is. Placeholders on that day step aside. */
+const isoLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
+ const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
+ data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
+  const st=stOf(p),stay=st==='posted'||st==='denied';const d=stay||p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td;
+  p.day=d.key;p.date=d.date;p.moved=!stay&&p.orig_date<td.date});
+ const hasReal=new Set(data.posts.filter(p=>p.real).map(p=>p.day));data.posts.forEach(p=>{if(!p.real)p.hidden=hasReal.has(p.day)})}
+const shown=()=>data.posts.filter(p=>!p.hidden);
 function nm(id){return id?(names[id]||id):'Someone'}
 function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
@@ -341,12 +350,12 @@ function counts(ps){const c={};ps.forEach(p=>{const s=stOf(p);c[s]=(c[s]||0)+1})
 function bar(ps){const c=counts(ps),n=ps.length||1;return `<div class="bar">${Object.entries(c).map(([s,v])=>`<span style="width:${v/n*100}%;background:${s==='waiting'?'var(--warn)':SC[s]}" title="${esc(ST[s]||'Not generated yet')}: ${v}"></span>`).join('')}</div>`}
 
 function renderOverview(){
- const ps=data.posts,c=counts(ps);
+ const ps=shown(),c=counts(ps);
  const ok=(c.approved||0)+(c.posted||0);
  $('ovSub').textContent=`${ps.length} posts planned · ${ok} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`;
  $('navWeek').textContent=c.pending||'';
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
- $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key),cc=counts(dp);
+ $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
   return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${bar(dp)}
   <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div></a>`}).join('');
  const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)} ${esc(p.time)} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
@@ -360,15 +369,15 @@ function renderOverview(){
 }
 function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
- $('weekGrid').innerHTML=data.days.map(d=>{const dp=data.posts.filter(p=>p.day===d.key);
+ $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${bar(dp)}
   ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
- const dp=data.posts.filter(p=>p.day===d.key),c=counts(dp);
+ const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(d.key==='mon'?' · real test run':' · placeholders');
+ $('daySub').textContent=`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('');
 }
@@ -397,7 +406,7 @@ function view(){
  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(a.getAttribute('href')==='#overview'&&vv==='overview')?'page':'false'));
  render();
 }
-function render(){
+function render(){place();$('goToday').href='#day-'+todayKey;
  const h=location.hash.slice(1)||'overview';
  if(!data.posts.length)return;
  renderOverview();platBtns($('ovPlat'));kpis($('ovKpis'));
