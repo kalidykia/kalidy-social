@@ -116,7 +116,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 <section id="v-overview" hidden>
  <div class="top"><div><h1>Week of December 21</h1><p id="ovSub">Loading the week…</p></div><a class="btn primary" id="goToday" href="#day-mon">Review today's posts</a></div>
 
- <div class="secthead" style="margin-top:8px"><h2>Performance</h2><span class="sample">Sample data, not real platform numbers. Live Meta and TikTok numbers connect later.</span></div>
+ <div class="secthead" style="margin-top:8px"><h2>Performance</h2><span class="muted" style="font-size:12.5px" id="ovAnNote">Loading live numbers…</span></div>
  <div class="plat" id="ovPlat"></div>
  <div class="kpis" id="ovKpis"></div>
 
@@ -192,13 +192,12 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--muted);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section id="v-analytics" hidden>
- <div class="top"><div><h1>Analytics</h1><p>Meta first (Facebook and Instagram), then TikTok.</p></div></div>
- <p class="sample" style="margin:0">Every number on this page is sample data to show the layout. Instagram is connected through Windsor.ai; live numbers replace these in a later version.</p>
+ <div class="top"><div><h1>Analytics</h1><p id="anNote">Loading live numbers…</p></div></div>
  <div class="plat" id="anPlat"></div>
  <div class="kpis" id="anKpis"></div>
  <div class="grid2">
-  <div class="panel"><h3>Weekly reach by platform</h3><div class="chart" id="anChart"></div><div class="xl" id="anX"></div><div class="key"><span><i style="background:#1877F2"></i>Facebook</span><span><i style="background:#C13584"></i>Instagram</span><span><i style="background:#13202B;outline:1px solid #ffffff40"></i>TikTok</span></div></div>
-  <div class="panel"><h3>Top posts, last 30 days</h3><div class="scroll"><table class="stack"><thead><tr><th>Post</th><th>Platform</th><th>Reach</th><th>Engagement</th></tr></thead><tbody id="anTop"></tbody></table></div></div>
+  <div class="panel"><h3 id="anChartT">Weekly totals</h3><div class="chart" id="anChart"></div><div class="xl" id="anX"></div><p class="muted" style="font-size:12.5px;margin:8px 0 0" id="anChartNote"></p></div>
+  <div class="panel"><h3 id="anTopT">Top posts, last 30 days</h3><div class="scroll"><table class="stack"><thead id="anTopH"></thead><tbody id="anTop"></tbody></table></div></div>
  </div>
 </section>
 
@@ -381,24 +380,49 @@ function renderDay(k){
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('');
 }
-const SAMPLE={
- all:{k:[['Reach','48.2K','+12% vs last week','up'],['Impressions','131K','+9%','up'],['Engagement','3,940','+6%','up'],['Followers gained','+212','+31 vs last week','up'],['Video views','22.6K','-4%','down']]},
- Facebook:{k:[['Reach','21.4K','+8%','up'],['Impressions','58.9K','+5%','up'],['Engagement','1,480','+3%','up'],['Followers gained','+64','','up'],['Video views','6.1K','-9%','down']]},
- Instagram:{k:[['Reach','19.7K','+15%','up'],['Impressions','52.3K','+12%','up'],['Engagement','1,910','+10%','up'],['Followers gained','+118','','up'],['Video views','9.8K','+2%','up']]},
- TikTok:{k:[['Reach','7.1K','+21%','up'],['Impressions','19.8K','+14%','up'],['Engagement','550','+4%','up'],['Followers gained','+30','','up'],['Video views','6.7K','-6%','down']]}};
-const WEEKS=['Nov 2','Nov 9','Nov 16','Nov 23','Nov 30','Dec 7','Dec 14','Dec 21'];
-const SERIES=[[15.2,16.8,15.9,18.4,19.1,17.6,19.8,21.4],[12.1,13.0,14.6,13.9,15.8,16.2,17.1,19.7],[3.2,3.9,4.1,5.0,4.6,5.5,5.9,7.1]];
-const TOP=[['Sample vehicle highlight','Instagram','8,920','612'],['Sample event promo','Facebook','7,410','498'],['Sample customer review','Instagram','6,880','455'],['Sample inventory slideshow','Facebook','5,230','301'],['Sample short video','TikTok','4,970','288']];
-let plat='all';
-function kpis(el){el.innerHTML=SAMPLE[plat].k.map(([l,v,c,u])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span><span class="ctx ${u}">${c||'&nbsp;'}</span></div>`).join('')}
-function platBtns(el,after){el.innerHTML=['all','Facebook','Instagram','TikTok'].map(p=>`<button aria-pressed="${p===plat}" data-plat="${p}">${p==='all'?'All platforms':p}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-plat]');if(b){plat=b.dataset.plat;render()}}}
+/* Live analytics: saved by the analytics builder (Composio) into the dashboard database. */
+const AN_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics?id=eq.latest&select=data',AN_KEY='sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1';
+let AN=null,anErr=false,plat='Instagram';
+const PLATS=[['Instagram','Instagram'],['Search','Google Search'],['Facebook','Facebook'],['GBP','Google Business']];
+const nf=n=>n==null?'–':n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':Math.round(n).toLocaleString();
+const pct=(a,b)=>a==null||!b?null:Math.round((a-b)/b*100);
+const sum=(arr,k)=>arr.reduce((t,x)=>t+(x[k]||0),0);
+function tile(l,v,cur,prev,lowerBetter,ctxText){const p=pct(cur,prev);const good=p==null?'':((p>=0)!==!!lowerBetter?'up':'down');
+ const c=ctxText??(p==null?'':`${p>0?'+':''}${p}% vs previous`);return `<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span><span class="ctx ${good}">${c||'&nbsp;'}</span></div>`}
+function igDays(n,off=0){const d=AN.instagram.daily;return d.slice(Math.max(0,d.length-n-off),d.length-off)}
+function kpis(el){
+ if(!AN){el.innerHTML=`<div class="kpi"><span class="lab">${anErr?'Live numbers could not be loaded':'Loading'}</span><span class="val">–</span><span class="ctx">${anErr?'Reload the page to try again.':'&nbsp;'}</span></div>`;return}
+ if(plat==='Instagram'){const i=AN.instagram,l=i.last7||{},p=i.prev7||{},a=igDays(7),b=igDays(7,7);
+  el.innerHTML=tile('Views (7 days)',nf(l.views),l.views,p.views)+tile('Avg daily reach',nf(sum(a,'reach')/(a.length||1)),sum(a,'reach'),sum(b,'reach'))+tile('Accounts engaged',nf(l.accounts_engaged),l.accounts_engaged,p.accounts_engaged)
+  +tile('Interactions',nf(l.total_interactions),l.total_interactions,p.total_interactions)+tile('Profile visits',nf(l.profile_views),l.profile_views,p.profile_views)
+  +tile('Followers',nf(i.followers),null,null,false,`+${sum(a,'new_followers')} new this week`);return}
+ if(plat==='Search'){const l=AN.search.last28,p=AN.search.prev28;
+  el.innerHTML=tile('Clicks (28 days)',nf(l.clicks),l.clicks,p.clicks)+tile('Impressions',nf(l.impressions),l.impressions,p.impressions)
+  +tile('Click-through rate',(l.ctr*100).toFixed(1)+'%',l.ctr,p.ctr)+tile('Avg position',l.position??'–',l.position,p.position,true,p.position?`${(l.position-p.position)>0?'+':''}${(l.position-p.position).toFixed(1)} vs previous (lower is better)`:'');return}
+ if(plat==='Facebook'){el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Facebook</span><span class="val" style="font-size:22px">Not connected yet</span><span class="ctx">Connect the Kalidy Kia Page in Composio and Facebook numbers show up here automatically.</span></div>`;return}
+ el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Google Business Profile</span><span class="val" style="font-size:22px">Waiting for the monthly export</span><span class="ctx">Drop the Performance CSV from your Business Profile into 04 - Incoming Assets\\Google Business.</span></div>`}
+function platBtns(el){el.innerHTML=PLATS.map(([k,n])=>`<button aria-pressed="${k===plat}" data-plat="${k}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-plat]');if(b){plat=b.dataset.plat;render()}}}
+function anNote(){if(!AN)return anErr?'Live numbers could not be loaded.':'Loading live numbers…';
+ const t=new Date(AN.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ return plat==='Instagram'?`@${AN.instagram.username} · last 7 days vs the 7 before · updated ${t}`:plat==='Search'?`kalidykia.com in Google Search · last 28 days vs the 28 before · Google's data runs about 2 days behind · updated ${t}`:`Updated ${t}`}
+function weeks(rows,key){const out=[];for(let i=rows.length;i>0;i-=7){const w=rows.slice(Math.max(0,i-7),i);out.unshift({label:new Date(w[0].date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),v:sum(w,key)})}return out.slice(-8)}
 function renderAnalytics(){
- platBtns($('anPlat'));kpis($('anKpis'));
- const mx=Math.max(...SERIES.flat()),cols=['#1877F2','#C13584','#13202B'],show=plat==='all'?[0,1,2]:[['Facebook','Instagram','TikTok'].indexOf(plat)];
- $('anChart').innerHTML=WEEKS.map((w,i)=>`<div class="col">${show.map(s=>`<span style="height:${SERIES[s][i]/mx*100}%;background:${cols[s]}" title="${w}: ${SERIES[s][i]}K"></span>`).join('')}</div>`).join('');
- $('anX').innerHTML=WEEKS.map(w=>`<span>${w}</span>`).join('');
- $('anTop').innerHTML=TOP.filter(t=>plat==='all'||t[1]===plat).map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td class="n">${t[2]}</td><td class="n">${t[3]}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No sample posts for this platform.</td></tr>';
+ platBtns($('anPlat'));kpis($('anKpis'));$('anNote').textContent=anNote();
+ const ch=$('anChart'),x=$('anX'),th=$('anTopH'),tb=$('anTop');
+ if(!AN||plat==='Facebook'||plat==='GBP'){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
+ const ig=plat==='Instagram',W=ig?weeks(AN.instagram.daily,'reach'):weeks(AN.search.daily,'clicks'),mx=Math.max(...W.map(w=>w.v),1),col=ig?'#C13584':'#1A73E8';
+ $('anChartT').textContent=ig?'Instagram reach by week':'Website clicks from Google by week';
+ ch.innerHTML=W.map(w=>`<div class="col"><span style="height:${w.v/mx*100}%;background:${col}" title="Week of ${w.label}: ${w.v.toLocaleString()}"></span></div>`).join('');
+ x.innerHTML=W.map(w=>`<span>${w.label}</span>`).join('');
+ $('anChartNote').textContent=ig?'Daily reach added up for each week (a person reached on two days counts twice).':'Clicks from Google Search results to kalidykia.com.';
+ if(ig){$('anTopT').textContent='Instagram posts, last 30 days';th.innerHTML='<tr><th>Post</th><th>Type</th><th>Views</th><th>Reach</th><th>Interactions</th></tr>';
+  const ps=[...AN.instagram.posts].sort((a,b)=>(b.views||0)-(a.views||0));
+  tb.innerHTML=ps.map(p=>`<tr><td><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.caption||'(no caption)')}</a><div class="muted" style="font-size:12px">${esc(new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></td><td>${esc(p.type)}</td><td class="n">${nf(p.views)}</td><td class="n">${nf(p.reach)}</td><td class="n">${nf(p.interactions)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No posts in the last 30 days.</td></tr>'}
+ else{$('anTopT').textContent='Top Google searches, last 28 days';th.innerHTML='<tr><th>Search</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr>';
+  tb.innerHTML=AN.search.queries.map(q=>`<tr><td>${esc(q.query)}</td><td class="n">${nf(q.clicks)}</td><td class="n">${nf(q.impressions)}</td><td class="n">${q.position}</td></tr>`).join('')}
 }
+function loadAnalytics(){fetch(AN_URL,{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AN=j[0]?.data||null;anErr=!AN;render()}).catch(()=>{anErr=true;render()})}
+loadAnalytics();setInterval(loadAnalytics,15*60*1000);
 function view(){
  const h=location.hash.slice(1)||'overview',v=h.startsWith('day-')?'day':h;
  const known=['overview','week','day','analytics','log'];const vv=known.includes(v)?v:'overview';
@@ -409,7 +433,7 @@ function view(){
 function render(){place();$('goToday').href='#day-'+todayKey;
  const h=location.hash.slice(1)||'overview';
  if(!data.posts.length)return;
- renderOverview();platBtns($('ovPlat'));kpis($('ovKpis'));
+ renderOverview();platBtns($('ovPlat'));kpis($('ovKpis'));$('ovAnNote').textContent=anNote();
  if(h==='week')renderWeek();
  if(h.startsWith('day-'))renderDay(h.slice(4));
  if(h==='analytics')renderAnalytics();
