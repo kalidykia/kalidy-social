@@ -403,22 +403,28 @@ function kpis(el){
  if(plat==='Search'){const l=AN.search.last28,p=AN.search.prev28;
   el.innerHTML=tile('Clicks (28 days)',nf(l.clicks),l.clicks,p.clicks)+tile('Impressions',nf(l.impressions),l.impressions,p.impressions)
   +tile('Click-through rate',(l.ctr*100).toFixed(1)+'%',l.ctr,p.ctr)+tile('Avg position',l.position??'–',l.position,p.position,true,p.position?`${(l.position-p.position)>0?'+':''}${(l.position-p.position).toFixed(1)} vs previous (lower is better)`:'');return}
- if(plat==='Facebook'){el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Facebook</span><span class="val" style="font-size:22px">Not connected yet</span><span class="ctx">Connect the Kalidy Kia Page in Composio and Facebook numbers show up here automatically.</span></div>`;return}
+ if(plat==='Facebook'){const f=AN.facebook;if(!f){el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Facebook</span><span class="val" style="font-size:22px">Connected, waiting for the next refresh</span><span class="ctx">Numbers appear after the next scheduled refresh.</span></div>`;return}
+  const l=f.last7||{},p=f.prev7||{};
+  el.innerHTML=tile('Views (7 days)',nf(l.views),l.views,p.views)+tile('Avg daily viewers',nf(l.avg_daily_viewers),l.avg_daily_viewers,p.avg_daily_viewers)+tile('Engagements',nf(l.engagements),l.engagements,p.engagements)
+  +tile('Video views',nf(l.video_views),l.video_views,p.video_views)+tile('Followers',nf(f.followers),null,null,false,`+${l.new_follows||0} new, −${l.unfollows||0} lost this week`);return}
  el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Google Business Profile</span><span class="val" style="font-size:22px">Waiting for the monthly export</span><span class="ctx">Drop the Performance CSV from your Business Profile into 04 - Incoming Assets\\Google Business.</span></div>`}
 function platBtns(el){el.innerHTML=PLATS.map(([k,n])=>`<button aria-pressed="${k===plat}" data-plat="${k}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-plat]');if(b){plat=b.dataset.plat;render()}}}
 function anNote(){if(!AN)return anErr?'Live numbers could not be loaded.':'Loading live numbers…';
  const t=new Date(AN.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
- return plat==='Instagram'?`@${AN.instagram.username} · last 7 days vs the 7 before · updated ${t}`:plat==='Search'?`kalidykia.com in Google Search · last 28 days vs the 28 before · Google's data runs about 2 days behind · updated ${t}`:`Updated ${t}`}
+ return plat==='Facebook'?`Kalidy Kia Page · last 7 days vs the 7 before · updated ${t}`:plat==='Instagram'?`@${AN.instagram.username} · last 7 days vs the 7 before · updated ${t}`:plat==='Search'?`kalidykia.com in Google Search · last 28 days vs the 28 before · Google's data runs about 2 days behind · updated ${t}`:`Updated ${t}`}
 function weeks(rows,key){const out=[];for(let i=rows.length;i>0;i-=7){const w=rows.slice(Math.max(0,i-7),i);out.unshift({label:new Date(w[0].date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),v:sum(w,key)})}return out.slice(-8)}
 function renderAnalytics(){
  platBtns($('anPlat'));kpis($('anKpis'));$('anNote').textContent=anNote();
  const ch=$('anChart'),x=$('anX'),th=$('anTopH'),tb=$('anTop');
- if(!AN||plat==='Facebook'||plat==='GBP'){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
- const ig=plat==='Instagram',W=ig?weeks(AN.instagram.daily,'reach'):weeks(AN.search.daily,'clicks'),mx=Math.max(...W.map(w=>w.v),1),col=ig?'#C13584':'#1A73E8';
- $('anChartT').textContent=ig?'Instagram reach by week':'Website clicks from Google by week';
+ if(!AN||plat==='GBP'||(plat==='Facebook'&&!AN.facebook)){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
+ const ig=plat==='Instagram',fb=plat==='Facebook',W=ig?weeks(AN.instagram.daily,'reach'):fb?weeks(AN.facebook.daily,'views'):weeks(AN.search.daily,'clicks'),mx=Math.max(...W.map(w=>w.v),1),col=ig?'#C13584':fb?'#1877F2':'#1A73E8';
+ $('anChartT').textContent=ig?'Instagram reach by week':fb?'Facebook views by week':'Website clicks from Google by week';
  ch.innerHTML=W.map(w=>`<div class="col"><span style="height:${w.v/mx*100}%;background:${col}" title="Week of ${w.label}: ${w.v.toLocaleString()}"></span></div>`).join('');
  x.innerHTML=W.map(w=>`<span>${w.label}</span>`).join('');
- $('anChartNote').textContent=ig?'Daily reach added up for each week (a person reached on two days counts twice).':'Clicks from Google Search results to kalidykia.com.';
+ $('anChartNote').textContent=ig?'Daily reach added up for each week (a person reached on two days counts twice).':fb?'Times the Page\'s posts, reels and stories were seen, added up for each week.':'Clicks from Google Search results to kalidykia.com.';
+ if(fb){$('anTopT').textContent='Facebook posts, last 30 days';th.innerHTML='<tr><th>Post</th><th>Views</th><th>Viewers</th><th>Interactions</th></tr>';
+  const ps=[...AN.facebook.posts].sort((a,b)=>(b.views||0)-(a.views||0));
+  tb.innerHTML=ps.map(p=>`<tr><td><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.caption||'(no caption)')}</a><div class="muted" style="font-size:12px">${esc(new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></td><td class="n">${nf(p.views)}</td><td class="n">${nf(p.viewers)}</td><td class="n">${nf(p.interactions)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No posts in the last 30 days.</td></tr>';return}
  if(ig){$('anTopT').textContent='Instagram posts, last 30 days';th.innerHTML='<tr><th>Post</th><th>Type</th><th>Views</th><th>Reach</th><th>Interactions</th></tr>';
   const ps=[...AN.instagram.posts].sort((a,b)=>(b.views||0)-(a.views||0));
   tb.innerHTML=ps.map(p=>`<tr><td><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.caption||'(no caption)')}</a><div class="muted" style="font-size:12px">${esc(new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></td><td>${esc(p.type)}</td><td class="n">${nf(p.views)}</td><td class="n">${nf(p.reach)}</td><td class="n">${nf(p.interactions)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No posts in the last 30 days.</td></tr>'}
