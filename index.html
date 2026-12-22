@@ -32,6 +32,7 @@ a.btn{text-decoration:none}.btn:hover{border-color:var(--muted)}.btn:disabled{op
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
 
@@ -251,6 +252,9 @@ dialog::backdrop{background:#0b131bb3}
 .vers .lab{color:#ffffffa8}
 .vers button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;cursor:pointer}
 .vers button[aria-pressed=true]{background:#fff;color:#0B1A24;border-color:#fff}
+.vers .dl{margin-left:auto;border-color:#fff;display:inline-flex;align-items:center;gap:6px}
+.vers .dl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vers .dl[disabled]{opacity:.6;cursor:progress}
 .vnote{font-size:13px;color:#ffffffb8;margin:-4px 0 10px}.vnote b{color:#fff}
 .vtag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--muted)}
 .card .vb{position:absolute;top:8px;left:8px;background:#000000b0;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
@@ -448,7 +452,8 @@ function openPost(id){open=data.posts.find(p=>p.id===id);if(!open)return;slideI=
 function drawPost(){
  const p=open,s=stOf(p),o=vObj(p,ver),n=o.slides_n||p.slides_n,L=latest(p);
  const vs=p.versions||[];
- $('pvVers').innerHTML=p.real?`<span class="lab">Version</span>`+(vs.length?vs:[{v:1}]).map(x=>`<button data-v="${x.v}" aria-pressed="${x.v===o.v||(!o.v&&x.v===1)}">V${x.v}${x.v===L?' · latest':''}</button>`).join(''):'';
+ $('pvVers').innerHTML=p.real?`<span class="lab">Version</span>`+(vs.length?vs:[{v:1}]).map(x=>`<button data-v="${x.v}" aria-pressed="${x.v===o.v||(!o.v&&x.v===1)}">V${x.v}${x.v===L?' · latest':''}</button>`).join('')
+  +`<button class="dl" id="dlAll" title="Download every slide and the captions for this version as one zip file"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all (V${o.v||1})</button>`:'';
  $('pvVnote').innerHTML=p.real&&o.note?`<b>V${o.v}:</b> ${esc(o.note)}${o.at?` · ${esc(new Date(o.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}`:''}${o.v!==L?' · <b>older version</b>, view only':''}`:'';
  $('slides').innerHTML=Array.from({length:n},(_,i)=>`<div class="slide">${visual(p,i,true,ver)}</div>`).join('');
  $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
@@ -480,7 +485,20 @@ $('prev').addEventListener('click',()=>go(slideI-1));$('next').addEventListener(
 $('dots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
 $('slides').addEventListener('scroll',()=>{const el=$('slides'),i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slideI){slideI=i;$('scount').textContent=`Slide ${i+1} of ${(vObj(open,ver).slides_n||open.slides_n)}`;$('dots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}},{passive:true});
 $('pv').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')go(slideI-1);if(e.key==='ArrowRight')go(slideI+1)});
-$('pvVers').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!open)return;ver=+b.dataset.v;slideI=0;drawPost();$('slides').scrollTo({left:0})});
+async function downloadAll(btn){
+ const p=open,o=vObj(p,ver),name=(o.folder||(p.title||p.id).replace(/[^\w\-]+/g,'-'))+(o.folder?'':`_V${o.v||1}`);
+ if(!window.JSZip){toast('Download tool did not load. Check your connection and reload.');return}
+ const t=btn.textContent;btn.disabled=true;btn.lastChild.textContent=' Preparing…';
+ try{const z=new JSZip(),dir=z.folder(name);
+  const list=o.files?.length?o.files:(o.slides||p.slides||[]);
+  await Promise.all(list.map(async(u,i)=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u);
+   const fn=o.files?.length?u.split('/').pop():`${String(i+1).padStart(2,'0')}.jpg`;dir.file(fn,await r.blob())}));
+  if(!list.some(u=>u.endsWith('caption.txt'))){const c=o.caption||p.caption||{};dir.file('caption.txt',`=== INSTAGRAM ===\n${c.ig||''}\n\n=== FACEBOOK ===\n${c.fb||''}\n`)}
+  const blob=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.zip';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(`Downloaded ${name}.zip`)}
+ catch(e){toast('Download failed. Reload the page and try again.')}
+ finally{btn.disabled=false;btn.lastChild.textContent=` Download all (V${o.v||1})`}}
+$('pvVers').addEventListener('click',e=>{if(e.target.closest('#dlAll')){downloadAll(e.target.closest('#dlAll'));return}const b=e.target.closest('[data-v]');if(!b||!open)return;ver=+b.dataset.v;slideI=0;drawPost();$('slides').scrollTo({left:0})});
 $('pvClose').addEventListener('click',()=>$('pv').close());
 $('pv').addEventListener('close',()=>{open=null});
 $('pv').addEventListener('click',e=>{if(e.target===$('pv'))$('pv').close()});
