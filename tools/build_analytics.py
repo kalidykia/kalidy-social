@@ -105,6 +105,28 @@ search = {"site": "kalidykia.com",
           "queries": [{"query": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 1)} for r in gsc(["query"], end - dt.timedelta(days=27), end, 15)],
           "pages": [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"]} for r in gsc(["page"], end - dt.timedelta(days=27), end, 10)]}
 
+# ---- Paid: Kalidy Kia ad account (read-only Meta Ads connection; reports only, never creates or changes ads) ----
+AD_ACCOUNT = "act_228763914490881"
+ads = {"account": AD_ACCOUNT, "name": "Kalidy Kia", "monthly": [], "ads": [], "lifetime_spent": None}
+try:
+    acct = call("METAADS_GET_OBJECT", {"object_id": AD_ACCOUNT, "fields": ["amount_spent", "currency", "account_status"]})
+    ads["lifetime_spent"] = round(float(acct.get("amount_spent") or 0) / 100, 2) if acct else None   # Meta reports cents
+    m = call("METAADS_GET_INSIGHTS", {"object_id": AD_ACCOUNT, "level": "account", "time_increment": "monthly",
+                                      "time_range": {"since": iso(D(365)), "until": iso(today)}, "fields": ["spend", "reach", "impressions", "clicks", "date_start"]})
+    ads["monthly"] = [{"month": r.get("date_start", "")[:7], "spend": float(r.get("spend") or 0), "reach": int(r.get("reach") or 0),
+                       "impressions": int(r.get("impressions") or 0), "clicks": int(r.get("clicks") or 0)} for r in (m.get("data") if isinstance(m, dict) else m) or []]
+    rows = call("METAADS_GET_INSIGHTS", {"object_id": AD_ACCOUNT, "level": "ad", "time_range": {"since": iso(D(90)), "until": iso(today)},
+                                         "fields": ["ad_id", "ad_name", "campaign_name", "objective", "spend", "reach", "impressions", "clicks", "actions", "date_start", "date_stop"],
+                                         "breakdowns": ["publisher_platform"], "limit": 500})
+    for r in (rows.get("data") if isinstance(rows, dict) else rows) or []:
+        acts = {a.get("action_type"): int(float(a.get("value") or 0)) for a in r.get("actions") or []}
+        ads["ads"].append({"ad_id": r.get("ad_id"), "ad": r.get("ad_name"), "campaign": r.get("campaign_name"), "objective": r.get("objective"),
+                           "platform": r.get("publisher_platform"), "spend": float(r.get("spend") or 0), "reach": int(r.get("reach") or 0),
+                           "clicks": int(r.get("clicks") or 0), "link_clicks": acts.get("link_click", 0), "messages": acts.get("onsite_conversion.messaging_conversation_started_7d", 0),
+                           "engagement": acts.get("post_engagement", 0), "from": r.get("date_start"), "to": r.get("date_stop")})
+except Exception as e:
+    errors.append({"ads": str(e)[:200]})
+
 # ---- Link each dashboard post code to its live Facebook / Instagram post ----
 import difflib, re as _re
 def _get(url):
@@ -172,10 +194,10 @@ for lst in (posts, fposts):
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "errors": errors}
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "ads": ads, "errors": errors}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
