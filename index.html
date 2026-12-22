@@ -59,11 +59,18 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 @media(max-width:860px){.app{display:block}.rail{position:static;height:auto;padding:10px 0}.brand{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}.brand i{display:none}
 .nav{display:flex;overflow-x:auto;padding:0 6px}.nav a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:10px 12px}.nav a[aria-current=page]{border-bottom-color:var(--pencil)}.nav .sub{display:none}
 .railfoot{display:flex;gap:10px;align-items:center;padding-top:10px}.railfoot label{margin:0;white-space:nowrap}.railfoot p{display:none}main{padding:18px 16px 60px}}
+.pcode{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
+.find{position:relative;margin:4px 16px 14px}.live .lrow[hidden]{display:none}.find input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font:inherit;font-size:13px}
+.find input::placeholder{color:#ffffff8c}.find ul{list-style:none;margin:6px 0 0;padding:4px;background:#fff;border-radius:8px;box-shadow:0 8px 24px #0004;position:absolute;left:0;right:0;z-index:20;max-height:320px;overflow:auto}
+.find li button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 8px;border-radius:6px;cursor:pointer;color:#13202B;font-size:13px}.find li button:hover,.find li button:focus{background:#eef2f6}.find li .pcode{display:block;margin-bottom:3px}
+.live{border:1px solid var(--line,#e3e7ec);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}.live h4{margin:0 0 6px;font-size:13px}.live .lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.live .lrow b{min-width:72px}.live input{flex:1;min-width:180px;padding:5px 8px;border:1px solid var(--line,#d5dbe2);border-radius:6px;font:inherit;font-size:12.5px}.live .mini2{font-size:12px;padding:4px 9px}
 </style>
 <div id="pvNotice" hidden style="background:#F7EBD3;color:#13202B;padding:10px 16px;font-size:14px;text-align:center;border-bottom:1px solid #E8A317">Preview copy: you can look through every post, but approvals and comments don't save on this link.</div>
 <div class="app">
 <aside class="rail">
  <div class="brand"><i></i><b>Kalidy Social</b><span>Content operations</span></div>
+ <div class="find"><input id="findIn" type="search" placeholder="Find a post code or title" aria-label="Find a post by code or title" autocomplete="off"><ul id="findOut" hidden></ul></div>
  <nav class="nav" id="nav">
   <a href="#overview">Overview</a>
   <a href="#week">This week <small id="navWeek"></small></a>
@@ -200,6 +207,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="panel"><h3 id="anChartT">Weekly totals</h3><div class="chart" id="anChart"></div><div class="xl" id="anX"></div><p class="muted" style="font-size:12.5px;margin:8px 0 0" id="anChartNote"></p></div>
   <div class="panel"><h3 id="anTopT">Top posts, last 30 days</h3><div class="scroll"><table class="stack"><thead id="anTopH"></thead><tbody id="anTop"></tbody></table></div></div>
  </div>
+ <div class="panel" style="margin-top:16px"><h3>Post log by code</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Every post the system made, linked to its live Facebook and Instagram posts. Also saved on the server as Content History\post_log.csv.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Post</th><th>Posted</th><th class="n">FB views</th><th class="n">FB interactions</th><th class="n">IG views</th><th class="n">IG reach</th><th class="n">IG interactions</th></tr></thead><tbody id="anLog"></tbody></table></div></div>
 </section>
 
 <section id="v-log" hidden>
@@ -274,6 +283,7 @@ dialog::backdrop{background:#0b131bb3}
    <header><div><div class="muted" id="pvWhen" style="font-size:13px"></div><h2 id="pvTitle"></h2></div><button class="close" id="pvClose" aria-label="Close">×</button></header>
    <div class="facts" id="pvFacts"></div>
    <div id="pvNote"></div>
+   <div id="pvLive"></div>
    <div><span id="pvStatus"></span></div>
    <div class="actions" id="pvActions"></div>
    <div>
@@ -348,7 +358,7 @@ function card(p){
  return `<button class="card" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
  <div class="body"><div class="row"><span class="meta">${esc(p.time)} · Type ${p.type}</span>${chip(s)}</div>
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
- <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>
+ <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
  ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
  ${f?`<div class="fb">${f} open feedback</div>`:''}</div></button>`;
 }
@@ -416,7 +426,11 @@ function anNote(){if(!AN)return anErr?'Live numbers could not be loaded.':'Loadi
  const t=new Date(AN.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
  return plat==='Facebook'?`Kalidy Kia Page · last 7 days vs the 7 before · updated ${t}`:plat==='Instagram'?`@${AN.instagram.username} · last 7 days vs the 7 before · updated ${t}`:plat==='Search'?`kalidykia.com in Google Search · last 28 days vs the 28 before · Google's data runs about 2 days behind · updated ${t}`:`Updated ${t}`}
 function weeks(rows,key){const out=[];for(let i=rows.length;i>0;i-=7){const w=rows.slice(Math.max(0,i-7),i);out.unshift({label:new Date(w[0].date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),v:sum(w,key)})}return out.slice(-8)}
-function renderAnalytics(){
+function renderLog(){const tb=$('anLog');if(!tb)return;const ps=data.posts.filter(p=>p.real&&p.code).sort((a,b)=>a.code<b.code?1:-1);
+ const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t;
+ tb.innerHTML=ps.map(p=>{const L=linkOf(p.code),f=L.facebook||{},g=L.instagram||{};
+  return `<tr><td><button class="linkish pcode" data-post="${esc(p.id)}" style="all:unset;cursor:pointer" title="Open post">${esc(p.code)}</button></td><td>${esc(p.title)}<div class="muted" style="font-size:12px">Type ${p.type} · ${esc(ST[stOf(p)]||'')}</div></td><td>${esc(L.posted_at?new Date(L.posted_at+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'–')}</td><td class="n">${lk(f.permalink,nf(f.views))}</td><td class="n">${nf(f.interactions)}</td><td class="n">${lk(g.permalink,nf(g.views))}</td><td class="n">${nf(g.reach)}</td><td class="n">${nf(g.interactions)}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">No posts yet.</td></tr>'}
+function renderAnalytics(){renderLog();
  platBtns($('anPlat'));kpis($('anKpis'));$('anNote').textContent=anNote();
  const ch=$('anChart'),x=$('anX'),th=$('anTopH'),tb=$('anTop');
  if(!AN||plat==='GBP'||(plat==='Facebook'&&!AN.facebook)){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
@@ -468,7 +482,7 @@ function drawPost(){
  $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
  $('scount').textContent=n>1?`Slide ${slideI+1} of ${n}`:'Single image';
  $('prev').hidden=$('next').hidden=n<2;
- $('pvWhen').textContent=`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`;
+ $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`);
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
  $('pvNote').innerHTML=p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'';
@@ -476,8 +490,36 @@ function drawPost(){
  $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
  $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
   BTN.filter(b=>b[1]!==s).map(([l,to,st])=>`<button class="btn ${st}" data-to="${to}">${esc(l)}</button>`).join('')+(db?'':' <span class="muted" style="font-size:12.5px;align-self:center">Saving is unavailable here, so changes won\'t stick.</span>');
- drawCap();drawCmts();
+ drawCap();drawCmts();drawLive();
 }
+const LINK_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics';
+const linkOf=c=>AN?.post_links?.[c]||{};
+function drawLive(){const p=open,el=$('pvLive');if(!p?.code||!p.real){el.innerHTML='';return}
+ const L=linkOf(p.code),s=stOf(p);
+ const row=(k,lab)=>{const x=L[k]||{};const nums=k==='facebook'?[['views',x.views],['interactions',x.interactions]]:[['views',x.views],['reach',x.reach],['interactions',x.interactions]];
+  return `<div class="lrow"><b>${lab}</b>${x.permalink?`<a href="${esc(x.permalink)}" target="_blank" rel="noopener">Open post</a><span class="muted">${nums.filter(n=>n[1]!=null).map(n=>`${nf(n[1])} ${n[0]}`).join(' · ')||'numbers at next refresh'}${x.method==='manual'?' · set by hand':x.method==='auto'?' · matched automatically':''}</span>`:`<span class="muted">${s==='posted'?'Not matched yet':'Links up after it is posted'}</span>`}
+  <button class="btn mini2" data-edit="${k}">${x.permalink?'Change':'Paste link'}</button></div><div class="lrow" data-form="${k}" hidden><input placeholder="Paste the ${lab} post link" value="${esc(x.method==='manual'?x.permalink:'')}"><button class="btn primary mini2" data-save="${k}">Save</button>${x.permalink?`<button class="btn mini2" data-clear="${k}">Remove link</button>`:''}</div>`};
+ el.innerHTML=`<div class="live"><h4>Live posts</h4>${row('facebook','Facebook')}${row('instagram','Instagram')}</div>`}
+async function saveLink(k,val){const c=open.code,cur=(manualLinks[c]||{});const data={...cur,[k]:val};
+ const r=await fetch(LINK_URL,{method:'POST',headers:{apikey:AN_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'link:'+c,data})});
+ if(!r.ok)throw 0;manualLinks[c]=data;AN=AN||{};AN.post_links=AN.post_links||{};const L=AN.post_links[c]=AN.post_links[c]||{};
+ if(val)L[k]={permalink:val,method:'manual'};else delete L[k];drawLive();toast(val?'Link saved. Numbers fill in at the next refresh (about 6:40 AM and 2:40 PM).':'Link removed.')}
+let manualLinks={};
+function loadLinks(){fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}
+loadLinks();
+$('pvLive').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),sv=e.target.closest('[data-save]'),cl=e.target.closest('[data-clear]');
+ if(ed){const f=$('pvLive').querySelector(`[data-form="${ed.dataset.edit}"]`);f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
+ const k=(sv||cl)?.dataset.save||(sv||cl)?.dataset.clear;if(!k)return;
+ const v=sv?$('pvLive').querySelector(`[data-form="${k}"] input`).value.trim():'';
+ if(sv&&!/^https:\/\/(www\.|m\.)?(facebook\.com|fb\.com|instagram\.com)\//i.test(v)){toast('Paste a facebook.com or instagram.com post link.');return}
+ try{await saveLink(k,v)}catch(_){toast("That didn't save. Try again in a moment.")}});
+// Find a post by code or title
+const findIn=$('findIn'),findOut=$('findOut');
+findIn.addEventListener('input',()=>{const q=findIn.value.trim().toLowerCase();if(!q){findOut.hidden=true;return}
+ const hits=data.posts.filter(p=>p.real&&((p.code||'')+' '+(p.title||'')+' '+(p.versions||[]).map(v=>v.folder||'').join(' ')).toLowerCase().includes(q)).slice(0,12);
+ findOut.innerHTML=hits.length?hits.map(p=>`<li><button data-find="${esc(p.id)}"><span class="pcode">${esc(p.code||'')}</span>${esc(p.title)} · ${esc(ST[stOf(p)]||'')}</button></li>`).join(''):'<li style="padding:8px;color:#5b6773;font-size:13px">No posts match.</li>';findOut.hidden=false});
+findOut.addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(!b)return;findOut.hidden=true;findIn.value='';openPost(b.dataset.find)});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))findOut.hidden=true});
 function drawCap(){
  $('tabIg').setAttribute('aria-selected',capTab==='ig');$('tabFb').setAttribute('aria-selected',capTab==='fb');
  $('pvCap').textContent=open.real?(vObj(open,ver).caption||open.caption)[capTab]:'The caption is written when the system generates this post.';

@@ -59,7 +59,7 @@
    "versions": [
     {
      "v": 1,
-     "folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5",
+     "folder": "KK-261221-T1-01_Winter-Ready-4x4-AWD",
      "slides": [
       "img/mon-t1wv5-1.jpg",
       "img/mon-t1wv5-2.jpg",
@@ -77,19 +77,20 @@
      "note": "First version",
      "at": "2026-12-21T09:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/01.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/02.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/03.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/04.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/05.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/06.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/07.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5/caption.txt"
-     ]
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/01.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/02.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/03.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/04.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/05.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/06.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/07.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v5"
     },
     {
      "v": 2,
-     "folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6",
+     "folder": "KK-261221-T1-01_Winter-Ready-4x4-AWD_v2",
      "slides": [
       "img/mon-t1wv6-1.jpg",
       "img/mon-t1wv6-2.jpg",
@@ -107,19 +108,20 @@
      "note": "Top logo banner now uses the theme color; mileage, selling points and stock evenly spaced; larger text",
      "at": "2026-12-21T15:50:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/01.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/02.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/03.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/04.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/05.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/06.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/07.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6/caption.txt"
-     ]
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/01.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/02.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/03.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/04.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/05.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/06.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/07.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v2/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v6"
     },
     {
      "v": 3,
-     "folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7",
+     "folder": "KK-261221-T1-01_Winter-Ready-4x4-AWD_v3",
      "slides": [
       "img/mon-t1wv7-1.jpg",
       "img/mon-t1wv7-2.jpg",
@@ -137,17 +139,19 @@
      "note": "Title moved onto the top banner and the vehicle group centered on the first slide; vehicle slides now use a white info box, payment box and icon list like the reference; payments in whole dollars",
      "at": "2026-12-22T13:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/01.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/02.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/03.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/04.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/05.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/06.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/07.jpg",
-      "dl/2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7/caption.txt"
-     ]
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/01.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/02.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/03.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/04.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/05.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/06.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/07.jpg",
+      "dl/KK-261221-T1-01_Winter-Ready-4x4-AWD_v3/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Winter-Ready-4x4-AWD_v7"
     }
-   ]
+   ],
+   "code": "KK-261221-T1-01"
   },
   {
    "id": "2026-12-21-2",
@@ -179,7 +183,7 @@
    "versions": [
     {
      "v": 1,
-     "folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5",
+     "folder": "KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821",
      "slides": [
       "img/mon-t2v5-1.jpg",
       "img/mon-t2v5-2.jpg",
@@ -196,18 +200,19 @@
      "note": "First version",
      "at": "2026-12-21T09:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/01.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/02.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/03.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/04.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/05.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/06.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5/caption.txt"
-     ]
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/01.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/02.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/03.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/04.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/05.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/06.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5"
     },
     {
      "v": 2,
-     "folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6",
+     "folder": "KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2",
      "slides": [
       "img/mon-t2v6-1.jpg",
       "img/mon-t2v6-2.jpg",
@@ -224,18 +229,19 @@
      "note": "Top logo banner now uses the theme color; mileage, selling points and stock evenly spaced; larger text",
      "at": "2026-12-21T15:50:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/01.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/02.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/03.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/04.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/05.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/06.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6/caption.txt"
-     ]
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/01.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/02.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/03.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/04.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/05.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/06.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v2/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v6"
     },
     {
      "v": 3,
-     "folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7",
+     "folder": "KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3",
      "slides": [
       "img/mon-t2v7-1.jpg",
       "img/mon-t2v7-2.jpg",
@@ -252,16 +258,18 @@
      "note": "Payment in whole dollars (no cents); first slide uses the new boxed layout",
      "at": "2026-12-22T13:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/01.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/02.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/03.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/04.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/05.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/06.jpg",
-      "dl/2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7/caption.txt"
-     ]
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/01.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/02.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/03.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/04.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/05.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/06.jpg",
+      "dl/KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v3/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v7"
     }
-   ]
+   ],
+   "code": "KK-261221-T2-02"
   },
   {
    "id": "2026-12-21-3",
@@ -301,11 +309,13 @@
      },
      "note": "First version",
      "at": "2026-12-21T09:00:00-06:00",
-     "folder": "2026-12-21_TYPE-03_Customer-Deliveries"
+     "folder": "KK-261221-T3-03_Customer-Deliveries",
+     "old_folder": "2026-12-21_TYPE-03_Customer-Deliveries",
+     "files": []
     },
     {
      "v": 2,
-     "folder": "2026-12-21_TYPE-03_Customer-Deliveries_v2",
+     "folder": "KK-261221-T3-03_Customer-Deliveries_v2",
      "slides": [
       "img/mon-t3v2-1.jpg"
      ],
@@ -317,11 +327,13 @@
      "note": "Now one slide: a grid of 5 customer photos with the logo banner on top",
      "at": "2026-12-22T13:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-03_Customer-Deliveries_v2/01.jpg",
-      "dl/2026-12-21_TYPE-03_Customer-Deliveries_v2/caption.txt"
-     ]
+      "dl/KK-261221-T3-03_Customer-Deliveries_v2/01.jpg",
+      "dl/KK-261221-T3-03_Customer-Deliveries_v2/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-03_Customer-Deliveries_v2"
     }
-   ]
+   ],
+   "code": "KK-261221-T3-03"
   },
   {
    "id": "2026-12-21-4",
@@ -354,7 +366,7 @@
    "versions": [
     {
      "v": 1,
-     "folder": "2026-12-21_TYPE-01_Under-20K_v5",
+     "folder": "KK-261221-T1-04_Under-20K",
      "slides": [
       "img/mon-t1v5-1.jpg",
       "img/mon-t1v5-2.jpg",
@@ -372,19 +384,20 @@
      "note": "First version",
      "at": "2026-12-21T09:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/01.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/02.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/03.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/04.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/05.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/06.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/07.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v5/caption.txt"
-     ]
+      "dl/KK-261221-T1-04_Under-20K/01.jpg",
+      "dl/KK-261221-T1-04_Under-20K/02.jpg",
+      "dl/KK-261221-T1-04_Under-20K/03.jpg",
+      "dl/KK-261221-T1-04_Under-20K/04.jpg",
+      "dl/KK-261221-T1-04_Under-20K/05.jpg",
+      "dl/KK-261221-T1-04_Under-20K/06.jpg",
+      "dl/KK-261221-T1-04_Under-20K/07.jpg",
+      "dl/KK-261221-T1-04_Under-20K/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Under-20K_v5"
     },
     {
      "v": 2,
-     "folder": "2026-12-21_TYPE-01_Under-20K_v6",
+     "folder": "KK-261221-T1-04_Under-20K_v2",
      "slides": [
       "img/mon-t1v6-1.jpg",
       "img/mon-t1v6-2.jpg",
@@ -402,19 +415,20 @@
      "note": "Top logo banner now uses the theme color; mileage, selling points and stock evenly spaced; larger text",
      "at": "2026-12-21T15:50:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/01.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/02.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/03.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/04.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/05.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/06.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/07.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v6/caption.txt"
-     ]
+      "dl/KK-261221-T1-04_Under-20K_v2/01.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/02.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/03.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/04.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/05.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/06.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/07.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v2/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Under-20K_v6"
     },
     {
      "v": 3,
-     "folder": "2026-12-21_TYPE-01_Under-20K_v7",
+     "folder": "KK-261221-T1-04_Under-20K_v3",
      "slides": [
       "img/mon-t1v7-1.jpg",
       "img/mon-t1v7-2.jpg",
@@ -432,17 +446,19 @@
      "note": "Payments in whole dollars (no cents); new boxed layout with title on the top banner",
      "at": "2026-12-22T13:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/01.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/02.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/03.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/04.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/05.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/06.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/07.jpg",
-      "dl/2026-12-21_TYPE-01_Under-20K_v7/caption.txt"
-     ]
+      "dl/KK-261221-T1-04_Under-20K_v3/01.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/02.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/03.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/04.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/05.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/06.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/07.jpg",
+      "dl/KK-261221-T1-04_Under-20K_v3/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-01_Under-20K_v7"
     }
-   ]
+   ],
+   "code": "KK-261221-T1-04"
   },
   {
    "id": "2026-12-21-5",
@@ -472,7 +488,7 @@
    "versions": [
     {
      "v": 1,
-     "folder": "2026-12-21_TYPE-04_Review-BrooklynN",
+     "folder": "KK-261221-T4-05_5-Star-Reviews",
      "slides": [
       "img/mon-t4-1.jpg"
      ],
@@ -484,13 +500,14 @@
      "note": "First version",
      "at": "2026-12-21T09:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN/01.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN/caption.txt"
-     ]
+      "dl/KK-261221-T4-05_5-Star-Reviews/01.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-04_Review-BrooklynN"
     },
     {
      "v": 2,
-     "folder": "2026-12-21_TYPE-04_Review-BrooklynN_v2",
+     "folder": "KK-261221-T4-05_5-Star-Reviews_v2",
      "slides": [
       "img/mon-t4v2-1.jpg",
       "img/mon-t4v2-2.jpg",
@@ -506,17 +523,18 @@
      "note": "Now a carousel: cover slide plus four 5-star reviews (Brooklyn N., Kaylene U., Jekeva C., Robin C.)",
      "at": "2026-12-21T15:50:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/01.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/02.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/03.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/04.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/05.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v2/caption.txt"
-     ]
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/01.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/02.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/03.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/04.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/05.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v2/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-04_Review-BrooklynN_v2"
     },
     {
      "v": 3,
-     "folder": "2026-12-21_TYPE-04_Review-BrooklynN_v3",
+     "folder": "KK-261221-T4-05_5-Star-Reviews_v3",
      "slides": [
       "img/mon-t4v3-1.jpg",
       "img/mon-t4v3-2.jpg",
@@ -532,17 +550,18 @@
      "note": "Removed the \"Review 1 of 4\" labels; each slide now just says Customer Review",
      "at": "2026-12-21T15:52:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/01.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/02.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/03.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/04.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/05.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v3/caption.txt"
-     ]
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/01.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/02.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/03.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/04.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/05.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v3/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-04_Review-BrooklynN_v3"
     },
     {
      "v": 4,
-     "folder": "2026-12-21_TYPE-04_Review-BrooklynN_v4",
+     "folder": "KK-261221-T4-05_5-Star-Reviews_v4",
      "slides": [
       "img/mon-t4v4-1.jpg",
       "img/mon-t4v4-2.jpg",
@@ -557,14 +576,16 @@
      "note": "First slide removed; each review now shows the date it was posted on Google",
      "at": "2026-12-22T13:00:00-06:00",
      "files": [
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v4/01.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v4/02.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v4/03.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v4/04.jpg",
-      "dl/2026-12-21_TYPE-04_Review-BrooklynN_v4/caption.txt"
-     ]
+      "dl/KK-261221-T4-05_5-Star-Reviews_v4/01.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v4/02.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v4/03.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v4/04.jpg",
+      "dl/KK-261221-T4-05_5-Star-Reviews_v4/caption.txt"
+     ],
+     "old_folder": "2026-12-21_TYPE-04_Review-BrooklynN_v4"
     }
-   ]
+   ],
+   "code": "KK-261221-T4-05"
   },
   {
    "id": "2026-12-22-1",

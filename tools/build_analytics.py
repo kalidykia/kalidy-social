@@ -54,7 +54,7 @@ for m in media.get("data") or []:
     ins = {x["name"]: (x.get("values") or [{}])[0].get("value") for x in ((m.get("insights") or {}).get("data") or [])}
     posts.append({"id": m.get("id"), "date": (m.get("timestamp") or "")[:10], "permalink": m.get("permalink"),
                   "type": "Reel" if m.get("media_product_type") == "REELS" else {"CAROUSEL_ALBUM": "Carousel", "VIDEO": "Video"}.get(m.get("media_type"), "Photo"),
-                  "caption": (m.get("caption") or "").split("\n")[0][:90], "likes": m.get("like_count"), "comments": m.get("comments_count"),
+                  "caption": (m.get("caption") or "").split("\n")[0][:90], "_text": m.get("caption") or "", "likes": m.get("like_count"), "comments": m.get("comments_count"),
                   "views": ins.get("views"), "reach": ins.get("reach"), "saved": ins.get("saved"), "shares": ins.get("shares"), "interactions": ins.get("total_interactions")})
 instagram = {"username": info.get("username"), "followers": info.get("followers_count"), "daily": daily,
              "last7": ig_totals(D(7), today), "prev7": ig_totals(D(14), D(7)),
@@ -90,7 +90,7 @@ for p in fposts_raw.get("data") or []:
     r = ((p.get("reactions") or {}).get("summary") or {}).get("total_count") or 0
     c = ((p.get("comments") or {}).get("summary") or {}).get("total_count") or 0
     sh = (p.get("shares") or {}).get("count") or 0
-    fposts.append({"id": p.get("id"), "date": (p.get("created_time") or "")[:10], "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90],
+    fposts.append({"id": p.get("id"), "date": (p.get("created_time") or "")[:10], "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
                    "views": ins.get("post_media_view"), "viewers": ins.get("post_total_media_view_unique"), "reactions": r, "comments": c, "shares": sh, "interactions": r + c + sh})
 facebook = {"page": "Kalidy Kia", "followers": (fdaily[-1].get("followers") if fdaily else None), "daily": fdaily,
             "last7": fbtot(fdaily[-7:]), "prev7": fbtot(fdaily[-14:-7]), "last28": fbtot(fdaily[-28:]), "prev28": fbtot(fdaily[-56:-28]), "posts": fposts}
@@ -105,12 +105,77 @@ search = {"site": "kalidykia.com",
           "queries": [{"query": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"], "position": round(r["position"], 1)} for r in gsc(["query"], end - dt.timedelta(days=27), end, 15)],
           "pages": [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"]} for r in gsc(["page"], end - dt.timedelta(days=27), end, 10)]}
 
+# ---- Link each dashboard post code to its live Facebook / Instagram post ----
+import difflib, re as _re
+def _get(url):
+    r = urllib.request.Request(url, headers={"apikey": KEY, "Cache-Control": "no-cache"})
+    return json.loads(urllib.request.urlopen(r, timeout=30).read())
+def _norm(t): return _re.sub(r"[^a-z0-9$ ]+", " ", (t or "").lower()).split()
+def _sim(a, b):
+    a, b = " ".join(_norm(a)[:40]), " ".join(_norm(b)[:40])
+    return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0
+def _pick(live, kind, cap, day):
+    best, score = None, 0
+    for lp in live:
+        try: gap = (dt.date.fromisoformat(lp["date"]) - dt.date.fromisoformat(day)).days
+        except Exception: continue
+        if not -2 <= gap <= 4: continue
+        sc = _sim(cap, lp.get("_text"))
+        if sc > score: best, score = lp, sc
+    return (best, round(score, 2)) if score >= 0.45 else (None, round(score, 2))
+def _metrics(lp, kind):
+    if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "views", "viewers", "reactions", "comments", "shares", "interactions")}
+    return {k: lp.get(k) for k in ("id", "permalink", "date", "views", "reach", "likes", "comments", "interactions")}
+def _by_url(live, url):
+    u = (url or "").rstrip("/")
+    for lp in live:
+        pl = (lp.get("permalink") or "").rstrip("/")
+        if pl and (pl == u or pl.split("/")[-1] == u.split("/")[-1] or (lp.get("id") and str(lp["id"]).split("_")[-1] in u)): return lp
+    return None
+post_links = {}
+try:
+    BASE = SUPA.split("/rest/")[0] + "/rest/v1/"
+    prev = (_get(BASE + "analytics?id=eq.latest&select=data") or [{}])[0].get("data") or {}
+    post_links = prev.get("post_links") or {}
+    manual = {r["id"][5:]: r.get("data") or {} for r in _get(BASE + "analytics?id=like.link:*&select=id,data")}
+    statuses = {r["id"]: r.get("data") or {} for r in _get(BASE + "posts?select=id,data")}
+    dash = json.loads(urllib.request.urlopen("https://kalidykia.github.io/kalidy-social/posts.json?t=" + str(int(dt.datetime.now().timestamp())), timeout=30).read())
+    live = {"facebook": fposts, "instagram": posts}
+    for p in dash.get("posts", []):
+        code = p.get("code")
+        if not code or not p.get("real"): continue
+        st = statuses.get(p["id"]) or {}
+        rec = post_links.get(code) or {}
+        rec.update({"post_id": p["id"], "title": p.get("title"), "type": p.get("type"), "status": st.get("status")})
+        if st.get("status") == "posted" and st.get("at"): rec["posted_at"] = st["at"][:10]
+        vs = p.get("versions") or [{}]
+        cap = (vs[-1].get("caption") or p.get("caption") or {})
+        for kind, ck in (("facebook", "fb"), ("instagram", "ig")):
+            m = manual.get(code, {}).get(kind)
+            cur = rec.get(kind) or {}
+            if m == "":  # manually cleared
+                rec.pop(kind, None); continue
+            if m:
+                lp = _by_url(live[kind], m)
+                rec[kind] = (_metrics(lp, kind) if lp else {**{k: cur.get(k) for k in cur if cur.get("permalink") == m}, "permalink": m}) | {"method": "manual"}
+            elif cur.get("id"):  # already matched: refresh numbers while the post is still in the 30-day window
+                lp = next((x for x in live[kind] if x.get("id") == cur["id"]), None)
+                if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score")}
+            elif rec.get("posted_at"):
+                lp, sc = _pick(live[kind], kind, cap.get(ck) or cap.get("ig") or "", rec["posted_at"])
+                if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc}
+        post_links[code] = rec
+except Exception as e:
+    errors.append({"post_links": str(e)[:200]})
+for lst in (posts, fposts):
+    for lp in lst: lp.pop("_text", None)
+
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "errors": errors}
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "errors": errors}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
