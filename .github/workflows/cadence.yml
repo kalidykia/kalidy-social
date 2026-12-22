@@ -1,0 +1,17 @@
+name: Build Auto Cadence page
+on:
+  push:
+    paths: ["index.html", "tools/make_cadence.py"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/make_cadence.py
+      - run: |
+          if ! git diff --quiet cadence.html; then
+            git config user.name "kalidy-social-bot"; git config user.email "actions@github.com"
+            git add cadence.html && git commit -m "Rebuild cadence.html from index.html" && git push
+          fi

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Paste this ONCE as kalidycadence.com/social.html (next to Auto Cadence's config.js).
+     It loads the latest Kalidy Social page from kalidykia.github.io/kalidy-social/cadence.html on every visit,
+     so dashboard updates show up in Auto Cadence automatically. Sign-in and saving stay Auto Cadence's. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Kalidy Social</title></head>
+<body><p id="kkload" style="font:16px/1.5 system-ui,sans-serif;padding:40px;color:#13202B">Loading Kalidy Social…</p>
+<script>
+fetch('https://kalidykia.github.io/kalidy-social/cadence.html?t=' + Date.now(), { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(html => { document.open(); document.write(html); document.close(); })
+  .catch(() => { document.getElementById('kkload').textContent = 'Kalidy Social could not load right now. Reload the page to try again.'; });
+</script>
+</body></html>

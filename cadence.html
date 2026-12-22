@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Kalidy Social, served from Auto Cadence: same sign-in and database. Built from index.html by tools/make_cadence.py - do not edit by hand. -->
+<title>Kalidy Social</title>
+<meta name="claude:search" content="An internal social media operations dashboard for a car dealership's automated content system. The team sees the weekly posting schedule, opens each day's five posts, pages through carousel slides and captions, marks posts approved, posted, needing changes or denied, and leaves comments. It also shows platform analytics and the system's daily report, in a clean light admin layout with a dark side rail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EDF0F3,#0E151C);--surface:light-dark(#FFFFFF,#16212B);--sunk:light-dark(#E3E8ED,#1C2833);--ink:light-dark(#13202B,#E6ECF1);--muted:light-dark(#5A6774,#93A1AE);--line:light-dark(#D3DAE1,#2A3845);
+--rail:#14202B;--rail-ink:#C9D3DC;--rail-mute:#7F8D9A;--pencil:#F2C230;--kia:#BB162B;
+--accent:light-dark(#1D5C9E,#5C9BDB);--accent-soft:light-dark(#DCE7F3,#1B324A);
+--good:light-dark(#1D7A4C,#4CC38A);--good-soft:light-dark(#DDF0E5,#163527);--warn:light-dark(#A86A12,#E8A94A);--warn-soft:light-dark(#F7EBD3,#3A2C12);--bad:light-dark(#BF3527,#F07467);--bad-soft:light-dark(#F8E0DC,#3D1A16);
+--violet:light-dark(#6B46C1,#A78BFA);--violet-soft:light-dark(#EBE4FA,#2B2147);--gray-soft:light-dark(#E8ECF0,#22303C);
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:8px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:38px}h2{font-size:24px}h3{font-size:19px;font-weight:600}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+a.btn{text-decoration:none}.btn:hover{border-color:var(--muted)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--bad)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}.sample{font-size:12.5px;color:var(--warn);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-pending{background:var(--gray-soft);color:var(--muted)}.s-revisions{background:var(--warn-soft);color:var(--warn)}.s-approved{background:var(--good-soft);color:var(--good)}.s-posted{background:var(--good);color:#fff}.s-denied{background:var(--bad-soft);color:var(--bad)}.s-waiting{background:var(--warn-soft);color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:18px 0}
+.brand{padding:0 18px 18px;border-bottom:1px solid #ffffff14;margin-bottom:8px}
+.brand b{display:block;font-family:var(--display);font-size:26px;color:#fff;letter-spacing:.02em;line-height:1}
+.brand span{font-size:12.5px;color:var(--rail-mute)}
+.brand i{display:inline-block;width:22px;height:4px;background:var(--kia);margin-bottom:8px;border-radius:2px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px;color:var(--rail-ink);text-decoration:none;border-left:3px solid transparent;font-size:14.5px}
+.nav a:hover{background:#ffffff0d}.nav a[aria-current=page]{border-left-color:var(--pencil);color:#fff;background:#ffffff12;font-weight:600}
+.nav small{font-size:11.5px;background:#ffffff1a;border-radius:999px;padding:1px 8px}
+.nav .sub{padding-left:34px;font-size:13.5px}
+.railfoot{margin-top:auto;padding:16px 18px 0;border-top:1px solid #ffffff14;font-size:13px}
+.railfoot label{display:block;color:var(--rail-mute);margin-bottom:6px}
+.railfoot select{width:100%;min-height:42px;font:inherit;font-size:16px;background:#ffffff10;color:#fff;border:1px solid #ffffff2a;border-radius:var(--r);padding:6px 8px}
+.railfoot select option{color:#13202B}
+.railfoot p{margin:8px 0 0;color:var(--rail-mute);font-size:12px}
+main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-width:1340px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+.top p{margin:6px 0 0;color:var(--muted)}
+.mbar{display:none}
+@media(max-width:860px){.app{display:block}.rail{position:static;height:auto;padding:10px 0}.brand{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}.brand i{display:none}
+.nav{display:flex;overflow-x:auto;padding:0 6px}.nav a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:10px 12px}.nav a[aria-current=page]{border-bottom-color:var(--pencil)}.nav .sub{display:none}
+.railfoot{display:flex;gap:10px;align-items:center;padding-top:10px}.railfoot label{margin:0;white-space:nowrap}.railfoot p{display:none}main{padding:18px 16px 60px}}
+.pcode{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
+.find{position:relative;margin:4px 16px 14px}.live .lrow[hidden]{display:none}.find input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font:inherit;font-size:13px}
+.find input::placeholder{color:#ffffff8c}.find ul{list-style:none;margin:6px 0 0;padding:4px;background:#fff;border-radius:8px;box-shadow:0 8px 24px #0004;position:absolute;left:0;right:0;z-index:20;max-height:320px;overflow:auto}
+.find li button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 8px;border-radius:6px;cursor:pointer;color:#13202B;font-size:13px}.find li button:hover,.find li button:focus{background:#eef2f6}.find li .pcode{display:block;margin-bottom:3px}
+.live{border:1px solid var(--line,#e3e7ec);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}.live h4{margin:0 0 6px;font-size:13px}.live .lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.live .lrow b{min-width:72px}.live input{flex:1;min-width:180px;padding:5px 8px;border:1px solid var(--line,#d5dbe2);border-radius:6px;font:inherit;font-size:12.5px}.live .mini2{font-size:12px;padding:4px 9px}
+</style>
+<div id="pvNotice" hidden style="background:#F7EBD3;color:#13202B;padding:10px 16px;font-size:14px;text-align:center;border-bottom:1px solid #E8A317">Preview copy: you can look through every post, but approvals and comments don't save on this link.</div>
+<div class="app">
+<aside class="rail">
+ <div class="brand"><i></i><b>Kalidy Social</b><span>Content operations</span></div>
+ <div class="find"><input id="findIn" type="search" placeholder="Find a post code or title" aria-label="Find a post by code or title" autocomplete="off"><ul id="findOut" hidden></ul></div>
+ <nav class="nav" id="nav">
+  <a href="#overview">Overview</a>
+  <a href="#week">This week <small id="navWeek"></small></a>
+  <a class="sub" href="#day-mon">Monday</a><a class="sub" href="#day-tue">Tuesday</a><a class="sub" href="#day-wed">Wednesday</a><a class="sub" href="#day-thu">Thursday</a><a class="sub" href="#day-fri">Friday</a>
+  <a href="#analytics">Analytics</a>
+  <a href="#log">System report</a>
+ </nav>
+ <div class="railfoot">
+  <p style="margin-top:0">Reviews and comments save to Auto Cadence and are shared with its managers.</p>
+  <p id="whoami"></p>
+  <p><a href="#" id="signOut" style="color:var(--rail-ink)">Sign out</a></p>
+ </div>
+</aside>
+
+<main id="main">
+
+<style>
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi .lab{font-size:12.5px;color:var(--muted);font-weight:500}
+.kpi .val{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .ctx{font-size:12.5px;color:var(--muted)}.up{color:var(--good)}.down{color:var(--bad)}
+.plat{display:flex;gap:8px;flex-wrap:wrap}
+.plat button{min-height:36px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;cursor:pointer;font-size:13.5px}
+.plat button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.grid2{display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.log pre{font:13px/1.55 var(--mono);white-space:pre-wrap;margin:10px 0 0;background:var(--sunk);border-radius:6px;padding:12px;max-height:none}
+.log .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.log .sum{margin:6px 0 0;font-size:15px}
+.weekrow{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.weekrow{grid-template-columns:minmax(0,1fr)}}
+.daycard{display:block;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;width:100%}
+.daycard:hover{border-color:var(--accent)}
+.daycard.today{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.daycard .dn{font-family:var(--display);font-size:22px;font-weight:700}
+.daycard .dd{font-size:12.5px;color:var(--muted)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--sunk);margin:10px 0 8px}
+.bar span{display:block;height:100%}
+.counts{display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:13px}
+.counts b{font-variant-numeric:tabular-nums;text-align:right}
+.attn{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.attn{grid-template-columns:minmax(0,1fr)}}
+.attn ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.attn li button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:var(--sunk);border:0;border-radius:6px;padding:8px 10px;cursor:pointer;min-height:44px}
+.attn li button:hover{outline:1px solid var(--line)}
+.attn .t{font-weight:600;font-size:13.5px;display:block}.attn .m{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.thumb{width:40px;height:50px;border-radius:4px;flex:none;object-fit:cover;background:var(--line)}.tph{background:linear-gradient(160deg,var(--c1),var(--c2))}
+.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+</style>
+<section id="v-overview" hidden>
+ <div class="top"><div><h1>Week of December 21</h1><p id="ovSub">Loading the week…</p></div><a class="btn primary" id="goToday" href="#day-mon">Review today's posts</a></div>
+
+ <div class="secthead" style="margin-top:8px"><h2>Performance</h2><span class="muted" style="font-size:12.5px" id="ovAnNote">Loading live numbers…</span></div>
+ <div class="plat" id="ovPlat"></div>
+ <div class="kpis" id="ovKpis"></div>
+
+ <div class="grid2">
+  <div class="panel log">
+   <div class="head"><div><h3>Today's system report</h3><p class="sum" id="logSum"></p></div><button class="btn" id="logToggle" aria-expanded="false">Show full report</button></div>
+   <pre id="logBody" hidden></pre>
+  </div>
+  <div class="panel"><h3>This week at a glance</h3><div id="ovTotals"></div></div>
+ </div>
+
+ <h2 style="margin-top:8px">Schedule</h2>
+ <div class="weekrow" id="ovWeek"></div>
+
+ <div class="attn">
+  <div class="panel"><h3 id="attnTitle">Pending review</h3><ul id="attnMine"></ul></div>
+  <div class="panel"><h3>Needs changes</h3><ul id="attnRev"></ul></div>
+  <div class="panel"><h3>Denied, not posted or delayed</h3><ul id="attnMiss"></ul></div>
+ </div>
+</section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.weekgrid{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.weekgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.wcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
+.wcol header{display:flex;justify-content:space-between;align-items:baseline}
+.wcol header a{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
+.wcol header a:hover{color:var(--accent)}
+.mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
+.mini:hover{outline:1px solid var(--accent)}
+.mini .tm{font-size:12px;color:var(--muted);display:block}.mini .tt{font-size:13.5px;font-weight:600;display:block;line-height:1.25}
+</style>
+<section id="v-week" hidden>
+ <div class="top"><div><h1>This week</h1><p>Five posts a day, Monday to Friday. Times are proposed slots. Click a day to review it, or a post to open it.</p></div></div>
+ <div class="legend" id="legend"></div>
+ <div class="weekgrid" id="weekGrid"></div>
+ <p class="muted" style="margin:0;font-size:13px">The 5 test posts show on today until they're approved and posted. The other days show the planned mix as placeholders until the system generates them.</p>
+</section>
+
+<style>
+.daynav{display:flex;gap:8px;flex-wrap:wrap}
+.daynav a{min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px}
+.daynav a[aria-current=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.posts{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%}
+.card:hover{border-color:var(--accent)}
+.card .img{position:relative;aspect-ratio:4/5;background:var(--sunk)}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .badge{position:absolute;top:8px;right:8px;background:#000000b0;color:#fff;font-size:12px;border-radius:999px;padding:2px 9px}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.card .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.card .ttl{font-weight:600;font-size:14.5px;line-height:1.3}
+.card .meta{font-size:12.5px;color:var(--muted)}
+.card .cap{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:4px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.ph b{font-family:var(--display);font-size:24px;line-height:1.05}.ph span{font-size:12.5px;opacity:.85}
+.ph em{font-style:normal;align-self:flex-start;margin-bottom:auto;font-size:11.5px;background:#ffffff26;border-radius:999px;padding:2px 9px}
+.t1{--c1:#1D5C9E;--c2:#13202B}.t2{--c1:#2F6B48;--c2:#13202B}.t3{--c1:#A86A12;--c2:#3A2C12}.t4{--c1:#BB162B;--c2:#2A1216}
+.fb{font-size:12px;color:var(--warn);font-weight:600}
+</style>
+<section id="v-day" hidden>
+ <div class="top"><div><h1 id="dayTitle"></h1><p id="daySub"></p></div><div class="daynav" id="dayNav"></div></div>
+ <div class="posts" id="dayPosts"></div>
+</section>
+
+<style>
+.chart{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:10px;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
+.chart .col span{flex:1;border-radius:3px 3px 0 0}
+.xl{display:flex;gap:10px}.xl span{flex:1;text-align:center;font-size:12px;color:var(--muted);padding-top:4px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--muted);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section id="v-analytics" hidden>
+ <div class="top"><div><h1>Analytics</h1><p id="anNote">Loading live numbers…</p></div></div>
+ <div class="plat" id="anPlat"></div>
+ <div class="kpis" id="anKpis"></div>
+ <div class="grid2">
+  <div class="panel"><h3 id="anChartT">Weekly totals</h3><div class="chart" id="anChart"></div><div class="xl" id="anX"></div><p class="muted" style="font-size:12.5px;margin:8px 0 0" id="anChartNote"></p></div>
+  <div class="panel"><h3 id="anTopT">Top posts, last 30 days</h3><div class="scroll"><table class="stack"><thead id="anTopH"></thead><tbody id="anTop"></tbody></table></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Post log by code</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Every post the system made, linked to its live Facebook and Instagram posts. Also saved on the server as Content History\post_log.csv.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Post</th><th>Posted</th><th class="n">FB views</th><th class="n">FB interactions</th><th class="n">IG views</th><th class="n">IG reach</th><th class="n">IG interactions</th></tr></thead><tbody id="anLog"></tbody></table></div></div>
+</section>
+
+<section id="v-log" hidden>
+ <div class="top"><div><h1>System report</h1><p>The daily report the system emails to marketing@kalidykia.com, kept here so nobody has to dig through email.</p></div></div>
+ <div class="panel log"><h3 id="logSubj"></h3><pre id="logFull"></pre></div>
+</section>
+
+</main>
+</div>
+
+<style>
+dialog{border:0;padding:0;border-radius:12px;width:min(1180px,96vw);max-height:94vh;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0b131bb3}
+.pv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-height:94vh}
+@media(max-width:860px){.pv{grid-template-columns:minmax(0,1fr);overflow-y:auto}}
+.pv-l{background:#0b131b;display:flex;flex-direction:column;justify-content:center;padding:14px;gap:10px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:6px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;max-height:76vh;display:flex;align-items:center;justify-content:center}
+.slide img{max-width:100%;max-height:100%;display:block;border-radius:4px}
+.slide .ph{border-radius:4px}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.snav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer;font-size:18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:#ffffff50;cursor:pointer}
+.dots button[aria-current=true]{background:#fff}
+.pv-r{overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.pv-r header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.close{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 12px;min-height:40px;cursor:pointer;border-bottom:2px solid transparent;font-weight:500}
+.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.captxt{white-space:pre-wrap;font:14px/1.55 var(--body);background:var(--sunk);border-radius:6px;padding:12px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--muted)}
+.flow span{padding:2px 8px;border-radius:999px;background:var(--sunk)}.flow span.on{background:var(--ink);color:var(--surface)}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:6px;padding:10px 12px;font-size:13.5px}
+.cmts{display:flex;flex-direction:column;gap:8px}
+.cmt{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+.cmt.fbk{border-left:4px solid var(--warn)}.cmt.done{opacity:.65;border-left-color:var(--good)}.cmt.sys{background:var(--sunk);border:0;font-size:13px}
+.cmt .who{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.cmt .who b{color:var(--ink)}
+.cmt p{margin:0;white-space:pre-wrap}
+.cmt .addr{margin-top:6px}
+.compose textarea{width:100%;min-height:80px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface);color:var(--ink)}
+.compose .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.vers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.vers .lab{font-size:12.5px;color:var(--muted);margin-right:2px}
+.vers .lab{color:#ffffffa8}
+.vers button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;cursor:pointer}
+.vers button[aria-pressed=true]{background:#fff;color:#0B1A24;border-color:#fff}
+.vers .dl{margin-left:auto;border-color:#fff;display:inline-flex;align-items:center;gap:6px}
+.vers .dl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vers .dl[disabled]{opacity:.6;cursor:progress}
+.vnote{font-size:13px;color:#ffffffb8;margin:-4px 0 10px}.vnote b{color:#fff}
+.vtag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--muted)}
+.card .vb{position:absolute;top:8px;left:8px;background:#000000b0;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;min-height:38px;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:14px;z-index:99}
+</style>
+<dialog id="pv" aria-label="Post review">
+ <div class="pv">
+  <div class="pv-l">
+   <div class="vers" id="pvVers"></div><div class="vnote" id="pvVnote"></div>
+   <div class="slides" id="slides" tabindex="0" aria-label="Slides"></div>
+   <div class="snav"><button id="prev" aria-label="Previous slide">‹</button><div><div id="scount" style="text-align:center;font-size:13px;margin-bottom:6px"></div><div class="dots" id="dots"></div></div><button id="next" aria-label="Next slide">›</button></div>
+  </div>
+  <div class="pv-r">
+   <header><div><div class="muted" id="pvWhen" style="font-size:13px"></div><h2 id="pvTitle"></h2></div><button class="close" id="pvClose" aria-label="Close">×</button></header>
+   <div class="facts" id="pvFacts"></div>
+   <div id="pvNote"></div>
+   <div id="pvLive"></div>
+   <div><span id="pvStatus"></span></div>
+   <div class="actions" id="pvActions"></div>
+   <div>
+    <div class="tabs" role="tablist"><button role="tab" id="tabIg" aria-selected="true">Instagram caption</button><button role="tab" id="tabFb" aria-selected="false">Facebook caption</button><button class="btn" id="copyCap" style="margin-left:auto;min-height:34px;padding:4px 10px">Copy</button></div>
+    <pre class="captxt" id="pvCap"></pre>
+   </div>
+   <div>
+    <h3 style="margin-bottom:8px">Comments and history</h3>
+    <div class="cmts" id="pvCmts"></div>
+   </div>
+   <form class="compose" id="compose">
+    <label for="myName" class="muted" style="font-size:13px">Your name</label>
+    <input id="myName" autocomplete="name" placeholder="So the team knows who commented" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;width:100%;box-sizing:border-box">
+    <label for="cmtText" class="muted" style="font-size:13px">Add a comment</label>
+    <textarea id="cmtText" placeholder="What should change, or what's your take?"></textarea>
+    <div class="row"><div class="seg" role="group" aria-label="Comment type"><button type="button" id="kFb" aria-pressed="true">Change request</button><button type="button" id="kDs" aria-pressed="false">Discussion</button></div><button class="btn primary" type="submit">Post comment</button></div>
+    <p class="muted" id="dbState" style="font-size:12.5px;margin:6px 0 0"></p>
+   </form>
+  </div>
+ </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* Saving: Auto Cadence's sign-in and database (desk_docs), mirrored to the Kalidy Social database so the
+   GitHub page and the server folder mover see the same approvals. Reads merge both; the newest change wins. */
+const BASE='https://kalidykia.github.io/kalidy-social/';
+const SBC=window.supabase.createClient(window.DESK_CONFIG.supabaseUrl,window.DESK_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+const KS={url:'https://tselmkzuwacnkrtwvqcp.supabase.co',key:'sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1'},KH={apikey:KS.key,'Content-Type':'application/json'};
+const COLL={posts:'social_posts',comments:'social_comments'};
+const stamp=d=>Date.parse(d&&(d.at||d.resolved_at||d.updated_at)||0)||0;
+function supa(){const subs={};
+ const pull=async t=>{const c=COLL[t],rows=[];for(let from=0;;from+=1000){const{data,error}=await SBC.from('desk_docs').select('path,data').eq('coll',c).order('path').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  const m=new Map(rows.map(x=>[x.path.slice(c.length+1),x.data]));
+  try{const r=await fetch(`${KS.url}/rest/v1/${t}?select=id,data`,{headers:KH,cache:'no-store'});if(r.ok)for(const x of await r.json()){const a=m.get(x.id);if(!a||stamp(x.data)>stamp(a))m.set(x.id,x.data)}}catch(e){}
+  (subs[t]||[]).forEach(f=>f({docs:[...m].map(([id,d])=>({id,data:()=>d}))}))};
+ return{doc(p){const[t,id]=p.split('/');return{async set(d){const c=COLL[t];const{error}=await SBC.from('desk_docs').upsert({path:c+'/'+id,coll:c,data:d,updated_at:new Date().toISOString()});if(error)throw error;
+   fetch(`${KS.url}/rest/v1/${t}`,{method:'POST',headers:{...KH,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,data:d})}).catch(()=>{});pull(t).catch(()=>{})}}},
+  collection(t){return{onSnapshot(cb,err){(subs[t]=subs[t]||[]).push(cb);const go=()=>pull(t).catch(e=>err&&err(e));go();setInterval(go,8000)}}}}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={pending:'Pending Review',approved:'Approved',posted:'Posted',revisions:'Needs Changes',denied:'Denied / Not Posted'};
+const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisions:'var(--warn)',denied:'var(--bad)'};
+const OLD={gm:'pending',saved:'pending',scheduled:'approved',published:'posted',missed:'denied'}; // statuses saved by the first version
+const TYPES={1:'Inventory slideshow',2:'Vehicle highlight',3:'Sold / deliveries',4:'Five-star review'};
+const BTN=[['Approve','approved','primary'],['Mark posted','posted',''],['Needs changes','revisions',''],['Deny / not posted','denied','danger'],['Back to pending','pending','']];
+let ver=1,data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=null,me=null,names={},open=null,slideI=0,capTab='ig',kind='feedback';
+
+const latest=p=>p.versions?.length?p.versions[p.versions.length-1].v:1;
+const vObj=(p,v)=>{const vs=p.versions;if(!vs?.length)return p;return vs.find(x=>x.v===v)||vs[vs.length-1]};
+const stOf=p=>{if(p.waiting&&!status[p.id])return 'waiting';const r=status[p.id];let s=OLD[r?.status]||r?.status||'pending';
+ if(r&&(r.v||1)<latest(p)&&(s==='revisions'||s==='approved'))s='pending';return s};
+const chip=s=>{s=OLD[s]||s;return `<span class="chip s-${s}">${s==='waiting'?'Not generated yet':ST[s]}</span>`};
+const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolved).length;
+const dayOf=k=>data.days.find(d=>d.key===k);
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+let todayKey='mon';
+/* Test posts roll forward: any real post not yet posted or denied shows on today until it is. Placeholders on that day step aside. */
+const isoLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
+ const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
+ data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
+  const st=stOf(p),stay=st==='posted'||st==='denied';
+  /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
+  const when=stay&&status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null;
+  const d=stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
+  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date});
+ const hasReal=new Set(data.posts.filter(p=>p.real).map(p=>p.day));data.posts.forEach(p=>{if(!p.real)p.hidden=hasReal.has(p.day)})}
+const shown=()=>data.posts.filter(p=>!p.hidden);
+function nm(id){return id?(names[id]||id):'Someone'}
+function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+
+function visual(p,i=0,big=false,v){
+ const o=vObj(p,v);if(p.real&&o.slides?.[i])return `<img src="${esc(o.slides[i])}" alt="${esc(p.title)} V${o.v||1} slide ${i+1}" loading="lazy">`;
+ if(p.real&&p.slides?.[i])return `<img src="${esc(p.slides[i])}" alt="${esc(p.title)} slide ${i+1}" loading="lazy">`;
+ return `<div class="ph t${p.type}"><em>${p.waiting?'Waiting on photos':'Placeholder'}</em><b>${esc(p.theme)}</b><span>Type ${p.type}: ${TYPES[p.type]}${big?` · slide ${i+1} of ${p.slides_n}`:''}</span></div>`;
+}
+function card(p){
+ const s=stOf(p),f=fbOpen(p);
+ return `<button class="card" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
+ <div class="body"><div class="row"><span class="meta">${esc(p.time)} · Type ${p.type}</span>${chip(s)}</div>
+ <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
+ <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
+ ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
+ ${f?`<div class="fb">${f} open feedback</div>`:''}</div></button>`;
+}
+function counts(ps){const c={};ps.forEach(p=>{const s=stOf(p);c[s]=(c[s]||0)+1});return c}
+function bar(ps){const c=counts(ps),n=ps.length||1;return `<div class="bar">${Object.entries(c).map(([s,v])=>`<span style="width:${v/n*100}%;background:${s==='waiting'?'var(--warn)':SC[s]}" title="${esc(ST[s]||'Not generated yet')}: ${v}"></span>`).join('')}</div>`}
+
+function renderOverview(){
+ const ps=shown(),c=counts(ps);
+ const ok=(c.approved||0)+(c.posted||0);
+ $('ovSub').textContent=`${ps.length} posts planned · ${ok} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`;
+ $('navWeek').textContent=c.pending||'';
+ $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
+ $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
+  return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${bar(dp)}
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div></a>`}).join('');
+ const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)} ${esc(p.time)} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
+ const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
+ $('attnMine').innerHTML=mine.length?mine.slice(0,8).map(li).join(''):'<li class="empty">Nothing waiting for review.</li>';
+ const rev=ps.filter(p=>stOf(p)==='revisions');
+ $('attnRev').innerHTML=rev.length?rev.map(li).join(''):'<li class="empty">Nothing needs changes.</li>';
+ const miss=ps.filter(p=>['denied','waiting'].includes(stOf(p)));
+ $('attnMiss').innerHTML=miss.length?miss.map(li).join(''):'<li class="empty">Nothing denied or delayed.</li>';
+ if(log){$('logSum').textContent=log.summary;$('logBody').textContent=log.body}
+}
+function renderWeek(){
+ $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
+ $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
+  return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${bar(dp)}
+  ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}</div>`}).join('');
+}
+function renderDay(k){
+ const d=dayOf(k)||data.days[0];if(!d)return;
+ const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
+ $('dayTitle').textContent=fmtDate(d.date);
+ $('daySub').textContent=`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
+ $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
+ $('dayPosts').innerHTML=dp.map(card).join('');
+}
+/* Live analytics: saved by the analytics builder (Composio) into the dashboard database. */
+const AN_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics?id=eq.latest&select=data',AN_KEY='sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1';
+let AN=null,anErr=false,plat='Facebook';
+const PLATS=[['Facebook','Facebook'],['Instagram','Instagram'],['Search','Google Search'],['GBP','Google Business']];
+const nf=n=>n==null?'–':n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':Math.round(n).toLocaleString();
+const pct=(a,b)=>a==null||!b?null:Math.round((a-b)/b*100);
+const sum=(arr,k)=>arr.reduce((t,x)=>t+(x[k]||0),0);
+function tile(l,v,cur,prev,lowerBetter,ctxText){const p=pct(cur,prev);const good=p==null?'':((p>=0)!==!!lowerBetter?'up':'down');
+ const c=ctxText??(p==null?'':`${p>0?'+':''}${p}% vs previous`);return `<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span><span class="ctx ${good}">${c||'&nbsp;'}</span></div>`}
+function igDays(n,off=0){const d=AN.instagram.daily;return d.slice(Math.max(0,d.length-n-off),d.length-off)}
+function kpis(el){
+ if(!AN){el.innerHTML=`<div class="kpi"><span class="lab">${anErr?'Live numbers could not be loaded':'Loading'}</span><span class="val">–</span><span class="ctx">${anErr?'Reload the page to try again.':'&nbsp;'}</span></div>`;return}
+ if(plat==='Instagram'){const i=AN.instagram,l=i.last7||{},p=i.prev7||{},a=igDays(7),b=igDays(7,7);
+  el.innerHTML=tile('Views (7 days)',nf(l.views),l.views,p.views)+tile('Avg daily reach',nf(sum(a,'reach')/(a.length||1)),sum(a,'reach'),sum(b,'reach'))+tile('Accounts engaged',nf(l.accounts_engaged),l.accounts_engaged,p.accounts_engaged)
+  +tile('Interactions',nf(l.total_interactions),l.total_interactions,p.total_interactions)+tile('Profile visits',nf(l.profile_views),l.profile_views,p.profile_views)
+  +tile('Followers',nf(i.followers),null,null,false,`+${sum(a,'new_followers')} new this week`);return}
+ if(plat==='Search'){const l=AN.search.last28,p=AN.search.prev28;
+  el.innerHTML=tile('Clicks (28 days)',nf(l.clicks),l.clicks,p.clicks)+tile('Impressions',nf(l.impressions),l.impressions,p.impressions)
+  +tile('Click-through rate',(l.ctr*100).toFixed(1)+'%',l.ctr,p.ctr)+tile('Avg position',l.position??'–',l.position,p.position,true,p.position?`${(l.position-p.position)>0?'+':''}${(l.position-p.position).toFixed(1)} vs previous (lower is better)`:'');return}
+ if(plat==='Facebook'){const f=AN.facebook;if(!f){el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Facebook</span><span class="val" style="font-size:22px">Connected, waiting for the next refresh</span><span class="ctx">Numbers appear after the next scheduled refresh.</span></div>`;return}
+  const l=f.last7||{},p=f.prev7||{};
+  el.innerHTML=tile('Views (7 days)',nf(l.views),l.views,p.views)+tile('Avg daily viewers',nf(l.avg_daily_viewers),l.avg_daily_viewers,p.avg_daily_viewers)+tile('Engagements',nf(l.engagements),l.engagements,p.engagements)
+  +tile('Video views',nf(l.video_views),l.video_views,p.video_views)+tile('Followers',nf(f.followers),null,null,false,`+${l.new_follows||0} new, −${l.unfollows||0} lost this week`);return}
+ el.innerHTML=`<div class="kpi" style="grid-column:1/-1"><span class="lab">Google Business Profile</span><span class="val" style="font-size:22px">Waiting for the monthly export</span><span class="ctx">Drop the Performance CSV from your Business Profile into 04 - Incoming Assets\\Google Business.</span></div>`}
+function platBtns(el){el.innerHTML=PLATS.map(([k,n])=>`<button aria-pressed="${k===plat}" data-plat="${k}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-plat]');if(b){plat=b.dataset.plat;render()}}}
+function anNote(){if(!AN)return anErr?'Live numbers could not be loaded.':'Loading live numbers…';
+ const t=new Date(AN.updated_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ return plat==='Facebook'?`Kalidy Kia Page · last 7 days vs the 7 before · updated ${t}`:plat==='Instagram'?`@${AN.instagram.username} · last 7 days vs the 7 before · updated ${t}`:plat==='Search'?`kalidykia.com in Google Search · last 28 days vs the 28 before · Google's data runs about 2 days behind · updated ${t}`:`Updated ${t}`}
+function weeks(rows,key){const out=[];for(let i=rows.length;i>0;i-=7){const w=rows.slice(Math.max(0,i-7),i);out.unshift({label:new Date(w[0].date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),v:sum(w,key)})}return out.slice(-8)}
+function renderLog(){const tb=$('anLog');if(!tb)return;const ps=data.posts.filter(p=>p.real&&p.code).sort((a,b)=>a.code<b.code?1:-1);
+ const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t;
+ tb.innerHTML=ps.map(p=>{const L=linkOf(p.code),f=L.facebook||{},g=L.instagram||{};
+  return `<tr><td><button class="linkish pcode" data-post="${esc(p.id)}" style="all:unset;cursor:pointer" title="Open post">${esc(p.code)}</button></td><td>${esc(p.title)}<div class="muted" style="font-size:12px">Type ${p.type} · ${esc(ST[stOf(p)]||'')}</div></td><td>${esc(L.posted_at?new Date(L.posted_at+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'–')}</td><td class="n">${lk(f.permalink,nf(f.views))}</td><td class="n">${nf(f.interactions)}</td><td class="n">${lk(g.permalink,nf(g.views))}</td><td class="n">${nf(g.reach)}</td><td class="n">${nf(g.interactions)}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">No posts yet.</td></tr>'}
+function renderAnalytics(){renderLog();
+ platBtns($('anPlat'));kpis($('anKpis'));$('anNote').textContent=anNote();
+ const ch=$('anChart'),x=$('anX'),th=$('anTopH'),tb=$('anTop');
+ if(!AN||plat==='GBP'||(plat==='Facebook'&&!AN.facebook)){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
+ const ig=plat==='Instagram',fb=plat==='Facebook',W=ig?weeks(AN.instagram.daily,'reach'):fb?weeks(AN.facebook.daily,'views'):weeks(AN.search.daily,'clicks'),mx=Math.max(...W.map(w=>w.v),1),col=ig?'#C13584':fb?'#1877F2':'#1A73E8';
+ $('anChartT').textContent=ig?'Instagram reach by week':fb?'Facebook views by week':'Website clicks from Google by week';
+ ch.innerHTML=W.map(w=>`<div class="col"><span style="height:${w.v/mx*100}%;background:${col}" title="Week of ${w.label}: ${w.v.toLocaleString()}"></span></div>`).join('');
+ x.innerHTML=W.map(w=>`<span>${w.label}</span>`).join('');
+ $('anChartNote').textContent=ig?'Daily reach added up for each week (a person reached on two days counts twice).':fb?'Times the Page\'s posts, reels and stories were seen, added up for each week.':'Clicks from Google Search results to kalidykia.com.';
+ if(fb){$('anTopT').textContent='Facebook posts, last 30 days';th.innerHTML='<tr><th>Post</th><th>Views</th><th>Viewers</th><th>Interactions</th></tr>';
+  const ps=[...AN.facebook.posts].sort((a,b)=>(b.views||0)-(a.views||0));
+  tb.innerHTML=ps.map(p=>`<tr><td><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.caption||'(no caption)')}</a><div class="muted" style="font-size:12px">${esc(new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></td><td class="n">${nf(p.views)}</td><td class="n">${nf(p.viewers)}</td><td class="n">${nf(p.interactions)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No posts in the last 30 days.</td></tr>';return}
+ if(ig){$('anTopT').textContent='Instagram posts, last 30 days';th.innerHTML='<tr><th>Post</th><th>Type</th><th>Views</th><th>Reach</th><th>Interactions</th></tr>';
+  const ps=[...AN.instagram.posts].sort((a,b)=>(b.views||0)-(a.views||0));
+  tb.innerHTML=ps.map(p=>`<tr><td><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.caption||'(no caption)')}</a><div class="muted" style="font-size:12px">${esc(new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></td><td>${esc(p.type)}</td><td class="n">${nf(p.views)}</td><td class="n">${nf(p.reach)}</td><td class="n">${nf(p.interactions)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No posts in the last 30 days.</td></tr>'}
+ else{$('anTopT').textContent='Top Google searches, last 28 days';th.innerHTML='<tr><th>Search</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr>';
+  tb.innerHTML=AN.search.queries.map(q=>`<tr><td>${esc(q.query)}</td><td class="n">${nf(q.clicks)}</td><td class="n">${nf(q.impressions)}</td><td class="n">${q.position}</td></tr>`).join('')}
+}
+function loadAnalytics(){fetch(AN_URL,{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AN=j[0]?.data||null;anErr=!AN;render()}).catch(()=>{anErr=true;render()})}
+loadAnalytics();setInterval(loadAnalytics,15*60*1000);
+function view(){
+ const h=location.hash.slice(1)||'overview',v=h.startsWith('day-')?'day':h;
+ const known=['overview','week','day','analytics','log'];const vv=known.includes(v)?v:'overview';
+ for(const k of known)$('v-'+k).hidden=k!==vv;
+ document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(a.getAttribute('href')==='#overview'&&vv==='overview')?'page':'false'));
+ render();
+}
+function render(){place();$('goToday').href='#day-'+todayKey;
+ const h=location.hash.slice(1)||'overview';
+ if(!data.posts.length)return;
+ renderOverview();platBtns($('ovPlat'));kpis($('ovKpis'));$('ovAnNote').textContent=anNote();
+ if(h==='week')renderWeek();
+ if(h.startsWith('day-'))renderDay(h.slice(4));
+ if(h==='analytics')renderAnalytics();
+ if(log){$('logSubj').textContent=log.subject;$('logFull').textContent=log.body}
+}
+addEventListener('hashchange',view);
+$('logToggle').addEventListener('click',e=>{const b=$('logBody');b.hidden=!b.hidden;e.target.textContent=b.hidden?'Show full report':'Hide full report';e.target.setAttribute('aria-expanded',String(!b.hidden))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){e.preventDefault();openPost(b.dataset.post)}});
+
+/* post review */
+function openPost(id){open=data.posts.find(p=>p.id===id);if(!open)return;slideI=0;ver=latest(open);capTab='ig';drawPost();if(!$('pv').open)$('pv').showModal();$('slides').scrollTo({left:0})}
+function drawPost(){
+ const p=open,s=stOf(p),o=vObj(p,ver),n=o.slides_n||p.slides_n,L=latest(p);
+ const vs=p.versions||[];
+ $('pvVers').innerHTML=p.real?`<span class="lab">Version</span>`+(vs.length?vs:[{v:1}]).map(x=>`<button data-v="${x.v}" aria-pressed="${x.v===o.v||(!o.v&&x.v===1)}">V${x.v}${x.v===L?' · latest':''}</button>`).join('')
+  +`<button class="dl" id="dlAll" title="Download every slide and the captions for this version as one zip file"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all (V${o.v||1})</button>`:'';
+ $('pvVnote').innerHTML=p.real&&o.note?`<b>V${o.v}:</b> ${esc(o.note)}${o.at?` · ${esc(new Date(o.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}`:''}${o.v!==L?' · <b>older version</b>, view only':''}`:'';
+ $('slides').innerHTML=Array.from({length:n},(_,i)=>`<div class="slide">${visual(p,i,true,ver)}</div>`).join('');
+ $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
+ $('scount').textContent=n>1?`Slide ${slideI+1} of ${n}`:'Single image';
+ $('prev').hidden=$('next').hidden=n<2;
+ $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`);
+ $('pvTitle').textContent=p.real?p.title:p.theme;
+ $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
+ $('pvNote').innerHTML=p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'';
+ const r=status[p.id],stale=r&&(r.v||1)<L&&s==='pending'&&(OLD[r.status]||r.status)!=='pending';
+ $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
+ $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
+  BTN.filter(b=>b[1]!==s).map(([l,to,st])=>`<button class="btn ${st}" data-to="${to}">${esc(l)}</button>`).join('')+(db?'':' <span class="muted" style="font-size:12.5px;align-self:center">Saving is unavailable here, so changes won\'t stick.</span>');
+ drawCap();drawCmts();drawLive();
+}
+const LINK_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics';
+const linkOf=c=>AN?.post_links?.[c]||{};
+function drawLive(){const p=open,el=$('pvLive');if(!p?.code||!p.real){el.innerHTML='';return}
+ const L=linkOf(p.code),s=stOf(p);
+ const row=(k,lab)=>{const x=L[k]||{};const nums=k==='facebook'?[['views',x.views],['interactions',x.interactions]]:[['views',x.views],['reach',x.reach],['interactions',x.interactions]];
+  return `<div class="lrow"><b>${lab}</b>${x.permalink?`<a href="${esc(x.permalink)}" target="_blank" rel="noopener">Open post</a><span class="muted">${nums.filter(n=>n[1]!=null).map(n=>`${nf(n[1])} ${n[0]}`).join(' · ')||'numbers at next refresh'}${x.method==='manual'?' · set by hand':x.method==='auto'?' · matched automatically':''}</span>`:`<span class="muted">${s==='posted'?'Not matched yet':'Links up after it is posted'}</span>`}
+  <button class="btn mini2" data-edit="${k}">${x.permalink?'Change':'Paste link'}</button></div><div class="lrow" data-form="${k}" hidden><input placeholder="Paste the ${lab} post link" value="${esc(x.method==='manual'?x.permalink:'')}"><button class="btn primary mini2" data-save="${k}">Save</button>${x.permalink?`<button class="btn mini2" data-clear="${k}">Remove link</button>`:''}</div>`};
+ el.innerHTML=`<div class="live"><h4>Live posts</h4>${row('facebook','Facebook')}${row('instagram','Instagram')}</div>`}
+async function saveLink(k,val){const c=open.code,cur=(manualLinks[c]||{});const data={...cur,[k]:val};
+ const r=await fetch(LINK_URL,{method:'POST',headers:{apikey:AN_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'link:'+c,data})});
+ if(!r.ok)throw 0;manualLinks[c]=data;AN=AN||{};AN.post_links=AN.post_links||{};const L=AN.post_links[c]=AN.post_links[c]||{};
+ if(val)L[k]={permalink:val,method:'manual'};else delete L[k];drawLive();toast(val?'Link saved. Numbers fill in at the next refresh (about 6:40 AM and 2:40 PM).':'Link removed.')}
+let manualLinks={};
+function loadLinks(){fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}
+loadLinks();
+$('pvLive').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),sv=e.target.closest('[data-save]'),cl=e.target.closest('[data-clear]');
+ if(ed){const f=$('pvLive').querySelector(`[data-form="${ed.dataset.edit}"]`);f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
+ const k=(sv||cl)?.dataset.save||(sv||cl)?.dataset.clear;if(!k)return;
+ const v=sv?$('pvLive').querySelector(`[data-form="${k}"] input`).value.trim():'';
+ if(sv&&!/^https:\/\/(www\.|m\.)?(facebook\.com|fb\.com|instagram\.com)\//i.test(v)){toast('Paste a facebook.com or instagram.com post link.');return}
+ try{await saveLink(k,v)}catch(_){toast("That didn't save. Try again in a moment.")}});
+// Find a post by code or title
+const findIn=$('findIn'),findOut=$('findOut');
+findIn.addEventListener('input',()=>{const q=findIn.value.trim().toLowerCase();if(!q){findOut.hidden=true;return}
+ const hits=data.posts.filter(p=>p.real&&((p.code||'')+' '+(p.title||'')+' '+(p.versions||[]).map(v=>v.folder||'').join(' ')).toLowerCase().includes(q)).slice(0,12);
+ findOut.innerHTML=hits.length?hits.map(p=>`<li><button data-find="${esc(p.id)}"><span class="pcode">${esc(p.code||'')}</span>${esc(p.title)} · ${esc(ST[stOf(p)]||'')}</button></li>`).join(''):'<li style="padding:8px;color:#5b6773;font-size:13px">No posts match.</li>';findOut.hidden=false});
+findOut.addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(!b)return;findOut.hidden=true;findIn.value='';openPost(b.dataset.find)});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))findOut.hidden=true});
+function drawCap(){
+ $('tabIg').setAttribute('aria-selected',capTab==='ig');$('tabFb').setAttribute('aria-selected',capTab==='fb');
+ $('pvCap').textContent=open.real?(vObj(open,ver).caption||open.caption)[capTab]:'The caption is written when the system generates this post.';
+}
+function drawCmts(){
+ const list=comments.filter(c=>c.post===open.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
+ $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}</div>`:
+ `<div class="cmt ${c.kind==='feedback'?'fbk':''} ${c.resolved?'done':''}"><div class="who"><span><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} · ${c.kind==='feedback'?'Change request':'Discussion'}${c.resolved?' · addressed':''}</span><span>${esc(ago(c.at))}</span></div><p>${esc(c.text)}</p>
+ ${c.kind==='feedback'&&!c.resolved?`<div class="addr"><button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px" data-resolve="${esc(c.id)}">Mark addressed</button></div>`:''}</div>`).join(''):'<p class="empty" style="margin:0">No comments yet.</p>';
+ $('dbState').textContent=db?'Comments and status changes save to Auto Cadence for every manager. Updates show within about 10 seconds.':'Saving is unavailable: sign in to Auto Cadence again.';
+}
+function go(i){const n=(vObj(open,ver).slides_n||open.slides_n);slideI=Math.max(0,Math.min(n-1,i));$('slides').children[slideI]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+$('prev').addEventListener('click',()=>go(slideI-1));$('next').addEventListener('click',()=>go(slideI+1));
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('slides').addEventListener('scroll',()=>{const el=$('slides'),i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slideI){slideI=i;$('scount').textContent=`Slide ${i+1} of ${(vObj(open,ver).slides_n||open.slides_n)}`;$('dots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}},{passive:true});
+$('pv').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')go(slideI-1);if(e.key==='ArrowRight')go(slideI+1)});
+async function downloadAll(btn){
+ const p=open,o=vObj(p,ver),name=(o.folder||(p.title||p.id).replace(/[^\w\-]+/g,'-'))+(o.folder?'':`_V${o.v||1}`);
+ if(!window.JSZip){toast('Download tool did not load. Check your connection and reload.');return}
+ const t=btn.textContent;btn.disabled=true;btn.lastChild.textContent=' Preparing…';
+ try{const z=new JSZip(),dir=z.folder(name);
+  const list=o.files?.length?o.files:(o.slides||p.slides||[]);
+  await Promise.all(list.map(async(u,i)=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u);
+   const fn=o.files?.length?u.split('/').pop():`${String(i+1).padStart(2,'0')}.jpg`;dir.file(fn,await r.blob())}));
+  if(!list.some(u=>u.endsWith('caption.txt'))){const c=o.caption||p.caption||{};dir.file('caption.txt',`=== INSTAGRAM ===\n${c.ig||''}\n\n=== FACEBOOK ===\n${c.fb||''}\n`)}
+  const blob=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.zip';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(`Downloaded ${name}.zip`)}
+ catch(e){toast('Download failed. Reload the page and try again.')}
+ finally{btn.disabled=false;btn.lastChild.textContent=` Download all (V${o.v||1})`}}
+$('pvVers').addEventListener('click',e=>{if(e.target.closest('#dlAll')){downloadAll(e.target.closest('#dlAll'));return}const b=e.target.closest('[data-v]');if(!b||!open)return;ver=+b.dataset.v;slideI=0;drawPost();$('slides').scrollTo({left:0})});
+$('pvClose').addEventListener('click',()=>$('pv').close());
+$('pv').addEventListener('close',()=>{open=null});
+$('pv').addEventListener('click',e=>{if(e.target===$('pv'))$('pv').close()});
+$('tabIg').addEventListener('click',()=>{capTab='ig';drawCap()});$('tabFb').addEventListener('click',()=>{capTab='fb';drawCap()});
+$('copyCap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('pvCap').textContent);toast('Caption copied')}catch(e){toast('Copy was blocked here; select the text instead')}});
+$('kFb').addEventListener('click',()=>{kind='feedback';$('kFb').setAttribute('aria-pressed','true');$('kDs').setAttribute('aria-pressed','false')});
+$('kDs').addEventListener('click',()=>{kind='discussion';$('kDs').setAttribute('aria-pressed','true');$('kFb').setAttribute('aria-pressed','false')});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function needName(){if(me)return false;if(!me){toast('Add your name first so the team knows who it was.');$('myName').focus();return true}try{localStorage.setItem('kkName',me)}catch(e){}return false}
+async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;if(open?.real&&c.v==null)c.v=ver;
+ if(db){try{await db.doc('comments/'+c.id).set(c)}catch(e){toast('That didn\'t save. Sign in to Auto Cadence again and retry.');return false}}else{comments.push(c);drawCmts();render()}return true}
+$('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;if(needName())return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
+ const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open)};
+ if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save. Sign in to Auto Cadence again and retry.');b.disabled=false;return}}else{status[open.id]=rec}
+ await addComment({post:open.id,kind:'status',from,to});
+ if(!db){drawPost();render()}toast(ST[to]);
+});
+$('pvCmts').addEventListener('click',async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const c=comments.find(x=>x.id===b.dataset.resolve);if(!c||needName())return;
+ const u={...c,resolved:true,resolvedBy:me,resolvedAt:new Date().toISOString()};
+ if(db){try{await db.doc('comments/'+c.id).set(u)}catch(err){toast('That didn\'t save.')}}else{Object.assign(c,u);drawCmts();render()}});
+$('compose').addEventListener('submit',async e=>{e.preventDefault();const t=$('cmtText').value.trim();if(!t||!open||needName())return;
+ if(await addComment({post:open.id,kind,text:t,resolved:false}))$('cmtText').value='';});
+
+/* load */
+const abs=d=>{const fix=a=>Array.isArray(a)?a.map(x=>/^https?:/.test(x)?x:BASE+String(x).replace(/^\.?\//,'')):a;for(const p of d.posts||[]){p.slides=fix(p.slides);for(const v of p.versions||[]){v.slides=fix(v.slides);v.files=fix(v.files)}}return d};
+const gate=async()=>{const{data:{session}}=await SBC.auth.getSession();if(!session){document.body.innerHTML='<div style="padding:40px;font:16px/1.5 var(--body)"><h1>Sign in to Auto Cadence</h1><p>Social content opens inside Auto Cadence once you are signed in.</p><p><a class="btn primary" href="/#marketing" target="_top">Go to Auto Cadence</a></p></div>';return false}
+ try{const{data:n}=await SBC.rpc('desk_my_nick');if(n){document.body.innerHTML='<div style="padding:40px"><h1>No access</h1><p>Social content is for managers.</p></div>';return false}}catch(e){}
+ const OWNER='ce552cec-c4fb-467b-968a-2db1e4d1b0e4';let mk=(session.user.app_metadata||{}).role==='marketing';if(!mk){try{const{data:x}=await SBC.rpc('desk_is_marketing');mk=x===true}catch(e){}}
+ if(!mk&&session.user.id!==OWNER){document.body.innerHTML='<div style="padding:40px"><h1>No access</h1><p>Social content is open to Corey and the marketing logins only.</p></div>';return false}
+ const u=session.user,m=u.user_metadata||{};me=(m.full_name||m.name||u.email.split('@')[0]).trim();return true};
+const signedIn=gate();
+$('signOut').addEventListener('click',async e=>{e.preventDefault();await SBC.auth.signOut();top.location.href='/'});
+signedIn.then(ok=>ok&&Promise.all([fetch(BASE+'posts.json',{cache:'no-store'}).then(r=>r.json()),fetch(BASE+'log.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,l])=>{data=abs(d);log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'});
+view();
+(async()=>{
+ 
+ if(user){try{me=await user.id()}catch(e){}}
+ const fillNames=async()=>{if(!user)return;const ids=[...new Set([...comments.map(c=>c.by),...comments.map(c=>c.resolvedBy),...Object.values(status).map(s=>s.by),me].filter(Boolean))];try{const ps=await user.profiles(ids);for(const i of ids)names[i]=ps[i]?.name||names[i]||''}catch(e){}if(me)$('whoami').textContent=names[me]?'Signed in as '+names[me]:'';};
+ if(!(await signedIn))return;$('myName').value=me;$('myName').closest('form').querySelector('label[for=myName]').hidden=true;$('myName').hidden=true;$('whoami').textContent='Signed in as '+me;
+ db=supa();
+ if(!db){$('pvNotice').hidden=false;if(open)drawCmts();return}
+ const t=setTimeout(()=>toast('Still connecting to saved reviews…'),10000);
+ db.collection('posts').onSnapshot(s=>{clearTimeout(t);status={};s.docs.forEach(d=>status[d.id]=d.data());fillNames().then(()=>{render();if(open)drawPost()})},()=>clearTimeout(t));
+ db.collection('comments').onSnapshot(s=>{comments=s.docs.map(d=>({...d.data(),id:d.id}));fillNames().then(()=>{render();if(open)drawCmts()})});
+ fillNames();
+})();
+}
+</script>
+</body>
+</html>
