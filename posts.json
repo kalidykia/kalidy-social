@@ -1316,6 +1316,74 @@
    ],
    "slides_n": 1,
    "real": false
+  },
+  {
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "id": "2026-12-23-1",
+   "day": "wed",
+   "date": "2026-12-23",
+   "time": "11:30 AM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "real": true,
+   "title": "2022 Ford F-150 Lariat",
+   "detail": "Stock #K10893A · $46,000 Internet Special Price · BG17 Lime Pop · callouts: moonroof, bucket seats, touchscreen + CarPlay, 360 camera, digital cluster, FX4 / tow / wheels",
+   "code": "KK-261223-T2-01",
+   "slides": [
+    "img/wed-f150-1.jpg",
+    "img/wed-f150-2.jpg",
+    "img/wed-f150-3.jpg",
+    "img/wed-f150-4.jpg",
+    "img/wed-f150-5.jpg",
+    "img/wed-f150-6.jpg",
+    "img/wed-f150-7.jpg",
+    "img/wed-f150-8.jpg",
+    "img/wed-f150-9.jpg"
+   ],
+   "slides_n": 9,
+   "caption": {
+    "ig": "Lariat comfort, FX4 attitude. 🤘\n\nThis 2022 Ford F-150 Lariat 4x4 is on our lot now with the 5.0L V8, a twin-panel moonroof, 360-degree camera, leather bucket seats and the trailer tow package. Swipe through for the interior and the original window sticker.\n\nStock #K10893A – $46,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #okcars",
+    "fb": "Spotlight: 2022 Ford F-150 Lariat 4x4.\n\n• 5.0L V8, FX4 Off-Road Package\n• 39,976 miles\n• Twin-panel moonroof, leather bucket seats\n• 360-degree camera, 12-inch touchscreen\n• Trailer tow package, 20-inch chrome-like wheels\n• Stock #K10893A\n• Internet Special Price: $46,000\n\nFull photos and details: https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101\nQuestions or a test drive? Call 405-233-9202.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A",
+     "slides": [
+      "img/wed-f150-1.jpg",
+      "img/wed-f150-2.jpg",
+      "img/wed-f150-3.jpg",
+      "img/wed-f150-4.jpg",
+      "img/wed-f150-5.jpg",
+      "img/wed-f150-6.jpg",
+      "img/wed-f150-7.jpg",
+      "img/wed-f150-8.jpg",
+      "img/wed-f150-9.jpg"
+     ],
+     "slides_n": 9,
+     "caption": {
+      "ig": "Lariat comfort, FX4 attitude. 🤘\n\nThis 2022 Ford F-150 Lariat 4x4 is on our lot now with the 5.0L V8, a twin-panel moonroof, 360-degree camera, leather bucket seats and the trailer tow package. Swipe through for the interior and the original window sticker.\n\nStock #K10893A – $46,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #okcars",
+      "fb": "Spotlight: 2022 Ford F-150 Lariat 4x4.\n\n• 5.0L V8, FX4 Off-Road Package\n• 39,976 miles\n• Twin-panel moonroof, leather bucket seats\n• 360-degree camera, 12-inch touchscreen\n• Trailer tow package, 20-inch chrome-like wheels\n• Stock #K10893A\n• Internet Special Price: $46,000\n\nFull photos and details: https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101\nQuestions or a test drive? Call 405-233-9202.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "First post built on the new Type 2 rules: window sticker from Cadence, background picked by paint color, title banners on specs and sticker, logo banner on the rear shot. No Bigfoot yet (library in progress).",
+     "at": "2026-12-23T11:50:00-06:00",
+     "files": [
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/01.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/02.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/03.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/04.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/05.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/06.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/07.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/08.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/09.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A/caption.txt"
+     ]
+    }
+   ]
   }
  ]
 }
