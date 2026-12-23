@@ -388,8 +388,8 @@ function renderOverview(){
  $('navWeek').textContent=c.pending||'';
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
  $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
-  return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${bar(dp)}
-  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div></a>`}).join('');
+  return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${d.closed?`<p class="muted" style="margin:14px 0 4px;font-weight:600">${esc(d.closed)}</p>`:`${bar(dp)}
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}</a>`}).join('');
  const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)} ${esc(p.time)} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
  const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
  $('attnMine').innerHTML=mine.length?mine.slice(0,8).map(li).join(''):'<li class="empty">Nothing waiting for review.</li>';
@@ -402,14 +402,14 @@ function renderOverview(){
 function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
  $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
-  return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${bar(dp)}
+  return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
   ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
+ $('daySub').textContent=d.closed&&!dp.length?d.closed:`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('');
 }
@@ -522,21 +522,22 @@ async function saveLink(k,val){const c=open.code,cur=(manualLinks[c]||{});const 
  if(val)L[k]={permalink:val,method:'manual'};else delete L[k];drawLive();toast(val?'Link saved. Numbers fill in at the next refresh (about 6:40 AM and 2:40 PM).':'Link removed.')}
 let manualLinks={};
 // ---- Automatic tasks (status rows: analytics table, id task:<key>, written by each task when it finishes)
+const WKD=[1,2,3,4,5],NO_RUN=['2026-12-25'];
 const TASKS=[
- {k:'inventory',n:'Website inventory pull',d:'Prices, new arrivals and sold cars from kalidykia.com',t:['06:00','12:00'],days:'daily',on:'vid1 (Task Scheduler)'},
- {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:'daily',on:'vid1 (Task Scheduler)'},
- {k:'reviews',n:'New Google reviews',d:'Five-star reviews sorted for review posts (Composio)',t:['06:23'],days:'daily',on:'Claude scheduled task'},
- {k:'analytics',n:'Analytics refresh',d:'Instagram + Search Console numbers on this page',t:['06:41','14:41'],days:'daily',on:'Claude scheduled task'},
+ {k:'inventory',n:'Website inventory pull',d:'Prices, new arrivals and sold cars from kalidykia.com',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
+ {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
+ {k:'reviews',n:'New Google reviews',d:'Five-star reviews sorted for review posts (Composio)',t:['06:23'],days:WKD,on:'Claude scheduled task'},
+ {k:'analytics',n:'Analytics refresh',d:'Instagram + Search Console numbers on this page',t:['06:41','14:41'],days:WKD,on:'Claude scheduled task'},
  {k:'photos',n:'Customer delivery photos',d:'Kalidy Kia page tags, Corey, Kobe, Kellen (Facebook)',t:['12:47'],days:[1,4],on:'Claude scheduled task (needs Chrome open)'},
- {k:'generate',n:'Generate drafts',d:'Builds the day\u2019s posts into Pending Review',t:['07:00'],days:'daily',on:'Manual this week',manual:true},
- {k:'qc',n:'QC + email report',d:'Checks drafts, emails marketing@kalidykia.com',t:['08:00','12:00','16:00'],days:'daily',on:'Manual this week',manual:true}];
+ {k:'generate',n:'Generate drafts',d:'Builds the day\u2019s posts into Pending Review',t:['07:00'],days:WKD,on:'Manual this week',manual:true},
+ {k:'qc',n:'QC + email report',d:'Checks drafts, emails marketing@kalidykia.com',t:['08:00','12:00','16:00'],days:WKD,on:'Manual this week',manual:true}];
 let TASKST={},taskErr=false;
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function ctParts(d){const o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return o}
 function ctKey(d){const o=ctParts(d);return `${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}`}
 function hm12(t){let[h,m]=t.split(':').map(Number);return `${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 function taskSlots(t){const out=[],now=new Date();for(let i=-8;i<=8;i++){const d=new Date(now.getTime()+i*864e5),o=ctParts(d),wd=WD.indexOf(o.weekday);
- if(t.days!=='daily'&&!t.days.includes(wd))continue;t.t.forEach(x=>out.push({key:`${o.year}-${o.month}-${o.day} ${x}`,day:o.weekday,date:`${o.month}/${o.day}`,time:x}))}
+ if(!t.days.includes(wd)||NO_RUN.includes(`${o.year}-${o.month}-${o.day}`))continue;t.t.forEach(x=>out.push({key:`${o.year}-${o.month}-${o.day} ${x}`,day:o.weekday,date:`${o.month}/${o.day}`,time:x}))}
  return out.sort((a,b)=>a.key<b.key?-1:1)}
 function whenTxt(key){const nowK=ctKey(new Date()),today=nowK.slice(0,10),[dd,tt]=key.split(' ');const y=ctKey(new Date(Date.now()-864e5)).slice(0,10),tm=ctKey(new Date(Date.now()+864e5)).slice(0,10);
  const day=dd===today?'Today':dd===y?'Yesterday':dd===tm?'Tomorrow':new Date(dd+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});return `${day} ${hm12(tt)}`}
@@ -547,10 +548,10 @@ function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey
   else if(!due)pill='<span class="tpill wait">Not due yet</span>';
   else if(lastK&&lastK>=due.key)pill=st.ok===false?'<span class="tpill fail">Failed</span>':'<span class="tpill done">Done</span>';
   else{const mins=(new Date()-new Date(due.key.replace(' ','T')+':00'+(ctOffset())))/6e4;pill=!st?'<span class="tpill wait">Not run yet</span>':mins<60?'<span class="tpill wait">Due / running</span>':'<span class="tpill miss">Missed</span>'}
-  const plan=`${t.t.map(hm12).join(', ')}<span class="sm">${t.days==='daily'?'Every day':t.days.map(d=>WD[d]).join(' & ')}</span>`;
+  const plan=`${t.t.map(hm12).join(', ')}<span class="sm">${t.days.length===5?'Mon\u2013Fri':t.days.map(d=>WD[d]).join(' & ')}</span>`;
   const last=st&&st.at?`${whenTxt(lastK)}${st.summary?`<span class="sm">${esc(st.summary)}</span>`:''}`:'<span class="muted">\u2014</span>';
   return `<tr><td><span class="nm">${esc(t.n)}</span><span class="sm">${esc(t.d)}</span></td><td>${plan}</td><td>${esc(t.on)}</td><td>${last}</td><td>${pill}</td><td>${next?whenTxt(next.key):'\u2014'}</td></tr>`}).join('');
- $('taskNote').textContent=taskErr?'Couldn\u2019t load task status':'Updates when each task finishes \u00b7 times are Central'}
+ $('taskNote').textContent=taskErr?'Couldn\u2019t load task status':'Updates when each task finishes \u00b7 times are Central \u00b7 Mon\u2013Fri, none on Dec 25'}
 function ctOffset(){const d=new Date(),u=new Date(d.toLocaleString('en-US',{timeZone:'UTC'})),c=new Date(d.toLocaleString('en-US',{timeZone:'America/Chicago'}));const m=Math.round((c-u)/6e4),s=m<0?'-':'+',a=Math.abs(m);return `${s}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`}
 function loadTasks(){fetch(LINK_URL+'?id=like.task:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TASKST={};j.forEach(x=>TASKST[x.id.slice(5)]=x.data||{});taskErr=false;renderTasks()}).catch(()=>{taskErr=true;renderTasks()})}
 function loadLinks(){fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}

@@ -24,7 +24,8 @@
   {
    "key": "fri",
    "name": "Friday",
-   "date": "2026-12-25"
+   "date": "2026-12-25",
+   "closed": "Christmas Day · no posts"
   }
  ],
  "posts": [
@@ -1512,7 +1513,9 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": false,
+   "hidden": true,
+   "hidden_reason": "No posts on Christmas Day"
   },
   {
    "id": "2026-12-25-2",
@@ -1526,7 +1529,9 @@
     "Instagram"
    ],
    "slides_n": 6,
-   "real": false
+   "real": false,
+   "hidden": true,
+   "hidden_reason": "No posts on Christmas Day"
   },
   {
    "id": "2026-12-25-3",
@@ -1540,7 +1545,9 @@
     "Instagram"
    ],
    "slides_n": 4,
-   "real": false
+   "real": false,
+   "hidden": true,
+   "hidden_reason": "No posts on Christmas Day"
   },
   {
    "id": "2026-12-25-4",
@@ -1554,7 +1561,9 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": false,
+   "hidden": true,
+   "hidden_reason": "No posts on Christmas Day"
   },
   {
    "id": "2026-12-25-5",
@@ -1568,7 +1577,9 @@
     "Instagram"
    ],
    "slides_n": 1,
-   "real": false
+   "real": false,
+   "hidden": true,
+   "hidden_reason": "No posts on Christmas Day"
   },
   {
    "platforms": [
