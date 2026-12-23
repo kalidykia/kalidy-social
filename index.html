@@ -59,6 +59,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 @media(max-width:860px){.app{display:block}.rail{position:static;height:auto;padding:10px 0}.brand{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}.brand i{display:none}
 .nav{display:flex;overflow-x:auto;padding:0 6px}.nav a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:10px 12px}.nav a[aria-current=page]{border-bottom-color:var(--pencil)}.nav .sub{display:none}
 .railfoot{display:flex;gap:10px;align-items:center;padding-top:10px}.railfoot label{margin:0;white-space:nowrap}.railfoot p{display:none}main{padding:18px 16px 60px}}
+.mvl{white-space:nowrap}.mvl select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 4px;background:var(--surface);color:var(--ink);margin-left:4px}
 .pcode{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
 .find{position:relative;margin:4px 16px 14px}.live .lrow[hidden]{display:none}.find input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font:inherit;font-size:13px}
 .find input::placeholder{color:#ffffff8c}.find ul{list-style:none;margin:6px 0 0;padding:4px;background:#fff;border-radius:8px;box-shadow:0 8px 24px #0004;position:absolute;left:0;right:0;z-index:20;max-height:320px;overflow:auto}
@@ -340,7 +341,9 @@ function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data
   const st=stOf(p),stay=st==='posted'||st==='denied';
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
   const when=stay&&status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null;
-  const d=stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
+  const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
+  /* moved by hand: stays on the chosen day (a pending post moved to a day that has passed rides on today again) */
+  const d=mv&&(stay||mv>=td.date)?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
   p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date});
  const hasReal=new Set(data.posts.filter(p=>p.real).map(p=>p.day));data.posts.forEach(p=>{if(!p.real)p.hidden=hasReal.has(p.day)})}
 const shown=()=>data.posts.filter(p=>!p.hidden);
@@ -482,7 +485,7 @@ function drawPost(){
  $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
  $('scount').textContent=n>1?`Slide ${slideI+1} of ${n}`:'Single image';
  $('prev').hidden=$('next').hidden=n<2;
- $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`);
+ $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`)+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
  $('pvNote').innerHTML=p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'';
@@ -562,11 +565,17 @@ function needName(){me=($('myName').value||'').trim();if(!me){toast('Add your na
 async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;if(open?.real&&c.v==null)c.v=ver;
  if(db){try{await db.doc('comments/'+c.id).set(c)}catch(e){toast('That didn\'t save: you may only have view access.');return false}}else{comments.push(c);drawCmts();render()}return true}
 $('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;if(needName())return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
- const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open)};
+ const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open),...(status[open.id]?.on?{on:status[open.id].on}:{})};
  if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save: you may only have view access.');b.disabled=false;return}}else{status[open.id]=rec}
  await addComment({post:open.id,kind:'status',from,to});
  if(!db){drawPost();render()}toast(ST[to]);
 });
+$('pvWhen').addEventListener('change',async e=>{if(e.target.id!=='pvMove'||!open)return;if(needName()){drawPost();return}
+ const to=e.target.value,from=open.date;if(to===from)return;const cur=status[open.id]||{};
+ const rec={...cur,status:cur.status||'pending',v:cur.v??latest(open),on:to,movedBy:me,movedAt:new Date().toISOString()};
+ if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save: you may only have view access.');drawPost();return}}else{status[open.id]=rec}
+ await addComment({post:open.id,kind:'discussion',text:`Moved from ${fmtDate(from)} to ${fmtDate(to)}`,resolved:true});
+ if(!db){render();drawPost()}toast('Moved to '+fmtDate(to))});
 $('pvCmts').addEventListener('click',async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const c=comments.find(x=>x.id===b.dataset.resolve);if(!c||needName())return;
  const u={...c,resolved:true,resolvedBy:me,resolvedAt:new Date().toISOString()};
  if(db){try{await db.doc('comments/'+c.id).set(u)}catch(err){toast('That didn\'t save.')}}else{Object.assign(c,u);drawCmts();render()}});

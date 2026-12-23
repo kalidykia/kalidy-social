@@ -57,7 +57,7 @@ function supa(){const subs={};
 rep("'Comments and status changes save for everyone with this link. Updates show within about 10 seconds.':'Saving is unavailable in this view, so comments stay on this screen only.'",
     "'Comments and status changes save to Auto Cadence for every manager. Updates show within about 10 seconds.':'Saving is unavailable: sign in to Auto Cadence again.'")
 rep("function needName(){me=($('myName').value||'').trim();if(!me)", "function needName(){if(me)return false;if(!me)")
-rep("toast('That didn\\'t save: you may only have view access.')", "toast('That didn\\'t save. Sign in to Auto Cadence again and retry.')", count=2)
+rep("toast('That didn\\'t save: you may only have view access.')", "toast('That didn\\'t save. Sign in to Auto Cadence again and retry.')", count=3)
 
 # loading: absolute file paths + sign-in gate
 rep("Promise.all([fetch('posts.json',{cache:'no-store'}).then(r=>r.json()),fetch('log.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,l])=>{data=d;log=l;view()})",
