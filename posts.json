@@ -1160,8 +1160,47 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 1,
-   "real": false
+   "slides_n": 4,
+   "real": true,
+   "title": "5-Star Reviews: Olivia S. + 3 more",
+   "code": "KK-261223-T4-02",
+   "slides": [
+    "img/wed-t4-1.jpg",
+    "img/wed-t4-2.jpg",
+    "img/wed-t4-3.jpg",
+    "img/wed-t4-4.jpg"
+   ],
+   "caption": {
+    "ig": "Don't just take our word for it. ⭐⭐⭐⭐⭐ Swipe to hear it from four of our newest Kalidy Kia family members.\n\nThank you Olivia S., Alyssia J., Sammantha M. and Keanna M. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #CustomerReview #5StarReview",
+    "fb": "Don't just take our word for it. ⭐⭐⭐⭐⭐ Swipe to hear it from four of our newest Kalidy Kia family members.\n\nThank you Olivia S., Alyssia J., Sammantha M. and Keanna M. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "detail": "4 new Google reviews (Dec 16-22) · dated · mascot design, RV04 Charcoal Gold",
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261223-T4-02_5-Star-Reviews",
+     "slides": [
+      "img/wed-t4-1.jpg",
+      "img/wed-t4-2.jpg",
+      "img/wed-t4-3.jpg",
+      "img/wed-t4-4.jpg"
+     ],
+     "slides_n": 4,
+     "caption": {
+      "ig": "Don't just take our word for it. ⭐⭐⭐⭐⭐ Swipe to hear it from four of our newest Kalidy Kia family members.\n\nThank you Olivia S., Alyssia J., Sammantha M. and Keanna M. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #CustomerReview #5StarReview",
+      "fb": "Don't just take our word for it. ⭐⭐⭐⭐⭐ Swipe to hear it from four of our newest Kalidy Kia family members.\n\nThank you Olivia S., Alyssia J., Sammantha M. and Keanna M. for trusting us. We're proud to be your Friends for Life.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "New draft: approved mascot review design, 4 reviews not featured before",
+     "at": "2026-12-23T13:45:00-06:00",
+     "files": [
+      "dl/KK-261223-T4-02_5-Star-Reviews/01.jpg",
+      "dl/KK-261223-T4-02_5-Star-Reviews/02.jpg",
+      "dl/KK-261223-T4-02_5-Star-Reviews/03.jpg",
+      "dl/KK-261223-T4-02_5-Star-Reviews/04.jpg",
+      "dl/KK-261223-T4-02_5-Star-Reviews/caption.txt"
+     ]
+    }
+   ]
   },
   {
    "id": "2026-12-24-1",
