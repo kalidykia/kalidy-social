@@ -1122,20 +1122,6 @@
    "real": false
   },
   {
-   "id": "2026-12-23-2",
-   "day": "wed",
-   "date": "2026-12-23",
-   "time": "11:30 AM",
-   "type": 2,
-   "theme": "Vehicle Highlight",
-   "platforms": [
-    "Facebook",
-    "Instagram"
-   ],
-   "slides_n": 6,
-   "real": false
-  },
-  {
    "id": "2026-12-23-3",
    "day": "wed",
    "date": "2026-12-23",
@@ -1322,7 +1308,7 @@
     "Facebook",
     "Instagram"
    ],
-   "id": "2026-12-23-1",
+   "id": "2026-12-23-2",
    "day": "wed",
    "date": "2026-12-23",
    "time": "11:30 AM",
