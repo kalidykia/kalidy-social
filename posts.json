@@ -1137,13 +1137,13 @@
    "title": "Customer deliveries",
    "code": "KK-261223-T3-03",
    "slides": [
-    "img/wed-t3-1.jpg"
+    "img/wed-t3v2-1.jpg"
    ],
    "caption": {
     "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay #HappyCustomers",
     "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
    },
-   "detail": "5 customer photos (Dec 5 - Dec 16) · one-slide grid",
+   "detail": "5 customer photos (Dec 5 - Dec 16) · one-slide grid · Royal Gold",
    "versions": [
     {
      "v": 1,
@@ -1161,6 +1161,24 @@
      "files": [
       "dl/KK-261223-T3-03_Customer-Deliveries/01.jpg",
       "dl/KK-261223-T3-03_Customer-Deliveries/caption.txt"
+     ]
+    },
+    {
+     "v": 2,
+     "folder": "KK-261223-T3-03_Customer-Deliveries_v2",
+     "slides": [
+      "img/wed-t3v2-1.jpg"
+     ],
+     "slides_n": 1,
+     "caption": {
+      "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay #HappyCustomers",
+      "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Same photos; colors and welcome line now rotate per post (Royal Gold, \"Congrats on your new ride!\")",
+     "at": "2026-12-23T14:05:00-06:00",
+     "files": [
+      "dl/KK-261223-T3-03_Customer-Deliveries_v2/01.jpg",
+      "dl/KK-261223-T3-03_Customer-Deliveries_v2/caption.txt"
      ]
     }
    ]
