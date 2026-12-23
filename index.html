@@ -145,6 +145,9 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
   <div class="panel"><h3>Needs changes</h3><ul id="attnRev"></ul></div>
   <div class="panel"><h3>Denied, not posted or delayed</h3><ul id="attnMiss"></ul></div>
  </div>
+
+ <div class="secthead" style="margin-top:8px"><h2>Automatic tasks</h2><span class="muted" style="font-size:12.5px" id="taskNote">Loading…</span></div>
+ <div class="panel" style="padding:0;overflow-x:auto"><table class="tasks"><thead><tr><th>Task</th><th>Planned (Central)</th><th>Runs on</th><th>Last run</th><th>Status</th><th>Next run</th></tr></thead><tbody id="taskBody"></tbody></table></div>
 </section>
 
 <style>
@@ -158,6 +161,16 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
 .mini .tm{font-size:12px;color:var(--muted);display:block}.mini .tt{font-size:13.5px;font-weight:600;display:block;line-height:1.25}
+</style>
+<style>
+.tasks{width:100%;border-collapse:collapse;font-size:14px}
+.tasks th{text-align:left;font-weight:600;font-size:12.5px;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tasks td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tasks tr:last-child td{border-bottom:0}
+.tasks .nm{font-weight:600}.tasks .sm{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;max-width:340px}
+.tpill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tpill.done{background:#1f8a4c22;color:#1f8a4c}.tpill.fail{background:#c2410c22;color:#c2410c}.tpill.miss{background:#b4530922;color:#b45309}
+.tpill.wait{background:var(--sunk);color:var(--muted)}.tpill.man{background:#3b5bdb1f;color:#3b5bdb}
 </style>
 <section id="v-week" hidden>
  <div class="top"><div><h1>This week</h1><p>Five posts a day, Monday to Friday. Times are proposed slots. Click a day to review it, or a post to open it.</p></div></div>
@@ -463,7 +476,7 @@ function view(){
 function render(){place();$('goToday').href='#day-'+todayKey;
  const h=location.hash.slice(1)||'overview';
  if(!data.posts.length)return;
- renderOverview();platBtns($('ovPlat'));kpis($('ovKpis'));$('ovAnNote').textContent=anNote();
+ renderOverview();renderTasks();platBtns($('ovPlat'));kpis($('ovKpis'));$('ovAnNote').textContent=anNote();
  if(h==='week')renderWeek();
  if(h.startsWith('day-'))renderDay(h.slice(4));
  if(h==='analytics')renderAnalytics();
@@ -508,8 +521,40 @@ async function saveLink(k,val){const c=open.code,cur=(manualLinks[c]||{});const 
  if(!r.ok)throw 0;manualLinks[c]=data;AN=AN||{};AN.post_links=AN.post_links||{};const L=AN.post_links[c]=AN.post_links[c]||{};
  if(val)L[k]={permalink:val,method:'manual'};else delete L[k];drawLive();toast(val?'Link saved. Numbers fill in at the next refresh (about 6:40 AM and 2:40 PM).':'Link removed.')}
 let manualLinks={};
+// ---- Automatic tasks (status rows: analytics table, id task:<key>, written by each task when it finishes)
+const TASKS=[
+ {k:'inventory',n:'Website inventory pull',d:'Prices, new arrivals and sold cars from kalidykia.com',t:['06:00','12:00'],days:'daily',on:'vid1 (Task Scheduler)'},
+ {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:'daily',on:'vid1 (Task Scheduler)'},
+ {k:'reviews',n:'New Google reviews',d:'Five-star reviews sorted for review posts (Composio)',t:['06:23'],days:'daily',on:'Claude scheduled task'},
+ {k:'analytics',n:'Analytics refresh',d:'Instagram + Search Console numbers on this page',t:['06:41','14:41'],days:'daily',on:'Claude scheduled task'},
+ {k:'photos',n:'Customer delivery photos',d:'Kalidy Kia page tags, Corey, Kobe, Kellen (Facebook)',t:['12:47'],days:[1,4],on:'Claude scheduled task (needs Chrome open)'},
+ {k:'generate',n:'Generate drafts',d:'Builds the day\u2019s posts into Pending Review',t:['07:00'],days:'daily',on:'Manual this week',manual:true},
+ {k:'qc',n:'QC + email report',d:'Checks drafts, emails marketing@kalidykia.com',t:['08:00','12:00','16:00'],days:'daily',on:'Manual this week',manual:true}];
+let TASKST={},taskErr=false;
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function ctParts(d){const o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return o}
+function ctKey(d){const o=ctParts(d);return `${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}`}
+function hm12(t){let[h,m]=t.split(':').map(Number);return `${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+function taskSlots(t){const out=[],now=new Date();for(let i=-8;i<=8;i++){const d=new Date(now.getTime()+i*864e5),o=ctParts(d),wd=WD.indexOf(o.weekday);
+ if(t.days!=='daily'&&!t.days.includes(wd))continue;t.t.forEach(x=>out.push({key:`${o.year}-${o.month}-${o.day} ${x}`,day:o.weekday,date:`${o.month}/${o.day}`,time:x}))}
+ return out.sort((a,b)=>a.key<b.key?-1:1)}
+function whenTxt(key){const nowK=ctKey(new Date()),today=nowK.slice(0,10),[dd,tt]=key.split(' ');const y=ctKey(new Date(Date.now()-864e5)).slice(0,10),tm=ctKey(new Date(Date.now()+864e5)).slice(0,10);
+ const day=dd===today?'Today':dd===y?'Yesterday':dd===tm?'Tomorrow':new Date(dd+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});return `${day} ${hm12(tt)}`}
+function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey(new Date());
+ body.innerHTML=TASKS.map(t=>{const sl=taskSlots(t),past=sl.filter(s=>s.key<=nowK),next=sl.find(s=>s.key>nowK),due=past[past.length-1];
+  const st=TASKST[t.k],lastK=st&&st.at?ctKey(new Date(st.at)):null;let pill;
+  if(t.manual&&!st)pill='<span class="tpill man">Manual this week</span>';
+  else if(!due)pill='<span class="tpill wait">Not due yet</span>';
+  else if(lastK&&lastK>=due.key)pill=st.ok===false?'<span class="tpill fail">Failed</span>':'<span class="tpill done">Done</span>';
+  else{const mins=(new Date()-new Date(due.key.replace(' ','T')+':00'+(ctOffset())))/6e4;pill=!st?'<span class="tpill wait">Not run yet</span>':mins<60?'<span class="tpill wait">Due / running</span>':'<span class="tpill miss">Missed</span>'}
+  const plan=`${t.t.map(hm12).join(', ')}<span class="sm">${t.days==='daily'?'Every day':t.days.map(d=>WD[d]).join(' & ')}</span>`;
+  const last=st&&st.at?`${whenTxt(lastK)}${st.summary?`<span class="sm">${esc(st.summary)}</span>`:''}`:'<span class="muted">\u2014</span>';
+  return `<tr><td><span class="nm">${esc(t.n)}</span><span class="sm">${esc(t.d)}</span></td><td>${plan}</td><td>${esc(t.on)}</td><td>${last}</td><td>${pill}</td><td>${next?whenTxt(next.key):'\u2014'}</td></tr>`}).join('');
+ $('taskNote').textContent=taskErr?'Couldn\u2019t load task status':'Updates when each task finishes \u00b7 times are Central'}
+function ctOffset(){const d=new Date(),u=new Date(d.toLocaleString('en-US',{timeZone:'UTC'})),c=new Date(d.toLocaleString('en-US',{timeZone:'America/Chicago'}));const m=Math.round((c-u)/6e4),s=m<0?'-':'+',a=Math.abs(m);return `${s}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`}
+function loadTasks(){fetch(LINK_URL+'?id=like.task:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TASKST={};j.forEach(x=>TASKST[x.id.slice(5)]=x.data||{});taskErr=false;renderTasks()}).catch(()=>{taskErr=true;renderTasks()})}
 function loadLinks(){fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}
-loadLinks();
+loadLinks();loadTasks();setInterval(loadTasks,60000);
 $('pvLive').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),sv=e.target.closest('[data-save]'),cl=e.target.closest('[data-clear]');
  if(ed){const f=$('pvLive').querySelector(`[data-form="${ed.dataset.edit}"]`);f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
  const k=(sv||cl)?.dataset.save||(sv||cl)?.dataset.clear;if(!k)return;
