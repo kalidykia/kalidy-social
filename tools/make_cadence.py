@@ -74,5 +74,18 @@ rep("{data=abs(d);log=l;view()}).catch(()=>{$('ovSub').textContent='The week cou
     "{data=abs(d);log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'}));")
 rep("try{$('myName').value=localStorage.getItem('kkName')||''}catch(e){}me=$('myName').value.trim()||null;",
     "if(!(await signedIn))return;$('myName').value=me;$('myName').closest('form').querySelector('label[for=myName]').hidden=true;$('myName').hidden=true;$('whoami').textContent='Signed in as '+me;")
+
+# ---- Auto Cadence's own additions (Corey's site), kept so cadence.html is a drop-in for kalidycadence.com/social.html ----
+# Build sheets view (nav link, section, styles, scripts) and "Auto Cadence is the record" for reviews.
+X = root / "tools" / "cadence_extras"
+rep('  <a href="#analytics">Analytics</a>', '  <a href="#builds">Build sheets</a>\n  <a href="#analytics">Analytics</a>')
+rep('<section id="v-analytics" hidden>', (X / "builds_section.html").read_text(encoding="utf-8") + '<section id="v-analytics" hidden>')
+rep("""/* Saving: Auto Cadence's sign-in and database (desk_docs), mirrored to the Kalidy Social database so the
+   GitHub page and the server folder mover see the same approvals. Reads merge both; the newest change wins. */""",
+"""/* Saving: Auto Cadence's sign-in and database (desk_docs), copied to the Kalidy Social database so the
+   GitHub page and the server folder mover see Cadence approvals. Only Auto Cadence is read back. */""")
+rep_re(r"  try\{const r=await fetch\(`\$\{KS\.url\}/rest/v1/\$\{t\}\?select=id,data`[^\n]*", "  // Auto Cadence is the record: reviews made on the open GitHub copy are not read back in")
+rep("const known=['overview','week','day','analytics','log'];", "const known=['overview','week','day','builds','analytics','log'];")
+rep("}\n</script>\n</body>", "}\n</script>\n" + (X / "builds_script.html").read_text(encoding="utf-8") + "</body>")
 (root / "cadence.html").write_text(s, encoding="utf-8")
 print("cadence.html written", len(s))

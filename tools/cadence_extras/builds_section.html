@@ -1,0 +1,24 @@
+<section id="v-builds" hidden>
+ <h1 style="margin-bottom:4px">Build sheets</h1>
+ <p class="muted" id="bsSub" style="margin-top:0">Every new and used car on the lot with its factory build: trim, engine, drivetrain, colors, options and MSRP (Rapid Recon window stickers).</p>
+ <div class="bs-tools"><input id="bsFind" type="search" placeholder="Filter by stock #, VIN, model, trim or option" aria-label="Filter build sheets" autocomplete="off">
+  <div class="plat" id="bsType"><button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="new" aria-pressed="false">New</button><button type="button" data-t="used" aria-pressed="false">Used</button></div>
+  <form id="bsGet" class="bs-get"><input id="bsQ" placeholder="Any stock # or VIN, sold cars too" aria-label="Look up a stock number or VIN" autocomplete="off"><button class="btn" type="submit">Look up</button></form></div>
+ <div class="bs-wrap"><table class="bs-t"><thead><tr><th>Stock #</th><th>Vehicle</th><th>Color</th><th class="n">Miles</th><th class="n">Price</th><th class="n">MSRP</th><th class="n">Options</th><th>Build sheet</th></tr></thead><tbody id="bsRows"><tr><td colspan="8" class="muted">Loading the lot…</td></tr></tbody></table></div>
+</section>
+<dialog id="bsDlg" aria-label="Build sheet"><div class="bs-d"><button type="button" class="bs-x" id="bsClose" aria-label="Close">×</button><div id="bsBody"></div></div></dialog>
+<style>
+.bs-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.bs-tools input{min-height:40px;font:inherit;border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;background:var(--surface)}
+#bsFind{flex:1 1 260px}.bs-get{display:flex;gap:6px}.bs-get input{width:220px}
+.bs-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.bs-t{width:100%;border-collapse:collapse;font-size:13.5px}.bs-t th,.bs-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.bs-t th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--surface)}.bs-t .n{text-align:right;font-variant-numeric:tabular-nums}
+.bs-t .mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+#bsDlg{border:0;border-radius:12px;padding:0;max-width:min(680px,94vw);width:100%}#bsDlg::backdrop{background:#0008}
+.bs-d{padding:20px 22px;position:relative}.bs-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer}
+.bs-d h2{margin:0 0 4px}.bs-d dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0;font-size:14px}.bs-d dt{color:var(--muted)}
+.bs-f{margin:4px 0 2px 18px;padding:0;font-size:13px;color:var(--muted)}.bs-f li{margin:1px 0}
+.bs-d table{width:100%;border-collapse:collapse;font-size:13.5px}.bs-d td{padding:5px 0;border-bottom:1px solid var(--line)}.bs-d td.n{text-align:right;white-space:nowrap}
+</style>
+

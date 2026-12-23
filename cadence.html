@@ -76,6 +76,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
   <a href="#overview">Overview</a>
   <a href="#week">This week <small id="navWeek"></small></a>
   <a class="sub" href="#day-mon">Monday</a><a class="sub" href="#day-tue">Tuesday</a><a class="sub" href="#day-wed">Wednesday</a><a class="sub" href="#day-thu">Thursday</a><a class="sub" href="#day-fri">Friday</a>
+  <a href="#builds">Build sheets</a>
   <a href="#analytics">Analytics</a>
   <a href="#log">System report</a>
  </nav>
@@ -201,6 +202,30 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--muted);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
+<section id="v-builds" hidden>
+ <h1 style="margin-bottom:4px">Build sheets</h1>
+ <p class="muted" id="bsSub" style="margin-top:0">Every new and used car on the lot with its factory build: trim, engine, drivetrain, colors, options and MSRP (Rapid Recon window stickers).</p>
+ <div class="bs-tools"><input id="bsFind" type="search" placeholder="Filter by stock #, VIN, model, trim or option" aria-label="Filter build sheets" autocomplete="off">
+  <div class="plat" id="bsType"><button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="new" aria-pressed="false">New</button><button type="button" data-t="used" aria-pressed="false">Used</button></div>
+  <form id="bsGet" class="bs-get"><input id="bsQ" placeholder="Any stock # or VIN, sold cars too" aria-label="Look up a stock number or VIN" autocomplete="off"><button class="btn" type="submit">Look up</button></form></div>
+ <div class="bs-wrap"><table class="bs-t"><thead><tr><th>Stock #</th><th>Vehicle</th><th>Color</th><th class="n">Miles</th><th class="n">Price</th><th class="n">MSRP</th><th class="n">Options</th><th>Build sheet</th></tr></thead><tbody id="bsRows"><tr><td colspan="8" class="muted">Loading the lot…</td></tr></tbody></table></div>
+</section>
+<dialog id="bsDlg" aria-label="Build sheet"><div class="bs-d"><button type="button" class="bs-x" id="bsClose" aria-label="Close">×</button><div id="bsBody"></div></div></dialog>
+<style>
+.bs-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.bs-tools input{min-height:40px;font:inherit;border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;background:var(--surface)}
+#bsFind{flex:1 1 260px}.bs-get{display:flex;gap:6px}.bs-get input{width:220px}
+.bs-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.bs-t{width:100%;border-collapse:collapse;font-size:13.5px}.bs-t th,.bs-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.bs-t th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--surface)}.bs-t .n{text-align:right;font-variant-numeric:tabular-nums}
+.bs-t .mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+#bsDlg{border:0;border-radius:12px;padding:0;max-width:min(680px,94vw);width:100%}#bsDlg::backdrop{background:#0008}
+.bs-d{padding:20px 22px;position:relative}.bs-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer}
+.bs-d h2{margin:0 0 4px}.bs-d dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0;font-size:14px}.bs-d dt{color:var(--muted)}
+.bs-f{margin:4px 0 2px 18px;padding:0;font-size:13px;color:var(--muted)}.bs-f li{margin:1px 0}
+.bs-d table{width:100%;border-collapse:collapse;font-size:13.5px}.bs-d td{padding:5px 0;border-bottom:1px solid var(--line)}.bs-d td.n{text-align:right;white-space:nowrap}
+</style>
+
 <section id="v-analytics" hidden>
  <div class="top"><div><h1>Analytics</h1><p id="anNote">Loading live numbers…</p></div></div>
  <div class="plat" id="anPlat"></div>
@@ -313,8 +338,8 @@ dialog::backdrop{background:#0b131bb3}
 <script>
 {
 const $=id=>document.getElementById(id);
-/* Saving: Auto Cadence's sign-in and database (desk_docs), mirrored to the Kalidy Social database so the
-   GitHub page and the server folder mover see the same approvals. Reads merge both; the newest change wins. */
+/* Saving: Auto Cadence's sign-in and database (desk_docs), copied to the Kalidy Social database so the
+   GitHub page and the server folder mover see Cadence approvals. Only Auto Cadence is read back. */
 const BASE='https://kalidykia.github.io/kalidy-social/';
 const SBC=window.supabase.createClient(window.DESK_CONFIG.supabaseUrl,window.DESK_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
 const KS={url:'https://tselmkzuwacnkrtwvqcp.supabase.co',key:'sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1'},KH={apikey:KS.key,'Content-Type':'application/json'};
@@ -323,7 +348,7 @@ const stamp=d=>Date.parse(d&&(d.at||d.resolved_at||d.updated_at)||0)||0;
 function supa(){const subs={};
  const pull=async t=>{const c=COLL[t],rows=[];for(let from=0;;from+=1000){const{data,error}=await SBC.from('desk_docs').select('path,data').eq('coll',c).order('path').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
   const m=new Map(rows.map(x=>[x.path.slice(c.length+1),x.data]));
-  try{const r=await fetch(`${KS.url}/rest/v1/${t}?select=id,data`,{headers:KH,cache:'no-store'});if(r.ok)for(const x of await r.json()){const a=m.get(x.id);if(!a||stamp(x.data)>stamp(a))m.set(x.id,x.data)}}catch(e){}
+  // Auto Cadence is the record: reviews made on the open GitHub copy are not read back in
   (subs[t]||[]).forEach(f=>f({docs:[...m].map(([id,d])=>({id,data:()=>d}))}))};
  return{doc(p){const[t,id]=p.split('/');return{async set(d){const c=COLL[t];const{error}=await SBC.from('desk_docs').upsert({path:c+'/'+id,coll:c,data:d,updated_at:new Date().toISOString()});if(error)throw error;
    fetch(`${KS.url}/rest/v1/${t}`,{method:'POST',headers:{...KH,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,data:d})}).catch(()=>{});pull(t).catch(()=>{})}}},
@@ -465,7 +490,7 @@ function loadAnalytics(){fetch(AN_URL,{headers:{apikey:AN_KEY},cache:'no-store'}
 loadAnalytics();setInterval(loadAnalytics,15*60*1000);
 function view(){
  const h=location.hash.slice(1)||'overview',v=h.startsWith('day-')?'day':h;
- const known=['overview','week','day','analytics','log'];const vv=known.includes(v)?v:'overview';
+ const known=['overview','week','day','builds','analytics','log'];const vv=known.includes(v)?v:'overview';
  for(const k of known)$('v-'+k).hidden=k!==vv;
  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(a.getAttribute('href')==='#overview'&&vv==='overview')?'page':'false'));
  render();
@@ -610,6 +635,37 @@ view();
  fillNames();
 })();
 }
+</script>
+<script src="social-bs.js?v=41b5f4a3c0"></script>
+<script>
+/* Build sheets for marketing: the lot and each car's window sticker, from Auto Cadence's worker (Corey and marketing logins only) */
+(()=>{const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const SB=window.supabase.createClient(window.DESK_CONFIG.supabaseUrl,window.DESK_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:false}});
+ const API=String(window.DESK_CONFIG.aiUrl||'').replace(/\/+$/,'')+'/social-buildsheets';
+ const $m=n=>n?'$'+Math.round(n).toLocaleString():'',nf=n=>n?Math.round(n).toLocaleString():'';
+ let cars=null,loading=false,type='all',err='';
+ const call=async body=>{const{data:{session}}=await SB.auth.getSession();if(!session)throw new Error('Sign in to Auto Cadence again.');
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));return j};
+ const name=c=>[c.y,c.make,c.model,c.trim].filter(Boolean).join(' ');
+ const text=(c,s)=>{const L=[name(c)+(c.stock?' · Stock '+c.stock:''),'VIN '+c.vin];if(s){if(s.style)L.push(s.style);if(s.engine)L.push('Engine: '+s.engine);if(s.drive)L.push('Drivetrain: '+s.drive);if(s.ext||s.int)L.push('Colors: '+[s.ext,s.int].filter(Boolean).join(' / '));
+   if(s.options.length){L.push('Optional equipment:');for(const o of s.options){L.push('• '+o.d+' ('+$m(o.p)+')');for(const f of o.f||[])L.push('   - '+f)}}if(s.msrp)L.push('Original MSRP: '+$m(s.msrp))}return L.join('\n')};
+ const show=(c,s,note)=>{if(s&&!c.y)c={...c,y:s.y,make:s.make,model:s.model,trim:s.trim};$('bsBody').innerHTML=`<h2>${E(name(c)||c.vin)}</h2><p class="muted" style="margin:0">${c.stock?'Stock '+E(c.stock)+' · ':''}VIN <span class="mono">${E(c.vin)}</span>${c.onLot===false?' · not on the lot':''}</p>`+
+   (s?`<dl>${[['Style',s.style],['Engine',s.engine],['Drivetrain',s.drive],['Exterior',s.ext],['Interior',s.int],['Base MSRP',$m(s.base)],['Original MSRP',$m(s.msrp)],['Our price',$m(c.price)],['Miles',nf(c.miles)]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd style="margin:0">${E(v)}</dd>`).join('')}</dl>`+
+   `<h3 style="margin:14px 0 4px">Optional equipment</h3>${s.options.length?`<table>${s.options.map(o=>`<tr><td><b>${E(o.d)}</b>${o.f&&o.f.length?`<ul class="bs-f">${o.f.map(f=>`<li>${E(f)}</li>`).join('')}</ul>`:''}</td><td class="n">${$m(o.p)}</td></tr>`).join('')}<tr><td><b>Total optional equipment</b></td><td class="n"><b>${$m(s.optTotal)}</b></td></tr></table>`:'<p class="muted">Nothing extra: this car was built with no paid options.</p>'}`
+   :`<p>${E(note||'No build sheet yet.')}</p>`)+`<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="bsCopy">Copy as text</button>${c.url?`<a class="btn" href="${E(c.url)}" target="_blank" rel="noopener">Website listing ↗</a>`:''}</p>`;
+  $('bsCopy').onclick=async()=>{const t=text(c,s);try{await navigator.clipboard.writeText(t);$('bsCopy').textContent='Copied'}catch(e){prompt('Copy this:',t)}};$('bsDlg').showModal()};
+ const draw=()=>{if(!$('v-builds')||$('v-builds').hidden)return;const tb=$('bsRows');if(err){tb.innerHTML=`<tr><td colspan="8">${E(err)}</td></tr>`;return}if(!cars){tb.innerHTML='<tr><td colspan="8" class="muted">Loading the lot…</td></tr>';return}
+  const f=$('bsFind').value.trim().toUpperCase();const L=cars.filter(c=>(type==='all'||(type==='new'?c.type==='new':c.type!=='new'))&&(!f||[c.stock,c.vin,name(c),c.color,...((c.sheet&&c.sheet.options)||[]).flatMap(o=>[o.d,...(o.f||[])])].join(' ').toUpperCase().includes(f)));
+  const have=cars.filter(c=>c.sheet).length;$('bsSub').textContent=`${cars.length} cars on the lot · ${have} with a build sheet${have<cars.length?' (the rest are still being looked up, about 20 an hour)':''}. Optional equipment: packages with what they include, options, accessories and paint.`;
+  tb.innerHTML=L.length?L.map((c,i)=>`<tr><td class="mono">${E(c.stock)}</td><td>${E(name(c))}<div class="muted" style="font-size:12px">${c.type==='new'?'New':c.type==='cpo'?'Certified':'Used'} · <span class="mono">${E(c.vin)}</span></div></td><td>${E(c.color)}</td><td class="n">${c.type==='new'?'':nf(c.miles)}</td><td class="n">${$m(c.price)}</td><td class="n">${$m(c.msrp||(c.sheet&&c.sheet.msrp))}</td><td class="n">${c.sheet&&c.sheet.optTotal?$m(c.sheet.optTotal):''}</td><td>${c.sheet?`<button class="btn" type="button" data-bs="${E(c.vin)}">View</button>`:'<span class="muted">pending</span>'}</td></tr>`).join(''):'<tr><td colspan="8" class="muted">No cars match.</td></tr>'};
+ const load=()=>{if(cars||loading)return;loading=true;call({action:'list'}).then(j=>{cars=(j.cars||[]).sort((a,b)=>(a.type==='new')-(b.type==='new')||String(a.model).localeCompare(String(b.model))||String(a.stock).localeCompare(String(b.stock)))}).catch(e=>{err=e.message}).finally(()=>{loading=false;draw()})};
+ const go=()=>{if(location.hash==='#builds'){load();draw()}};addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);
+ $('bsFind').addEventListener('input',draw);
+ $('bsType').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;type=b.dataset.t;$('bsType').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+ $('bsRows').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;const c=cars.find(x=>x.vin===b.dataset.bs);if(c)show(c,c.sheet)});
+ $('bsGet').addEventListener('submit',async e=>{e.preventDefault();const q=$('bsQ').value.trim();if(!q)return;try{const j=await call({action:'get',q});show(j.car,j.sheet,j.note)}catch(x){alert(x.message)}});
+ $('bsClose').addEventListener('click',()=>$('bsDlg').close());
+})();
 </script>
 </body>
 </html>
