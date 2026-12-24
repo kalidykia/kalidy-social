@@ -84,7 +84,11 @@ fdaily = [fbd[k] for k in sorted(fbd) if k <= iso(D(1))][-56:]
 fsum = lambda rows, k: sum((r.get(k) or 0) for r in rows)
 def fbtot(rows): return {k: fsum(rows, k) for k in ("views", "engagements", "video_views", "new_follows", "unfollows")} | {"avg_daily_viewers": round(fsum(rows, "viewers") / len(rows)) if rows else None}
 fposts_raw = call("FACEBOOK_GET_PAGE_POSTS", {"page_id": PAGE, "since": iso(D(30)), "limit": 100,
-                  "fields": "id,created_time,message,permalink_url,full_picture,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0),insights.metric(post_media_view,post_total_media_view_unique)"})
+                  "fields": "id,created_time,message,permalink_url,full_picture,attachments{media_type},shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0),insights.metric(post_media_view,post_total_media_view_unique)"})
+def _fbtype(p):
+    mt = (((p.get("attachments") or {}).get("data") or [{}])[0].get("media_type") or "").lower()
+    if "/reel/" in (p.get("permalink_url") or ""): return "Reel"
+    return {"video": "Video", "album": "Album", "photo": "Image", "link": "Link", "share": "Share"}.get(mt, "Text" if not p.get("full_picture") else "Image")
 fposts = []
 for p in fposts_raw.get("data") or []:
     ins = {}
@@ -95,6 +99,7 @@ for p in fposts_raw.get("data") or []:
     c = ((p.get("comments") or {}).get("summary") or {}).get("total_count") or 0
     sh = (p.get("shares") or {}).get("count") or 0
     fposts.append({"id": p.get("id"), "date": ct_day(p.get("created_time")), "ts": p.get("created_time"), "thumb": p.get("full_picture"), "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
+                   "type": _fbtype(p),
                    "views": ins.get("post_media_view"), "viewers": ins.get("post_total_media_view_unique"), "reactions": r, "comments": c, "shares": sh, "interactions": r + c + sh})
 facebook = {"page": "Kalidy Kia", "followers": (fdaily[-1].get("followers") if fdaily else None), "daily": fdaily,
             "last7": fbtot(fdaily[-7:]), "prev7": fbtot(fdaily[-14:-7]), "last28": fbtot(fdaily[-28:]), "prev28": fbtot(fdaily[-56:-28]), "posts": fposts}
@@ -157,7 +162,7 @@ def _pick(live, kind, caps, day, title="", taken=()):
         if sc > score: best, score = lp, sc
     return (best, round(score, 2)) if score >= 0.45 else (None, round(score, 2))
 def _metrics(lp, kind):
-    if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "views", "viewers", "reactions", "comments", "shares", "interactions")}
+    if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "viewers", "reactions", "comments", "shares", "interactions")}
     return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "reach", "likes", "comments", "saved", "shares", "interactions")}
 def _by_url(live, url):
     u = (url or "").rstrip("/")

@@ -421,7 +421,8 @@ function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data
   real.forEach(r=>{const free=ph.filter(x=>!x.hidden);const m=free.find(x=>x.time===r.time)||free.find(x=>x.type===r.type)||free[free.length-1];if(m)m.hidden=true});
   let vis=real.length+ph.filter(x=>!x.hidden).length;for(let i=ph.length-1;i>=0&&vis>5;i--)if(!ph[i].hidden){ph[i].hidden=true;vis--}})}
 const tmin=t=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'')||[0,0,0,'AM'];return (+m[1]%12+(m[3].toUpperCase()==='PM'?12:0))*60+(+m[2])};
-const shown=()=>data.posts.filter(p=>!p.hidden).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:tmin(a.time)-tmin(b.time));
+const sortT=p=>{const t=realT(p);return t?tmin(t):tmin(p.time)};
+const shown=()=>data.posts.filter(p=>!p.hidden).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:sortT(a)-sortT(b));
 function nm(id){return id?(names[id]||id):'Someone'}
 function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
@@ -465,9 +466,10 @@ function renderOverview(){
 const realT=p=>stOf(p)==='posted'?(linkOf(p.code||'').posted_time||''):'';
 const tLab=p=>{const t=realT(p);return (t?t+' · ':'')+'Type '+p.type};
 const plinks=(o,cls='hp')=>{const f=o?.facebook?.permalink,i=o?.instagram?.permalink;return f||i?`<span class="${cls}">${f?`<a class="fb" href="${esc(f)}" target="_blank" rel="noopener" title="Open on Facebook">FB</a>`:''}${i?`<a class="ig" href="${esc(i)}" target="_blank" rel="noopener" title="Open on Instagram">IG</a>`:''}</span>`:''};
+const mType=u=>{const t=u.instagram?.type||u.facebook?.type||'';return {Photo:'Image',Carousel:'Carousel',Album:'Carousel'}[t]||t};
 const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
 function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
- return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc(u.time||'')}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span>${plinks(u)}</div>`).join('')}</div>`}
+ return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span>${plinks(u)}</div>`).join('')}</div>`}
 function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
  $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
@@ -561,7 +563,7 @@ function openMan(id){const u=(AN?.unplanned||[]).find(x=>(x.id||x.date+x.sort)==
   return `<div class="lrow"><b>${lab}${x.type&&k==='instagram'?` · ${esc(x.type)}`:''}</b>${x.permalink?`<a href="${esc(x.permalink)}" target="_blank" rel="noopener">Open post</a>`:''}</div><div class="mstats">${nums.map(n=>`<div><b>${nf(n[1])}</b><span>${n[0]}</span></div>`).join('')||'<span class="muted">Numbers at next refresh</span>'}</div>`};
  const txt=(u.facebook?.text||u.instagram?.text||u.caption||'');
  $('mvBody').innerHTML=`<div class="mv-l">${u.thumb?`<img src="${esc(u.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'<div class="ph"><b>No preview</b></div>'}</div>
- <div class="mv-r"><header><div><div class="muted" style="font-size:13px">${esc(fmtDate(u.date))}${u.time?` · posted ${esc(u.time)}`:''}</div><h2>Manual post</h2><div class="muted" style="font-size:13px">Made outside the system, so it isn't linked to a draft.</div></div><button class="close" data-close aria-label="Close">×</button></header>
+ <div class="mv-r"><header><div><div class="muted" style="font-size:13px">${esc(fmtDate(u.date))}${u.time?` · posted ${esc(u.time)}`:''}</div><h2>Manual post${mType(u)?` · ${esc(mType(u))}`:''}</h2><div class="muted" style="font-size:13px">Made outside the system, so it isn't linked to a draft.</div></div><button class="close" data-close aria-label="Close">×</button></header>
  <div class="live"><h4>How it did</h4>${plat('facebook','Facebook')}${plat('instagram','Instagram')}<p class="muted" style="font-size:12px;margin:6px 0 0">Updates about 6:40 AM and 2:40 PM on weekdays.</p></div>
  <div><h3 style="margin:0 0 6px">Caption</h3><pre class="captxt">${esc(txt)}</pre></div></div>`;
  $('mvBody').querySelector('[data-close]').onclick=()=>$('mv').close();if(!$('mv').open)$('mv').showModal()}
