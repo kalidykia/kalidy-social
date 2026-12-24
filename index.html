@@ -158,6 +158,15 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .wcol header{display:flex;justify-content:space-between;align-items:baseline}
 .wcol header a{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
 .wcol header a:hover{color:var(--accent)}
+.hum{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.hum h4{margin:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+.hum h4::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a8f98}
+.hmini{display:flex;gap:8px;align-items:center;background:transparent;border:1px dashed var(--line);border-radius:6px;padding:5px 7px;font-size:12.5px;line-height:1.25}
+.hmini img{width:30px;height:30px;object-fit:cover;border-radius:4px;flex:none;filter:saturate(.85)}
+.hmini .hc{flex:1;min-width:0}.hmini .hc b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmini .hp{display:flex;gap:4px;flex:none}.hmini .hp a{font-size:11px;font-weight:700;text-decoration:none;border-radius:4px;padding:2px 5px;color:#fff}
+.hp .fb{background:#1877F2}.hp .ig{background:#C13584}
+.hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
 .mini .tm{font-size:12px;color:var(--muted);display:block}.mini .tt{font-size:13.5px;font-weight:600;display:block;line-height:1.25}
@@ -394,7 +403,7 @@ function renderOverview(){
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
  $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
   return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${d.closed?`<p class="muted" style="margin:14px 0 4px;font-weight:600">${esc(d.closed)}</p>`:`${bar(dp)}
-  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}</a>`}).join('');
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} posted by the team</div>`:''}</a>`}).join('');
  const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)} ${esc(p.time)} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
  const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
  $('attnMine').innerHTML=mine.length?mine.slice(0,8).map(li).join(''):'<li class="empty">Nothing waiting for review.</li>';
@@ -404,11 +413,15 @@ function renderOverview(){
  $('attnMiss').innerHTML=miss.length?miss.map(li).join(''):'<li class="empty">Nothing denied or delayed.</li>';
  if(log){$('logSum').textContent=log.summary;$('logBody').textContent=log.body}
 }
+/* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
+const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
+function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
+ return `<div class="hum${big?' hday':''}"><h4>Posted by the team · not from the system</h4>${hs.map(u=>`<div class="hmini">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc(u.time||'')}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span><span class="hp">${u.facebook?.permalink?`<a class="fb" href="${esc(u.facebook.permalink)}" target="_blank" rel="noopener" title="Open on Facebook">FB</a>`:''}${u.instagram?.permalink?`<a class="ig" href="${esc(u.instagram.permalink)}" target="_blank" rel="noopener" title="Open on Instagram">IG</a>`:''}</span></div>`).join('')}</div>`}
 function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
  $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
-  ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}</div>`}).join('');
+  ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
@@ -416,7 +429,7 @@ function renderDay(k){
  $('dayTitle').textContent=fmtDate(d.date);
  $('daySub').textContent=d.closed&&!dp.length?d.closed:`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
- $('dayPosts').innerHTML=dp.map(card).join('');
+ $('dayPosts').innerHTML=dp.map(card).join('')+humanBlock(d.date,true);
 }
 /* Live analytics: saved by the analytics builder (Composio) into the dashboard database. */
 const AN_URL='https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics?id=eq.latest&select=data',AN_KEY='sb_publishable_kUTA81-qhHzfMcHTC34Mgg_Bcbz8HV1';

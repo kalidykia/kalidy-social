@@ -52,11 +52,11 @@ info = call("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,userna
 series = {**ig_series(D(57), D(28)), **ig_series(D(29), today)}
 daily = [series[k] for k in sorted(series) if k <= iso(D(1))][-56:]
 media = call("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": "me", "limit": 40, "since": int(dt.datetime.combine(D(30), dt.time()).timestamp()),
-              "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,insights.metric(views,reach,saved,shares,total_interactions)"})
+              "fields": "id,caption,media_type,media_product_type,permalink,timestamp,media_url,thumbnail_url,like_count,comments_count,insights.metric(views,reach,saved,shares,total_interactions)"})
 posts = []
 for m in media.get("data") or []:
     ins = {x["name"]: (x.get("values") or [{}])[0].get("value") for x in ((m.get("insights") or {}).get("data") or [])}
-    posts.append({"id": m.get("id"), "date": ct_day(m.get("timestamp")), "permalink": m.get("permalink"),
+    posts.append({"id": m.get("id"), "date": ct_day(m.get("timestamp")), "ts": m.get("timestamp"), "thumb": m.get("thumbnail_url") or m.get("media_url"), "permalink": m.get("permalink"),
                   "type": "Reel" if m.get("media_product_type") == "REELS" else {"CAROUSEL_ALBUM": "Carousel", "VIDEO": "Video"}.get(m.get("media_type"), "Photo"),
                   "caption": (m.get("caption") or "").split("\n")[0][:90], "_text": m.get("caption") or "", "likes": m.get("like_count"), "comments": m.get("comments_count"),
                   "views": ins.get("views"), "reach": ins.get("reach"), "saved": ins.get("saved"), "shares": ins.get("shares"), "interactions": ins.get("total_interactions")})
@@ -84,7 +84,7 @@ fdaily = [fbd[k] for k in sorted(fbd) if k <= iso(D(1))][-56:]
 fsum = lambda rows, k: sum((r.get(k) or 0) for r in rows)
 def fbtot(rows): return {k: fsum(rows, k) for k in ("views", "engagements", "video_views", "new_follows", "unfollows")} | {"avg_daily_viewers": round(fsum(rows, "viewers") / len(rows)) if rows else None}
 fposts_raw = call("FACEBOOK_GET_PAGE_POSTS", {"page_id": PAGE, "since": iso(D(30)), "limit": 100,
-                  "fields": "id,created_time,message,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0),insights.metric(post_media_view,post_total_media_view_unique)"})
+                  "fields": "id,created_time,message,permalink_url,full_picture,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0),insights.metric(post_media_view,post_total_media_view_unique)"})
 fposts = []
 for p in fposts_raw.get("data") or []:
     ins = {}
@@ -94,7 +94,7 @@ for p in fposts_raw.get("data") or []:
     r = ((p.get("reactions") or {}).get("summary") or {}).get("total_count") or 0
     c = ((p.get("comments") or {}).get("summary") or {}).get("total_count") or 0
     sh = (p.get("shares") or {}).get("count") or 0
-    fposts.append({"id": p.get("id"), "date": ct_day(p.get("created_time")), "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
+    fposts.append({"id": p.get("id"), "date": ct_day(p.get("created_time")), "ts": p.get("created_time"), "thumb": p.get("full_picture"), "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
                    "views": ins.get("post_media_view"), "viewers": ins.get("post_total_media_view_unique"), "reactions": r, "comments": c, "shares": sh, "interactions": r + c + sh})
 facebook = {"page": "Kalidy Kia", "followers": (fdaily[-1].get("followers") if fdaily else None), "daily": fdaily,
             "last7": fbtot(fdaily[-7:]), "prev7": fbtot(fdaily[-14:-7]), "last28": fbtot(fdaily[-28:]), "prev28": fbtot(fdaily[-56:-28]), "posts": fposts}
@@ -213,15 +213,35 @@ try:
         post_links[code] = rec
 except Exception as e:
     errors.append({"post_links": str(e)[:200]})
+unplanned = []
+try:
+    linked = {(k, (r.get(k) or {}).get("id")) for r in post_links.values() for k in ("facebook", "instagram")}
+    def _ct(ts):
+        try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(ZoneInfo("America/Chicago"))
+        except Exception: return None
+    for kind, lst in (("instagram", posts), ("facebook", fposts)):
+        for lp in lst:
+            if (kind, lp.get("id")) in linked or not lp.get("date") or lp["date"] < iso(D(14)): continue
+            t = _ct(lp.get("ts"))
+            twin = next((u for u in unplanned if kind not in u and u["date"] == lp["date"] and _sim(u["_text"], lp.get("_text")) >= 0.6), None)
+            entry = twin or {"date": lp["date"], "time": t.strftime("%-I:%M %p") if t else "", "sort": t.strftime("%H:%M") if t else "",
+                             "caption": lp.get("caption") or "", "thumb": lp.get("thumb"), "_text": lp.get("_text") or ""}
+            entry[kind] = {k: lp.get(k) for k in ("id", "permalink", "views", "reach", "likes", "reactions", "comments", "interactions", "type")}
+            if not entry.get("thumb"): entry["thumb"] = lp.get("thumb")
+            if not twin: unplanned.append(entry)
+    for u in unplanned: u.pop("_text", None)
+    unplanned.sort(key=lambda u: (u["date"], u["sort"]))
+except Exception as e:
+    errors.append({"unplanned": str(e)[:200]})
 for lst in (posts, fposts):
     for lp in lst: lp.pop("_text", None)
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "ads": ads, "errors": errors}
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "ads": ads, "errors": errors}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "unplanned": len(unplanned), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
