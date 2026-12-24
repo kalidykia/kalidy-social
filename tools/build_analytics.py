@@ -157,14 +157,17 @@ def _pick(live, kind, caps, day, title="", taken=()):
         if sc > score: best, score = lp, sc
     return (best, round(score, 2)) if score >= 0.45 else (None, round(score, 2))
 def _metrics(lp, kind):
-    if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "views", "viewers", "reactions", "comments", "shares", "interactions")}
-    return {k: lp.get(k) for k in ("id", "permalink", "date", "views", "reach", "likes", "comments", "interactions")}
+    if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "views", "viewers", "reactions", "comments", "shares", "interactions")}
+    return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "reach", "likes", "comments", "saved", "shares", "interactions")}
 def _by_url(live, url):
     u = (url or "").rstrip("/")
     for lp in live:
         pl = (lp.get("permalink") or "").rstrip("/")
         if pl and (pl == u or pl.split("/")[-1] == u.split("/")[-1] or (lp.get("id") and str(lp["id"]).split("_")[-1] in u)): return lp
     return None
+def _ct(ts):
+    try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(ZoneInfo("America/Chicago"))
+    except Exception: return None
 post_links = {}
 try:
     BASE = SUPA.split("/rest/")[0] + "/rest/v1/"
@@ -201,6 +204,9 @@ try:
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc}
         # the day it really went out = earliest matched platform post (Central time), not the day it was marked Posted
         days = sorted(rec[k]["date"] for k in ("facebook", "instagram") if (rec.get(k) or {}).get("date"))
+        tss = sorted(t for t in (_ct((rec.get(k) or {}).get("ts")) for k in ("facebook", "instagram")) if t)
+        if tss:
+            rec["posted_time"] = tss[0].strftime("%-I:%M %p"); rec["posted_sort"] = tss[0].strftime("%H:%M")
         if days:
             rec["posted_on"] = days[0]
             if st.get("posted_on") != days[0]:
@@ -216,17 +222,14 @@ except Exception as e:
 unplanned = []
 try:
     linked = {(k, (r.get(k) or {}).get("id")) for r in post_links.values() for k in ("facebook", "instagram")}
-    def _ct(ts):
-        try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(ZoneInfo("America/Chicago"))
-        except Exception: return None
     for kind, lst in (("instagram", posts), ("facebook", fposts)):
         for lp in lst:
             if (kind, lp.get("id")) in linked or not lp.get("date") or lp["date"] < iso(D(14)): continue
             t = _ct(lp.get("ts"))
             twin = next((u for u in unplanned if kind not in u and u["date"] == lp["date"] and _sim(u["_text"], lp.get("_text")) >= 0.6), None)
             entry = twin or {"date": lp["date"], "time": t.strftime("%-I:%M %p") if t else "", "sort": t.strftime("%H:%M") if t else "",
-                             "caption": lp.get("caption") or "", "thumb": lp.get("thumb"), "_text": lp.get("_text") or ""}
-            entry[kind] = {k: lp.get(k) for k in ("id", "permalink", "views", "reach", "likes", "reactions", "comments", "interactions", "type")}
+                             "caption": lp.get("caption") or "", "thumb": lp.get("thumb"), "_text": lp.get("_text") or "", "id": "m-" + str(lp.get("id"))}
+            entry[kind] = _metrics(lp, kind) | {"text": lp.get("_text") or ""}
             if not entry.get("thumb"): entry["thumb"] = lp.get("thumb")
             if not twin: unplanned.append(entry)
     for u in unplanned: u.pop("_text", None)

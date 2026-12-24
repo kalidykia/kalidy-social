@@ -168,7 +168,15 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .hmini img{width:30px;height:30px;object-fit:cover;border-radius:4px;flex:none;filter:saturate(.85)}
 .hmini .hc{flex:1;min-width:0}.hmini .hc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;overflow:hidden}
 .hmini .hp{display:flex;gap:4px;flex:none}.hmini .hp a{font-size:11px;font-weight:700;text-decoration:none;border-radius:4px;padding:2px 5px;color:#fff}
-.hp .fb{background:#1877F2}.hp .ig{background:#C13584}
+.hp a.fb{background:#1877F2;color:#fff}.hp a.ig{background:#C13584;color:#fff}
+.hmini{cursor:pointer}.hmini:hover{border-color:var(--accent)}
+.mrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.hp.mp{display:inline-flex;gap:4px}.hp.mp a{font-size:11px;font-weight:700;text-decoration:none;border-radius:4px;padding:2px 5px;color:#fff}
+.card .row .hp.mp{margin-left:4px}
+#mv{border:0;border-radius:10px;padding:0;max-width:880px;width:calc(100% - 32px)}#mv::backdrop{background:rgba(10,14,20,.55)}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}.mv-l{background:var(--sunk);display:flex;align-items:center;justify-content:center;min-height:320px}.mv-l img{width:100%;height:100%;max-height:640px;object-fit:contain}
+.mv-r{padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-height:85vh;overflow:auto}.mv-r header{display:flex;justify-content:space-between;gap:10px}.mv-r h2{margin:2px 0}
+.mstats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px}.mstats div{display:flex;flex-direction:column}.mstats b{font-size:16px}.mstats span{font-size:11.5px;color:var(--muted)}
+@media(max-width:700px){.mv{grid-template-columns:1fr}.mv-l{min-height:200px}}
 .hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
@@ -322,6 +330,7 @@ dialog::backdrop{background:#0b131bb3}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:14px;z-index:99}
 </style>
+<dialog id="mv" aria-label="Manual post"><div class="mv" id="mvBody"></div></dialog>
 <dialog id="pv" aria-label="Post review">
  <div class="pv">
   <div class="pv-l">
@@ -423,12 +432,12 @@ function visual(p,i=0,big=false,v){
 }
 function card(p){
  const s=stOf(p),f=fbOpen(p);
- return `<button class="card" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
- <div class="body"><div class="row"><span class="meta">${esc(p.time)} · Type ${p.type}</span>${chip(s)}</div>
+ return `<div class="card" role="button" tabindex="0" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
+ <div class="body"><div class="row"><span class="meta">${esc(tLab(p))}</span>${chip(s)}${s==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}</div>
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
  <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
  ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
- ${f?`<div class="fb">${f} open feedback</div>`:''}</div></button>`;
+ ${f?`<div class="fb">${f} open feedback</div>`:''}</div></div>`;
 }
 function counts(ps){const c={};ps.forEach(p=>{const s=stOf(p);c[s]=(c[s]||0)+1});return c}
 function bar(ps){const c=counts(ps),n=ps.length||1;return `<div class="bar">${Object.entries(c).map(([s,v])=>`<span style="width:${v/n*100}%;background:${s==='waiting'?'var(--warn)':SC[s]}" title="${esc(ST[s]||'Not generated yet')}: ${v}"></span>`).join('')}</div>`}
@@ -441,8 +450,8 @@ function renderOverview(){
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
  $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
   return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${d.closed?`<p class="muted" style="margin:14px 0 4px;font-weight:600">${esc(d.closed)}</p>`:`${bar(dp)}
-  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} posted by the team</div>`:''}</a>`}).join('');
- const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)} ${esc(p.time)} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} manual</div>`:''}</a>`}).join('');
+ const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)}${realT(p)?' '+esc(realT(p)):''} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
  const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
  $('attnMine').innerHTML=mine.length?mine.slice(0,8).map(li).join(''):'<li class="empty">Nothing waiting for review.</li>';
  const rev=ps.filter(p=>stOf(p)==='revisions');
@@ -452,14 +461,17 @@ function renderOverview(){
  if(log){$('logSum').textContent=log.summary;$('logBody').textContent=log.body}
 }
 /* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
+const realT=p=>stOf(p)==='posted'?(linkOf(p.code||'').posted_time||''):'';
+const tLab=p=>{const t=realT(p);return (t?t+' · ':'')+'Type '+p.type};
+const plinks=(o,cls='hp')=>{const f=o?.facebook?.permalink,i=o?.instagram?.permalink;return f||i?`<span class="${cls}">${f?`<a class="fb" href="${esc(f)}" target="_blank" rel="noopener" title="Open on Facebook">FB</a>`:''}${i?`<a class="ig" href="${esc(i)}" target="_blank" rel="noopener" title="Open on Instagram">IG</a>`:''}</span>`:''};
 const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
 function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
- return `<div class="hum${big?' hday':''}"><h4>Posted by the team · not from the system</h4>${hs.map(u=>`<div class="hmini">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc(u.time||'')}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span><span class="hp">${u.facebook?.permalink?`<a class="fb" href="${esc(u.facebook.permalink)}" target="_blank" rel="noopener" title="Open on Facebook">FB</a>`:''}${u.instagram?.permalink?`<a class="ig" href="${esc(u.instagram.permalink)}" target="_blank" rel="noopener" title="Open on Instagram">IG</a>`:''}</span></div>`).join('')}</div>`}
+ return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc(u.time||'')}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span>${plinks(u)}</div>`).join('')}</div>`}
 function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
  $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
-  ${dp.map(p=>`<button class="mini" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(p.time)} · Type ${p.type}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span>${chip(stOf(p))}</span></button>`).join('')}${humanBlock(d.date)}</div>`}).join('');
+  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}</span></span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
@@ -540,7 +552,18 @@ function render(){place();$('goToday').href='#day-'+todayKey;
 }
 addEventListener('hashchange',view);
 $('logToggle').addEventListener('click',e=>{const b=$('logBody');b.hidden=!b.hidden;e.target.textContent=b.hidden?'Show full report':'Hide full report';e.target.setAttribute('aria-expanded',String(!b.hidden))});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b){e.preventDefault();openPost(b.dataset.post)}});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="http"]'))return;const m=e.target.closest('[data-man]');if(m){e.preventDefault();openMan(m.dataset.man);return}const b=e.target.closest('[data-post]');if(b){e.preventDefault();openPost(b.dataset.post)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-post],[role=button][data-man]')){e.preventDefault();e.target.click()}});
+function openMan(id){const u=(AN?.unplanned||[]).find(x=>(x.id||x.date+x.sort)===id);if(!u)return;
+ const plat=(k,lab)=>{const x=u[k];if(!x)return `<div class="lrow"><b>${lab}</b><span class="muted">Not posted here</span></div>`;
+  const nums=(k==='facebook'?[['views',x.views],['people reached',x.viewers],['reactions',x.reactions],['comments',x.comments],['shares',x.shares],['interactions',x.interactions]]:[['views',x.views],['reach',x.reach],['likes',x.likes],['comments',x.comments],['saves',x.saved],['shares',x.shares],['interactions',x.interactions]]).filter(n=>n[1]!=null);
+  return `<div class="lrow"><b>${lab}${x.type&&k==='instagram'?` · ${esc(x.type)}`:''}</b>${x.permalink?`<a href="${esc(x.permalink)}" target="_blank" rel="noopener">Open post</a>`:''}</div><div class="mstats">${nums.map(n=>`<div><b>${nf(n[1])}</b><span>${n[0]}</span></div>`).join('')||'<span class="muted">Numbers at next refresh</span>'}</div>`};
+ const txt=(u.facebook?.text||u.instagram?.text||u.caption||'');
+ $('mvBody').innerHTML=`<div class="mv-l">${u.thumb?`<img src="${esc(u.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'<div class="ph"><b>No preview</b></div>'}</div>
+ <div class="mv-r"><header><div><div class="muted" style="font-size:13px">${esc(fmtDate(u.date))}${u.time?` · posted ${esc(u.time)}`:''}</div><h2>Manual post</h2><div class="muted" style="font-size:13px">Made outside the system, so it isn't linked to a draft.</div></div><button class="close" data-close aria-label="Close">×</button></header>
+ <div class="live"><h4>How it did</h4>${plat('facebook','Facebook')}${plat('instagram','Instagram')}<p class="muted" style="font-size:12px;margin:6px 0 0">Updates about 6:40 AM and 2:40 PM on weekdays.</p></div>
+ <div><h3 style="margin:0 0 6px">Caption</h3><pre class="captxt">${esc(txt)}</pre></div></div>`;
+ $('mvBody').querySelector('[data-close]').onclick=()=>$('mv').close();if(!$('mv').open)$('mv').showModal()}
 
 /* post review */
 function openPost(id){open=data.posts.find(p=>p.id===id);if(!open)return;slideI=0;ver=latest(open);capTab='ig';drawPost();if(!$('pv').open)$('pv').showModal();$('slides').scrollTo({left:0})}
@@ -554,7 +577,7 @@ function drawPost(){
  $('dots').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===slideI}" data-i="${i}"></button>`).join(''):'';
  $('scount').textContent=n>1?`Slide ${slideI+1} of ${n}`:'Single image';
  $('prev').hidden=$('next').hidden=n<2;
- $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} · ${p.time} (proposed)`)+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
+ $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} `+(realT(p)?` · posted ${realT(p)}`:''))+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
  $('pvNote').innerHTML=p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'';
