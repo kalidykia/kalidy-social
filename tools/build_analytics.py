@@ -241,15 +241,95 @@ try:
     unplanned.sort(key=lambda u: (u["date"], u["sort"]))
 except Exception as e:
     errors.append({"unplanned": str(e)[:200]})
+
+# ---- Post ranking (Marketing 2026-12-24): one score per post, Facebook + Instagram added together.
+# Each refresh saves a snapshot of every recent platform post (analytics row id "post_history"), so posts can be
+# compared at the same age: 72 hours and 7 days after they went up. Score = 40% reach + 40% engagement rate
+# + 20% high-value actions (shares, saves, comments), each as an index where 100 = the page's median post.
+RANK_W = {"reach": .4, "er": .4, "hv": .2}
+rankings = {}
+try:
+    BASE = SUPA.split("/rest/")[0] + "/rest/v1/"
+    hist = ((_get(BASE + "analytics?id=eq.post_history&select=data") or [{}])[0].get("data") or {})
+    now_utc = dt.datetime.now(dt.timezone.utc); stamp = now_utc.isoformat(timespec="seconds")
+    def _snap(lp, kind):
+        if kind == "facebook": return [stamp, lp.get("views"), lp.get("viewers"), lp.get("interactions"), (lp.get("comments") or 0) + (lp.get("shares") or 0)]
+        return [stamp, lp.get("views"), lp.get("reach"), lp.get("interactions"), (lp.get("comments") or 0) + (lp.get("saved") or 0) + (lp.get("shares") or 0)]
+    live_by = {}
+    for kind, lst in (("facebook", fposts), ("instagram", posts)):
+        for lp in lst:
+            if not lp.get("id") or not lp.get("date") or lp["date"] < iso(D(35)): continue
+            key = f"{kind}:{lp['id']}"; live_by[key] = lp
+            h = hist.setdefault(key, {"ts": lp.get("ts"), "s": []}); h["ts"] = lp.get("ts")
+            h["s"].append(_snap(lp, kind)); h["s"] = h["s"][-90:]
+    hist = {k: v for k, v in hist.items() if (v.get("ts") or "")[:10] >= iso(D(40))}
+    urllib.request.urlopen(urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "post_history", "data": hist}).encode(),
+        headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"}), timeout=30)
+    def _utc(ts):
+        try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z")
+        except Exception:
+            try: return dt.datetime.fromisoformat(ts)
+            except Exception: return None
+    def at_age(key, hours):
+        """Numbers for one platform post at the given age: the first snapshot taken at or after it."""
+        h = hist.get(key); t0 = _utc((h or {}).get("ts") or "")
+        if not h or not t0 or not h["s"]: return None
+        target = t0 + dt.timedelta(hours=hours)
+        for sn in h["s"]:
+            t = _utc(sn[0])
+            if t and t >= target:
+                return {"views": sn[1] or 0, "reach": sn[2] or 0, "inter": sn[3] or 0, "hv": sn[4] or 0,
+                        "growing": False, "approx": (t - target).total_seconds() > 18 * 3600}
+        sn = h["s"][-1]
+        return {"views": sn[1] or 0, "reach": sn[2] or 0, "inter": sn[3] or 0, "hv": sn[4] or 0, "growing": True, "approx": False}
+    items = []
+    for code, rec in post_links.items():
+        keys = [f"{k}:{rec[k]['id']}" for k in ("facebook", "instagram") if (rec.get(k) or {}).get("id")]
+        if not keys or not rec.get("posted_on"): continue
+        lp0 = next((live_by.get(k) for k in keys if live_by.get(k)), {}) or {}
+        items.append({"key": code, "kind": "system", "code": code, "title": rec.get("title"), "type": rec.get("type"),
+                      "date": rec.get("posted_on"), "time": rec.get("posted_time"), "sort": rec.get("posted_sort"), "keys": keys,
+                      "thumb": next((live_by[k].get("thumb") for k in keys if k.startswith("instagram") and live_by.get(k)), None) or lp0.get("thumb"),
+                      "links": {k.split(":")[0]: (rec[k.split(":")[0]] or {}).get("permalink") for k in keys}})
+    for u in unplanned:
+        keys = [f"{k}:{u[k]['id']}" for k in ("facebook", "instagram") if (u.get(k) or {}).get("id")]
+        t = (u.get("instagram") or u.get("facebook") or {}).get("type") or ""
+        items.append({"key": u.get("id"), "kind": "manual", "title": (u.get("caption") or "Manual post")[:70], "type": None,
+                      "kind_label": {"Photo": "Image", "Album": "Carousel"}.get(t, t), "date": u["date"], "time": u.get("time"), "sort": u.get("sort"),
+                      "keys": keys, "thumb": u.get("thumb"), "links": {k.split(":")[0]: (u[k.split(":")[0]] or {}).get("permalink") for k in keys}})
+    for it in items:
+        for lab, hrs in (("h72", 72), ("d7", 168)):
+            parts = [x for x in (at_age(k, hrs) for k in it["keys"]) if x]
+            if not parts: continue
+            m = {k: sum(p[k] for p in parts) for k in ("views", "reach", "inter", "hv")}
+            m["er"] = round(m["inter"] / m["reach"], 4) if m["reach"] else 0
+            m["growing"] = any(p["growing"] for p in parts); m["approx"] = any(p["approx"] for p in parts)
+            it[lab] = m
+        it.pop("keys", None)
+    # baseline: median of every ranked post's 7-day (or latest) numbers over the last 8 weeks, so 100 = a typical post
+    import statistics
+    for lab in ("h72", "d7"):
+        pool = [it[lab] for it in items if it.get(lab) and it["date"] >= iso(D(56))]
+        med = {k: (statistics.median([p[k] for p in pool]) if pool else 0) for k in ("reach", "er", "hv")}
+        for it in items:
+            m = it.get(lab)
+            if not m: continue
+            idx = {k: (round(100 * m[k] / med[k]) if med[k] else 100) for k in ("reach", "er", "hv")}
+            m["idx"] = idx; m["score"] = round(sum(RANK_W[k] * idx[k] for k in RANK_W))
+        rankings.setdefault("median", {})[lab] = med
+    rankings.update(weights=RANK_W, generated=stamp, items=sorted([i for i in items if i["date"] >= iso(D(21))], key=lambda i: (i["date"], i.get("sort") or "")))
+except Exception as e:
+    errors.append({"rankings": str(e)[:200]})
+
 for lst in (posts, fposts):
     for lp in lst: lp.pop("_text", None)
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "ads": ads, "errors": errors}
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "rankings": rankings, "ads": ads, "errors": errors}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "unplanned": len(unplanned), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "unplanned": len(unplanned), "ranked": len(rankings.get("items", [])), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
