@@ -183,6 +183,14 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .rk .rkr{cursor:pointer}.rk .rkr:hover td{background:var(--sunk)}.rkp{display:flex;gap:10px;align-items:center}.rkp img{width:42px;height:42px;object-fit:cover;border-radius:4px;flex:none}
 .rkt1{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rkman{font-weight:600;color:#5b6470;border:1px dashed var(--line);border-radius:4px;padding:0 4px}
 .rkt{font-size:10.5px;color:var(--muted);margin-left:4px;font-weight:600}.hp.rkl{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.hp.rkl a{font-size:10.5px;font-weight:700;text-decoration:none;border-radius:4px;padding:1px 4px;color:#fff}
+.perf{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.perf.top{background:#FCEFC7;color:#6B4E00;border:1px solid #E8B23B}.perf.star{background:#EAF1FB;color:#1F4E8C;border:1px solid #9DBBE3}
+.perf.big{font-size:13px;padding:4px 10px;margin-bottom:6px}.hmini .perf{margin-top:3px}
+.ovperf{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}.ovperf span{font-weight:600}
+.wwconf{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sunk);color:var(--muted)}.wwconf[data-c=growing]{background:#EAF1FB;color:#1F4E8C}.wwconf[data-c=solid]{background:#E3F3E9;color:#1d7a46}
+.wwf{margin:0 0 10px 18px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.wwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.wwd h4{margin:0 0 6px;font-size:13px}
+.wwr{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.wwb{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.wwb i{display:block;height:100%;background:var(--accent)}.wwr b{text-align:right}
 .hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
@@ -247,6 +255,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div class="panel"><h3 id="anChartT">Weekly totals</h3><div class="chart" id="anChart"></div><div class="xl" id="anX"></div><p class="muted" style="font-size:12.5px;margin:8px 0 0" id="anChartNote"></p></div>
   <div class="panel"><h3 id="anTopT">Top posts, last 30 days</h3><div class="scroll"><table class="stack"><thead id="anTopH"></thead><tbody id="anTop"></tbody></table></div></div>
  </div>
+ <div class="panel" style="margin-top:16px" id="wwPanel"><div class="rkhead"><h3 style="margin:0">What's working</h3><span class="wwconf" id="wwConf"></span></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Average score by post feature, across every ranked post (100 = a typical post). Updates with every analytics refresh; until posts carry tracking links, comments, shares and saves stand in for leads.</p>
+  <ul class="wwf" id="wwFind"></ul>
+  <details><summary class="muted" style="cursor:pointer;font-size:13px">All features</summary><div class="wwg" id="wwGroups"></div></details></div>
  <div class="panel" style="margin-top:16px" id="rkPanel"><div class="rkhead"><h3 style="margin:0">Post ranking</h3><div class="seg" id="rkWeeks" role="group" aria-label="Week"></div></div>
   <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Every post that went out that week, system and manual, Facebook and Instagram added together. <b>Score</b>: 100 = a typical Kalidy post; 40% reach, 40% engagement rate (interactions ÷ reach), 20% shares, saves and comments. Ranked by the 72-hour score so every post is compared at the same age; the 7-day score is alongside. Click a post to open it.</p>
   <div class="rkbest" id="rkBest"></div>
@@ -410,7 +422,7 @@ function visual(p,i=0,big=false,v){
 function card(p){
  const s=stOf(p),f=fbOpen(p);
  return `<div class="card" role="button" tabindex="0" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
- <div class="body"><div class="row"><span class="meta">${esc(tLab(p))}</span>${chip(s)}${s==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}</div>
+ <div class="body"><div class="row"><span class="meta">${esc(tLab(p))}</span>${chip(s)}${s==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</div>
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
  <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
  ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
@@ -427,7 +439,8 @@ function renderOverview(){
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
  $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
   return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${d.closed?`<p class="muted" style="margin:14px 0 4px;font-weight:600">${esc(d.closed)}</p>`:`${bar(dp)}
-  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} manual</div>`:''}</a>`}).join('');
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} manual</div>`:''}${(()=>{const w=[...dp.filter(p=>p.code).map(p=>[p.code,p.real?p.title:p.theme]),...humanOf(d.date).map(u=>[u.id,(u.caption||'Manual post').slice(0,40)])].filter(([k])=>{const x=perfOf(k);return x&&(x.top||x.star)});
+  return w.length?`<div class="ovperf">${w.map(([k,t])=>`<div>${perfBadge(k)} <span>${esc(t)}</span></div>`).join('')}</div>`:''})()}</a>`}).join('');
  const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)}${realT(p)?' '+esc(realT(p)):''} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
  const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
  $('attnMine').innerHTML=mine.length?mine.slice(0,8).map(li).join(''):'<li class="empty">Nothing waiting for review.</li>';
@@ -443,18 +456,28 @@ const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-
 const chkLine=(p,full)=>{const c=chkOf(p);if(!c||['posted','denied'].includes(stOf(p)))return'';
  if(c.issues?.length)return full?`<div class="note chk bad"><b>Held by the morning check (${esc(chkTime(c))}).</b> Don't post this version:<ul>${c.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>Make a new version with the current details, then approve it again.</div>`:`<span class="chkm bad">Held: ${esc(c.issues[0].replace(/^.*?\) /,''))}${c.issues.length>1?` +${c.issues.length-1}`:''}</span>`;
  return full?`<div class="chk ok">✓ Checked against this morning's inventory at ${esc(chkTime(c))}${c.fresh===false?' (inventory not refreshed today)':''}</div>`:`<span class="chkm ok">✓ Checked ${esc(chkTime(c))}</span>`};
+// Top performers (from the analytics ranking): the best post of each week gets a trophy, any post scoring 140+ a star
+let PERFC=null;
+function perfMap(){if(PERFC&&PERFC.src===AN?.rankings)return PERFC.m;const m={};const its=AN?.rankings?.items||[];
+ const wk={};its.forEach(i=>{const s=(i.h72||i.d7)?.score;if(s==null)return;(wk[monOf(i.date)]=wk[monOf(i.date)]||[]).push([i,s])});
+ Object.values(wk).forEach(a=>{a.sort((x,y)=>y[1]-x[1]);a.forEach(([i,s],n)=>{m[i.key]={rank:n+1,score:s,top:n===0,star:n>0&&s>=140,growing:(i.h72||i.d7).growing}})});
+ PERFC={src:AN?.rankings,m};return m}
+const perfOf=key=>perfMap()[key]||null;
+const perfBadge=(key,big)=>{const x=perfOf(key);if(!x||!(x.top||x.star))return'';
+ const t=x.top?`Top post of the week · score ${x.score}${x.growing?' so far':''}`:`Standout · score ${x.score}${x.growing?' so far':''} (typical post = 100)`;
+ return `<span class="perf ${x.top?'top':'star'}${big?' big':''}" title="${esc(t)}">${x.top?'🏆':'★'}${big?` ${x.top?'Top post of the week':'Standout'} · ${x.score}`:` ${x.score}`}</span>`};
 const realT=p=>stOf(p)==='posted'?(linkOf(p.code||'').posted_time||''):'';
 const tLab=p=>{const t=realT(p);return (t?t+' · ':'')+'Type '+p.type};
 const plinks=(o,cls='hp')=>{const f=o?.facebook?.permalink,i=o?.instagram?.permalink;return f||i?`<span class="${cls}">${f?`<a class="fb" href="${esc(f)}" target="_blank" rel="noopener" title="Open on Facebook">FB</a>`:''}${i?`<a class="ig" href="${esc(i)}" target="_blank" rel="noopener" title="Open on Instagram">IG</a>`:''}</span>`:''};
 const mType=u=>{const t=u.instagram?.type||u.facebook?.type||'';return {Photo:'Image',Carousel:'Carousel',Album:'Carousel'}[t]||t};
 const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
 function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
- return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b></span>${plinks(u)}</div>`).join('')}</div>`}
+ return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b>${perfBadge(u.id)}</span>${plinks(u)}</div>`).join('')}</div>`}
 function renderWeek(){
- $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting');
+ $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting')+`<span class="perf top" style="margin-left:10px">🏆 Top post of the week</span><span class="perf star">★ Standout (score 140+)</span>`;
  $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
-  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}</span>${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
+  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
@@ -519,7 +542,15 @@ function renderRank(){const R=AN?.rankings,body=$('rkBody');if(!body)return;
 document.addEventListener('click',e=>{const w=e.target.closest('[data-rkw]');if(w){rkWeek=w.dataset.rkw;renderRank();return}
  if(e.target.closest('a[href^="http"]'))return;const r=e.target.closest('[data-rk]');if(!r)return;
  if(r.dataset.kind==='manual')openMan(r.dataset.rk);else{const p=data.posts.find(x=>x.code===r.dataset.rk);if(p)openPost(p.id)}});
-function renderAnalytics(){renderLog();renderRank();
+function renderWW(){const I=AN?.rankings?.insights,f=$('wwFind');if(!f)return;
+ if(!I){f.innerHTML='<li class="muted">Appears after the next analytics refresh.</li>';$('wwConf').textContent='';$('wwGroups').innerHTML='';return}
+ $('wwConf').textContent=`${I.confidence} · ${I.posts} posts over ${I.weeks} week${I.weeks===1?'':'s'}`;$('wwConf').dataset.c=I.confidence;
+ f.innerHTML=(I.findings||[]).length?I.findings.map(x=>`<li><b>${esc(x.text)}</b><span class="muted"> · ${esc(x.leads)}</span></li>`).join(''):'<li class="muted">No clear differences yet. Groups need a 20-point gap and at least 2 posts each.</li>';
+ if(I.confidence==='early read')f.innerHTML+=`<li class="muted" style="list-style:none;margin-top:4px">${esc(I.min_note)} Treat these as hints, not rules, for now.</li>`;
+ const dims=[...new Set(I.groups.map(g=>g.dim))];
+ $('wwGroups').innerHTML=dims.map(d=>{const gs=I.groups.filter(g=>g.dim===d).sort((a,b)=>b.score-a.score),mx=Math.max(...gs.map(g=>g.score),100);
+  return `<div class="wwd"><h4>${esc(d)}</h4>${gs.map(g=>`<div class="wwr"><span>${esc(g.group)} <span class="muted">(${g.n})</span></span><span class="wwb"><i style="width:${g.score/mx*100}%"></i></span><b>${g.score}</b></div>`).join('')}</div>`}).join('')}
+function renderAnalytics(){renderLog();renderRank();renderWW();
  platBtns($('anPlat'));kpis($('anKpis'));$('anNote').textContent=anNote();
  const ch=$('anChart'),x=$('anX'),th=$('anTopH'),tb=$('anTop');
  if(!AN||plat==='GBP'||(plat==='Facebook'&&!AN.facebook)){ch.innerHTML='';x.innerHTML='';$('anChartNote').textContent='';th.innerHTML='';tb.innerHTML=`<tr><td class="muted">${AN?'Nothing to show for this source yet.':'Loading…'}</td></tr>`;return}
@@ -585,7 +616,7 @@ function drawPost(){
  $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} `+(realT(p)?` · posted ${realT(p)}`:''))+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
- $('pvNote').innerHTML=(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+chkLine(p,true);
+ $('pvNote').innerHTML=(p.code&&perfBadge(p.code,true)?`<div>${perfBadge(p.code,true)}</div>`:'')+(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+chkLine(p,true);
  const r=status[p.id],stale=r&&(r.v||1)<L&&s==='pending'&&(OLD[r.status]||r.status)!=='pending';
  $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
  $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
