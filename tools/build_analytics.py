@@ -317,6 +317,53 @@ try:
             idx = {k: (round(100 * m[k] / med[k]) if med[k] else 100) for k in ("reach", "er", "hv")}
             m["idx"] = idx; m["score"] = round(sum(RANK_W[k] * idx[k] for k in RANK_W))
         rankings.setdefault("median", {})[lab] = med
+    # ---- What's working: average score by post feature, over every ranked post (Marketing 2026-12-24).
+    # "Leads" are approximated by comments + shares + saves until posts carry tracking links.
+    byc = {p.get("code"): p for p in (dash.get("posts", []) if "dash" in globals() else [])}
+    TYPES = {1: "Inventory slideshow", 2: "Vehicle highlight", 3: "Deliveries", 4: "Reviews"}
+    def feats(it):
+        f = {}
+        if it["kind"] == "manual":
+            f["Post type"] = "Manual"; f["Format"] = it.get("kind_label") or "Other"
+        else:
+            p = byc.get(it["code"]) or {}; a = ((p.get("versions") or [{}])[-1].get("attrs") or {})
+            f["Post type"] = TYPES.get(it.get("type"), "Other")
+            f["Format"] = "Carousel" if (p.get("slides_n") or 1) > 1 else "Image"
+            if a.get("price_mode"): f["Price shown as"] = {"monthly": "Monthly payment", "price": "Sale price"}.get(a["price_mode"], a["price_mode"])
+            if a.get("banner"): f["Cover banner"] = {"owners": "Sabih & Corey", "bigfoot": "Bigfoot"}[a["banner"]]
+            f["Theme"] = "Holiday" if a.get("motif") in ("christmas", "winter") else "Regular"
+            if a.get("background"): f["Background"] = a["background"]
+        hh = int((it.get("sort") or "0:0").split(":")[0] or 0)
+        f["Time posted"] = "Morning (before 11)" if hh < 11 else "Midday (11-2)" if hh < 14 else "Afternoon (2-5)" if hh < 17 else "Evening (after 5)"
+        f["Day"] = dt.date.fromisoformat(it["date"]).strftime("%A")
+        return f
+    pool = [it for it in items if (it.get("h72") or it.get("d7"))]
+    for it in pool: it["feats"] = feats(it)
+    def sc(it): return (it.get("h72") or it.get("d7"))["score"]
+    def hv(it): return (it.get("h72") or it.get("d7"))["hv"]
+    overall = round(statistics.mean([sc(i) for i in pool])) if pool else 0
+    weeks = len({tuple(dt.date.fromisoformat(i["date"]).isocalendar()[:2]) for i in pool})
+    groups = []
+    for dim in sorted({k for i in pool for k in i["feats"]}):
+        vals = {}
+        for i in pool:
+            if dim in i["feats"]: vals.setdefault(i["feats"][dim], []).append(i)
+        for g, its in vals.items():
+            groups.append({"dim": dim, "group": g, "n": len(its), "score": round(statistics.mean([sc(i) for i in its])),
+                           "hv": round(statistics.mean([hv(i) for i in its]), 1)})
+    conf = "early read" if len(pool) < 20 or weeks < 4 else "growing" if len(pool) < 40 or weeks < 8 else "solid"
+    findings = []
+    for dim in sorted({g["dim"] for g in groups}):
+        gs = sorted([g for g in groups if g["dim"] == dim and g["n"] >= 2], key=lambda g: -g["score"])
+        if len(gs) < 2: continue
+        top, low = gs[0], gs[-1]
+        if top["score"] - low["score"] >= 20:
+            findings.append({"dim": dim, "gap": top["score"] - low["score"], "text": f"{dim}: {top['group']} posts average {top['score']} vs {low['score']} for {low['group']} ({top['n']} vs {low['n']} posts)",
+                             "leads": f"{top['hv']} vs {low['hv']} comments/shares/saves per post"})
+    findings.sort(key=lambda x: -x["gap"])
+    rankings["insights"] = {"posts": len(pool), "weeks": weeks, "overall": overall, "confidence": conf, "groups": groups, "findings": findings[:6],
+                            "min_note": "Conclusions firm up after about 4 weeks and 20+ posts; groups need at least 2 posts to be compared."}
+    for it in items: it.pop("feats", None)
     rankings.update(weights=RANK_W, generated=stamp, items=sorted([i for i in items if i["date"] >= iso(D(21))], key=lambda i: (i["date"], i.get("sort") or "")))
 except Exception as e:
     errors.append({"rankings": str(e)[:200]})
