@@ -353,7 +353,7 @@ function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data
  data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
   const st=stOf(p),stay=st==='posted'||st==='denied';
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
-  const when=stay&&status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null;
+  const when=stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
   const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
   /* moved by hand: stays on the chosen day (a pending post moved to a day that has passed rides on today again) */
   const d=mv&&(stay||mv>=td.date)?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);

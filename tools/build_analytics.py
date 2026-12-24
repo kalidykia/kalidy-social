@@ -11,6 +11,10 @@ today = dt.datetime.now(ZoneInfo("America/Chicago")).date()
 D = lambda n: today - dt.timedelta(days=n)
 iso = lambda d: d.isoformat()
 errors = []
+def ct_day(ts):
+    """Meta timestamp (UTC, e.g. 2026-12-23T00:41:12+0000) -> calendar day in Edmond (America/Chicago)."""
+    try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(ZoneInfo("America/Chicago")).date().isoformat()
+    except Exception: return (ts or "")[:10]
 
 def call(slug, args):
     r, e = run_composio_tool(slug, args)
@@ -52,7 +56,7 @@ media = call("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": "me", "limit": 40, "s
 posts = []
 for m in media.get("data") or []:
     ins = {x["name"]: (x.get("values") or [{}])[0].get("value") for x in ((m.get("insights") or {}).get("data") or [])}
-    posts.append({"id": m.get("id"), "date": (m.get("timestamp") or "")[:10], "permalink": m.get("permalink"),
+    posts.append({"id": m.get("id"), "date": ct_day(m.get("timestamp")), "permalink": m.get("permalink"),
                   "type": "Reel" if m.get("media_product_type") == "REELS" else {"CAROUSEL_ALBUM": "Carousel", "VIDEO": "Video"}.get(m.get("media_type"), "Photo"),
                   "caption": (m.get("caption") or "").split("\n")[0][:90], "_text": m.get("caption") or "", "likes": m.get("like_count"), "comments": m.get("comments_count"),
                   "views": ins.get("views"), "reach": ins.get("reach"), "saved": ins.get("saved"), "shares": ins.get("shares"), "interactions": ins.get("total_interactions")})
@@ -90,7 +94,7 @@ for p in fposts_raw.get("data") or []:
     r = ((p.get("reactions") or {}).get("summary") or {}).get("total_count") or 0
     c = ((p.get("comments") or {}).get("summary") or {}).get("total_count") or 0
     sh = (p.get("shares") or {}).get("count") or 0
-    fposts.append({"id": p.get("id"), "date": (p.get("created_time") or "")[:10], "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
+    fposts.append({"id": p.get("id"), "date": ct_day(p.get("created_time")), "permalink": p.get("permalink_url"), "caption": (p.get("message") or "").split("\n")[0][:90], "_text": p.get("message") or "",
                    "views": ins.get("post_media_view"), "viewers": ins.get("post_total_media_view_unique"), "reactions": r, "comments": c, "shares": sh, "interactions": r + c + sh})
 facebook = {"page": "Kalidy Kia", "followers": (fdaily[-1].get("followers") if fdaily else None), "daily": fdaily,
             "last7": fbtot(fdaily[-7:]), "prev7": fbtot(fdaily[-14:-7]), "last28": fbtot(fdaily[-28:]), "prev28": fbtot(fdaily[-56:-28]), "posts": fposts}
@@ -136,13 +140,20 @@ def _norm(t): return _re.sub(r"[^a-z0-9$ ]+", " ", (t or "").lower()).split()
 def _sim(a, b):
     a, b = " ".join(_norm(a)[:40]), " ".join(_norm(b)[:40])
     return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0
-def _pick(live, kind, cap, day):
+def _anchor(title, code, text):
+    """1.0 when a hand-written caption still names the vehicle (year + make + model) or the stock number."""
+    t = " ".join(_norm(text)); words = _norm(title or "")
+    veh = " ".join(words[:3]) if len(words) >= 3 and words[0].isdigit() else ""
+    return 1.0 if (veh and veh in t) else 0.0
+def _pick(live, kind, caps, day, title="", taken=()):
     best, score = None, 0
     for lp in live:
+        if lp.get("id") in taken: continue
         try: gap = (dt.date.fromisoformat(lp["date"]) - dt.date.fromisoformat(day)).days
         except Exception: continue
-        if not -2 <= gap <= 4: continue
-        sc = _sim(cap, lp.get("_text"))
+        if not -3 <= gap <= 4: continue
+        sc = max([_sim(c, lp.get("_text")) for c in caps if c] + [0])
+        if sc < 0.45 and _anchor(title, "", lp.get("_text")): sc = 0.9
         if sc > score: best, score = lp, sc
     return (best, round(score, 2)) if score >= 0.45 else (None, round(score, 2))
 def _metrics(lp, kind):
@@ -184,8 +195,21 @@ try:
                 lp = next((x for x in live[kind] if x.get("id") == cur["id"]), None)
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score")}
             elif rec.get("posted_at"):
-                lp, sc = _pick(live[kind], kind, cap.get(ck) or cap.get("ig") or "", rec["posted_at"])
+                taken = {r.get(kind, {}).get("id") for c2, r in post_links.items() if c2 != code}
+                caps = [cap.get(ck), cap.get("fb" if ck == "ig" else "ig")]
+                lp, sc = _pick(live[kind], kind, caps, rec.get("posted_on") or rec["posted_at"], p.get("title"), taken)
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc}
+        # the day it really went out = earliest matched platform post (Central time), not the day it was marked Posted
+        days = sorted(rec[k]["date"] for k in ("facebook", "instagram") if (rec.get(k) or {}).get("date"))
+        if days:
+            rec["posted_on"] = days[0]
+            if st.get("posted_on") != days[0]:
+                try:
+                    body = json.dumps([{"id": p["id"], "data": dict(st, posted_on=days[0])}]).encode()
+                    urllib.request.urlopen(urllib.request.Request(BASE + "posts?on_conflict=id", data=body, method="POST", headers={
+                        "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"}), timeout=30)
+                except Exception as e:
+                    errors.append({"posted_on": f"{code}: {str(e)[:120]}"})
         post_links[code] = rec
 except Exception as e:
     errors.append({"post_links": str(e)[:200]})
