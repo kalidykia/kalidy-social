@@ -194,6 +194,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .wwf{margin:0 0 10px 18px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .wwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.wwd h4{margin:0 0 6px;font-size:13px}
 .wwr{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.wwb{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.wwb i{display:block;height:100%;background:var(--accent)}.wwr b{text-align:right}
+.wwread{background:var(--sunk);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:14px}.wwread h4{margin:0 0 6px;font-size:14px}.wwread ul{margin:0 0 6px 18px;padding:0}.wwread p{margin:4px 0 0}
 .hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
@@ -284,6 +285,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  </div>
  <div class="panel" style="margin-top:16px" id="wwPanel"><div class="rkhead"><h3 style="margin:0">What's working</h3><span class="wwconf" id="wwConf"></span></div>
   <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Average score by post feature, across every ranked post (100 = a typical post). Updates with every analytics refresh; until posts carry tracking links, comments, shares and saves stand in for leads.</p>
+  <div id="wwRead"></div>
   <ul class="wwf" id="wwFind"></ul>
   <details><summary class="muted" style="cursor:pointer;font-size:13px">All features</summary><div class="wwg" id="wwGroups"></div></details></div>
  <div class="panel" style="margin-top:16px" id="rkPanel"><div class="rkhead"><h3 style="margin:0">Post ranking</h3><div class="seg" id="rkWeeks" role="group" aria-label="Week"></div></div>
@@ -581,6 +583,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-rkw]');if(
  if(e.target.closest('a[href^="http"]'))return;const r=e.target.closest('[data-rk]');if(!r)return;
  if(r.dataset.kind==='manual')openMan(r.dataset.rk);else{const p=data.posts.find(x=>x.code===r.dataset.rk);if(p)openPost(p.id)}});
 function renderWW(){const I=AN?.rankings?.insights,f=$('wwFind');if(!f)return;
+ const wr=$('wwRead');if(wr)wr.innerHTML=WREAD?`<div class="wwread"><h4>Weekly read · week of ${esc(new Date(WREAD.week+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))} <span class="muted">(${esc(WREAD.confidence||'')})</span></h4><ul>${(WREAD.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${WREAD.next?`<p><b>Try next:</b> ${esc(WREAD.next)}</p>`:''}</div>`:'<p class="muted" style="font-size:13px">A written weekly read is added every Friday afternoon.</p>';
  if(!I){f.innerHTML='<li class="muted">Appears after the next analytics refresh.</li>';$('wwConf').textContent='';$('wwGroups').innerHTML='';return}
  $('wwConf').textContent=`${I.confidence} · ${I.posts} posts over ${I.weeks} week${I.weeks===1?'':'s'}`;$('wwConf').dataset.c=I.confidence;
  f.innerHTML=(I.findings||[]).length?I.findings.map(x=>`<li><b>${esc(x.text)}</b><span class="muted"> · ${esc(x.leads)}</span></li>`).join(''):'<li class="muted">No clear differences yet. Groups need a 20-point gap and at least 2 posts each.</li>';
@@ -709,7 +712,9 @@ function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey
  $('taskNote').textContent=taskErr?'Couldn\u2019t load task status':'Updates when each task finishes \u00b7 times are Central \u00b7 Mon\u2013Fri, none on Dec 25'}
 function ctOffset(){const d=new Date(),u=new Date(d.toLocaleString('en-US',{timeZone:'UTC'})),c=new Date(d.toLocaleString('en-US',{timeZone:'America/Chicago'}));const m=Math.round((c-u)/6e4),s=m<0?'-':'+',a=Math.abs(m);return `${s}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`}
 function loadTasks(){fetch(LINK_URL+'?id=like.task:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TASKST={};j.forEach(x=>TASKST[x.id.slice(5)]=x.data||{});taskErr=false;renderTasks()}).catch(()=>{taskErr=true;renderTasks()})}
-function loadLinks(){fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}
+let WREAD=null;
+function loadWeekly(){fetch(LINK_URL+'?id=like.weekly_read:*&select=id,data&order=id.desc&limit=1',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{WREAD=j[0]?.data||null;if(location.hash.startsWith('#analytics'))renderWW()}).catch(()=>{})}
+function loadLinks(){loadWeekly();fetch(LINK_URL+'?id=like.link:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{j.forEach(x=>manualLinks[x.id.slice(5)]=x.data||{})}).catch(()=>{})}
 loadLinks();loadTasks();setInterval(loadTasks,60000);
 $('pvLive').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),sv=e.target.closest('[data-save]'),cl=e.target.closest('[data-clear]');
  if(ed){const f=$('pvLive').querySelector(`[data-form="${ed.dataset.edit}"]`);f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
