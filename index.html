@@ -358,8 +358,13 @@ function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data
   /* moved by hand: stays on the chosen day (a pending post moved to a day that has passed rides on today again) */
   const d=mv&&(stay||mv>=td.date)?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
   p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date});
- const hasReal=new Set(data.posts.filter(p=>p.real).map(p=>p.day));data.posts.forEach(p=>{if(!p.real)p.hidden=hasReal.has(p.day)})}
-const shown=()=>data.posts.filter(p=>!p.hidden);
+ /* placeholders fill the rest of the day: each real post replaces the placeholder in its time slot (else one of its type, else the latest), and a day never shows more than 5 */
+ data.posts.forEach(p=>{if(!p.real){const dd=dayOf(p.day)||{};p.hidden=!!dd.closed||dd.date<td.date}});   /* past days show only what really happened */
+ D.forEach(d=>{const real=data.posts.filter(p=>p.real&&p.day===d.key),ph=data.posts.filter(p=>!p.real&&p.day===d.key).sort((a,b)=>tmin(a.time)-tmin(b.time));
+  real.forEach(r=>{const free=ph.filter(x=>!x.hidden);const m=free.find(x=>x.time===r.time)||free.find(x=>x.type===r.type)||free[free.length-1];if(m)m.hidden=true});
+  let vis=real.length+ph.filter(x=>!x.hidden).length;for(let i=ph.length-1;i>=0&&vis>5;i--)if(!ph[i].hidden){ph[i].hidden=true;vis--}})}
+const tmin=t=>{const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'')||[0,0,0,'AM'];return (+m[1]%12+(m[3].toUpperCase()==='PM'?12:0))*60+(+m[2])};
+const shown=()=>data.posts.filter(p=>!p.hidden).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:tmin(a.time)-tmin(b.time));
 function nm(id){return id?(names[id]||id):'Someone'}
 function ago(t){if(!t)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
