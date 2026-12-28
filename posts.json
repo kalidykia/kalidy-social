@@ -2594,20 +2594,20 @@
    "detail": "Stock #K10893A · $46,000 Internet Special Price · BG17 Lime Pop · callouts: moonroof, bucket seats, touchscreen + CarPlay, 360 camera, digital cluster, FX4 / tow / wheels",
    "code": "KK-261223-T2-01",
    "slides": [
-    "img/wed-f150v6-1.jpg",
-    "img/wed-f150v6-2.jpg",
-    "img/wed-f150v6-3.jpg",
-    "img/wed-f150v6-4.jpg",
-    "img/wed-f150v6-5.jpg",
-    "img/wed-f150v6-6.jpg",
-    "img/wed-f150v6-7.jpg",
-    "img/wed-f150v6-8.jpg",
-    "img/wed-f150v6-9.jpg"
+    "img/f150v7-1.jpg",
+    "img/f150v7-2.jpg",
+    "img/f150v7-3.jpg",
+    "img/f150v7-4.jpg",
+    "img/f150v7-5.jpg",
+    "img/f150v7-6.jpg",
+    "img/f150v7-7.jpg",
+    "img/f150v7-8.jpg",
+    "img/f150v7-9.jpg"
    ],
    "slides_n": 9,
    "caption": {
-    "ig": "Lariat comfort, FX4 attitude. 🤘\n\nThis 2022 Ford F-150 Lariat 4x4 is on our lot now with the 5.0L V8, a twin-panel moonroof, 360-degree camera, leather bucket seats and the trailer tow package. Swipe through for the interior and the original window sticker.\n\nStock #K10893A – $46,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #okcars",
-    "fb": "Spotlight: 2022 Ford F-150 Lariat 4x4.\n\n• 5.0L V8, FX4 Off-Road Package\n• 39,976 miles\n• Twin-panel moonroof, leather bucket seats\n• 360-degree camera, 12-inch touchscreen\n• Trailer tow package, 20-inch chrome-like wheels\n• Stock #K10893A\n• Internet Special Price: $46,000\n\nFull photos and details: https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101\nQuestions or a test drive? Call 405-233-9202.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+    "ig": "Lariat comfort, FX4 attitude. 🤘\n\nThis 2022 Ford F-150 Lariat 4x4 is on our lot now with the 5.0L V8, a twin-panel moonroof, 360-degree camera, leather bucket seats and the trailer tow package. Swipe through for the interior and the original window sticker.\n\nStock K10893A – $45,500 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #okcars",
+    "fb": "Spotlight: 2022 Ford F-150 Lariat 4x4.\n\n• 5.0L V8, FX4 Off-Road Package\n• 39,976 miles\n• Twin-panel moonroof, leather bucket seats\n• 360-degree camera, 12-inch touchscreen\n• Trailer tow package, 20-inch chrome-like wheels\n• Stock #K10893A\n• Internet Special Price: $45,500\n\nFull photos and details: https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101\nQuestions or a test drive? Call 405-233-9202.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
    },
    "versions": [
     {
@@ -2855,6 +2855,47 @@
       "banner": "owners",
       "vehicles": 1
      }
+    },
+    {
+     "v": 7,
+     "folder": "KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7",
+     "slides": [
+      "img/f150v7-1.jpg",
+      "img/f150v7-2.jpg",
+      "img/f150v7-3.jpg",
+      "img/f150v7-4.jpg",
+      "img/f150v7-5.jpg",
+      "img/f150v7-6.jpg",
+      "img/f150v7-7.jpg",
+      "img/f150v7-8.jpg",
+      "img/f150v7-9.jpg"
+     ],
+     "slides_n": 9,
+     "caption": {
+      "ig": "Lariat comfort, FX4 attitude. 🤘\n\nThis 2022 Ford F-150 Lariat 4x4 is on our lot now with the 5.0L V8, a twin-panel moonroof, 360-degree camera, leather bucket seats and the trailer tow package. Swipe through for the interior and the original window sticker.\n\nStock K10893A – $45,500 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #okcars",
+      "fb": "Spotlight: 2022 Ford F-150 Lariat 4x4.\n\n• 5.0L V8, FX4 Off-Road Package\n• 39,976 miles\n• Twin-panel moonroof, leather bucket seats\n• 360-degree camera, 12-inch touchscreen\n• Trailer tow package, 20-inch chrome-like wheels\n• Stock #K10893A\n• Internet Special Price: $45,500\n\nFull photos and details: https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101\nQuestions or a test drive? Call 405-233-9202.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Remade automatically for price change: 2022 Ford F-150 (K10893A) $46,000 → $45,500",
+     "at": "2026-12-28T12:33:50-06:00",
+     "files": [
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/01.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/02.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/03.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/04.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/05.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/06.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/07.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/08.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/09.jpg",
+      "dl/KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v7/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG17 Lime Pop",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners",
+      "vehicles": 1
+     }
     }
    ]
   },
@@ -2972,17 +3013,17 @@
    "code": "KK-261228-T1-02",
    "detail": "BG18 Royal Stripes · Bigfoot banner · 6 vehicles, payments",
    "slides": [
-    "img/m28-4-1.jpg",
-    "img/m28-4-2.jpg",
-    "img/m28-4-3.jpg",
-    "img/m28-4-4.jpg",
-    "img/m28-4-5.jpg",
-    "img/m28-4-6.jpg",
-    "img/m28-4-7.jpg"
+    "img/m28-4v2-1.jpg",
+    "img/m28-4v2-2.jpg",
+    "img/m28-4v2-3.jpg",
+    "img/m28-4v2-4.jpg",
+    "img/m28-4v2-5.jpg",
+    "img/m28-4v2-6.jpg",
+    "img/m28-4v2-7.jpg"
    ],
    "caption": {
-    "ig": "Luxury doesn't have to mean a luxury price. ✨ Six premium picks on our lot in Edmond:\n\n• 2019 Cadillac XT4 Luxury – $21,750\n• 2022 Audi A3 Premium Plus AWD – $24,000\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000\n• 2022 Lincoln Nautilus Reserve AWD – $30,000\n• 2023 Lexus NX 350 AWD – $31,000\n• 2024 BMW 330i xDrive – $33,250\n\nWant a closer look at one? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurycars #usedcars",
-    "fb": "Cadillac, Audi, Volvo, Lincoln, Lexus and BMW, all on our lot in Edmond right now:\n\n• 2019 Cadillac XT4 Luxury – $21,750 (Stock #PC2839)\n• 2022 Audi A3 Premium Plus AWD – $24,000 (Stock #PC2779)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2022 Lincoln Nautilus Reserve AWD – $30,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n• 2024 BMW 330i xDrive – $33,250 (Stock #PC2615)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+    "ig": "Luxury doesn't have to mean a luxury price. ✨ Six premium picks on our lot in Edmond:\n\n• 2019 Cadillac XT4 Luxury – $21,750\n• 2022 Audi A3 Premium Plus AWD – $24,000\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000\n• 2022 Lincoln Nautilus Reserve AWD – $29,000\n• 2023 Lexus NX 350 AWD – $31,000\n• 2024 BMW 330i xDrive – $32,750\n\nWant a closer look at one? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurycars #usedcars",
+    "fb": "Cadillac, Audi, Volvo, Lincoln, Lexus and BMW, all on our lot in Edmond right now:\n\n• 2019 Cadillac XT4 Luxury – $21,750 (Stock #PC2839)\n• 2022 Audi A3 Premium Plus AWD – $24,000 (Stock #PC2779)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n• 2024 BMW 330i xDrive – $32,750 (Stock #PC2615)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -3013,6 +3054,43 @@
       "dl/KK-261228-T1-02_Luxury-for-Less/06.jpg",
       "dl/KK-261228-T1-02_Luxury-for-Less/07.jpg",
       "dl/KK-261228-T1-02_Luxury-for-Less/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG18 Royal Stripes",
+      "price_mode": "monthly",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261228-T1-02_Luxury-for-Less_v2",
+     "slides": [
+      "img/m28-4v2-1.jpg",
+      "img/m28-4v2-2.jpg",
+      "img/m28-4v2-3.jpg",
+      "img/m28-4v2-4.jpg",
+      "img/m28-4v2-5.jpg",
+      "img/m28-4v2-6.jpg",
+      "img/m28-4v2-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Luxury doesn't have to mean a luxury price. ✨ Six premium picks on our lot in Edmond:\n\n• 2019 Cadillac XT4 Luxury – $21,750\n• 2022 Audi A3 Premium Plus AWD – $24,000\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000\n• 2022 Lincoln Nautilus Reserve AWD – $29,000\n• 2023 Lexus NX 350 AWD – $31,000\n• 2024 BMW 330i xDrive – $32,750\n\nWant a closer look at one? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurycars #usedcars",
+      "fb": "Cadillac, Audi, Volvo, Lincoln, Lexus and BMW, all on our lot in Edmond right now:\n\n• 2019 Cadillac XT4 Luxury – $21,750 (Stock #PC2839)\n• 2022 Audi A3 Premium Plus AWD – $24,000 (Stock #PC2779)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n• 2024 BMW 330i xDrive – $32,750 (Stock #PC2615)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Remade automatically for price change: 2022 Lincoln Nautilus (PC2412) $30,000 → $29,000; 2024 BMW 3 Series (PC2615) $33,250 → $32,750",
+     "at": "2026-12-28T12:33:57-06:00",
+     "files": [
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/01.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/02.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/03.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/04.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/05.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/06.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/07.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less_v2/caption.txt"
      ],
      "attrs": {
       "background": "BG18 Royal Stripes",
