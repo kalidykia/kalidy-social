@@ -3127,7 +3127,62 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "Trucks Ready to Work",
+   "code": "KK-261229-T1-01",
+   "detail": "BG03 Graphite · owners_sides banner · 6 vehicles, prices",
+   "slides": [
+    "img/d1229-1-1.jpg",
+    "img/d1229-1-2.jpg",
+    "img/d1229-1-3.jpg",
+    "img/d1229-1-4.jpg",
+    "img/d1229-1-5.jpg",
+    "img/d1229-1-6.jpg",
+    "img/d1229-1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Six 4X4 trucks ready for work, play and everything in between. 🛻 All on our lot in Edmond:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $26,750\n• 2021 Ram 1500 Limited 4X4 – $36,000\n• 2023 Ford F-150 XLT 4X4 – $38,750\n• 2023 Ram 1500 Rebel 4X4 – $44,750\n• 2026 GMC Canyon Denali 4X4 – $47,500\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #trucks #usedtrucks",
+    "fb": "Six 4X4 trucks on our lot in Edmond, ready for work or the weekend:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $26,750 (Stock #PC2736)\n• 2021 Ram 1500 Limited 4X4 – $36,000 (Stock #PC2801A)\n• 2023 Ford F-150 XLT 4X4 – $38,750 (Stock #PC2790)\n• 2023 Ram 1500 Rebel 4X4 – $44,750 (Stock #PC2846)\n• 2026 GMC Canyon Denali 4X4 – $47,500 (Stock #K11797A)\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750 (Stock #PC2531A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261229-T1-01_Trucks",
+     "slides": [
+      "img/d1229-1-1.jpg",
+      "img/d1229-1-2.jpg",
+      "img/d1229-1-3.jpg",
+      "img/d1229-1-4.jpg",
+      "img/d1229-1-5.jpg",
+      "img/d1229-1-6.jpg",
+      "img/d1229-1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Six 4X4 trucks ready for work, play and everything in between. 🛻 All on our lot in Edmond:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $26,750\n• 2021 Ram 1500 Limited 4X4 – $36,000\n• 2023 Ford F-150 XLT 4X4 – $38,750\n• 2023 Ram 1500 Rebel 4X4 – $44,750\n• 2026 GMC Canyon Denali 4X4 – $47,500\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #trucks #usedtrucks",
+      "fb": "Six 4X4 trucks on our lot in Edmond, ready for work or the weekend:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $26,750 (Stock #PC2736)\n• 2021 Ram 1500 Limited 4X4 – $36,000 (Stock #PC2801A)\n• 2023 Ford F-150 XLT 4X4 – $38,750 (Stock #PC2790)\n• 2023 Ram 1500 Rebel 4X4 – $44,750 (Stock #PC2846)\n• 2026 GMC Canyon Denali 4X4 – $47,500 (Stock #K11797A)\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750 (Stock #PC2531A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261229-T1-01_Trucks/01.jpg",
+      "dl/KK-261229-T1-01_Trucks/02.jpg",
+      "dl/KK-261229-T1-01_Trucks/03.jpg",
+      "dl/KK-261229-T1-01_Trucks/04.jpg",
+      "dl/KK-261229-T1-01_Trucks/05.jpg",
+      "dl/KK-261229-T1-01_Trucks/06.jpg",
+      "dl/KK-261229-T1-01_Trucks/07.jpg",
+      "dl/KK-261229-T1-01_Trucks/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG03 Graphite",
+      "price_mode": "price",
+      "motif": "trucks",
+      "banner": "owners_sides",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-29-2",
@@ -3140,8 +3195,66 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 9,
-   "real": false
+   "slides_n": 8,
+   "real": true,
+   "title": "2022 Toyota Tacoma TRD Pro",
+   "code": "KK-261229-T2-02",
+   "detail": "BG16 Purple Haze · owners_sides banner",
+   "slides": [
+    "img/d1229-2-1.jpg",
+    "img/d1229-2-2.jpg",
+    "img/d1229-2-3.jpg",
+    "img/d1229-2-4.jpg",
+    "img/d1229-2-5.jpg",
+    "img/d1229-2-6.jpg",
+    "img/d1229-2-7.jpg",
+    "img/d1229-2-8.jpg"
+   ],
+   "caption": {
+    "ig": "Built for the trail, ready for the job. 🛻\n\nThis 2022 Toyota Tacoma TRD Pro 4X4 has 21,294 miles and stickered at $48,640 new. Magnetic Gray Metallic over black leather with red stitching, TRD Pro wheels, the Panoramic View Monitor and JBL audio. Swipe for the details and the original window sticker.\n\nStock PC2812 – $48,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #tacoma #trdpro #edmondok #okcars",
+    "fb": "2022 Toyota Tacoma TRD Pro 4X4, Magnetic Gray Metallic over black leather, 21,294 miles. Original window sticker: $48,640. TRD Pro wheels, Panoramic View Monitor and JBL premium audio.\n\nStock #PC2812 – $48,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812",
+     "slides": [
+      "img/d1229-2-1.jpg",
+      "img/d1229-2-2.jpg",
+      "img/d1229-2-3.jpg",
+      "img/d1229-2-4.jpg",
+      "img/d1229-2-5.jpg",
+      "img/d1229-2-6.jpg",
+      "img/d1229-2-7.jpg",
+      "img/d1229-2-8.jpg"
+     ],
+     "slides_n": 8,
+     "caption": {
+      "ig": "Built for the trail, ready for the job. 🛻\n\nThis 2022 Toyota Tacoma TRD Pro 4X4 has 21,294 miles and stickered at $48,640 new. Magnetic Gray Metallic over black leather with red stitching, TRD Pro wheels, the Panoramic View Monitor and JBL audio. Swipe for the details and the original window sticker.\n\nStock PC2812 – $48,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #tacoma #trdpro #edmondok #okcars",
+      "fb": "2022 Toyota Tacoma TRD Pro 4X4, Magnetic Gray Metallic over black leather, 21,294 miles. Original window sticker: $48,640. TRD Pro wheels, Panoramic View Monitor and JBL premium audio.\n\nStock #PC2812 – $48,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/01.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/02.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/03.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/04.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/05.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/06.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/07.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/08.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG16 Purple Haze",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_sides",
+      "vehicles": 1
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-29-3",
@@ -3154,8 +3267,51 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 4,
-   "real": false
+   "slides_n": 3,
+   "real": true,
+   "title": "5-Star Reviews: Whitney C. + 2 more",
+   "code": "KK-261229-T4-03",
+   "detail": "RV04 Charcoal Gold · Bigfoot: bigfoot_thumbs_up",
+   "slides": [
+    "img/d1229-3-1.jpg",
+    "img/d1229-3-2.jpg",
+    "img/d1229-3-3.jpg"
+   ],
+   "caption": {
+    "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+    "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261229-T4-03_5-Star-Reviews",
+     "slides": [
+      "img/d1229-3-1.jpg",
+      "img/d1229-3-2.jpg",
+      "img/d1229-3-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261229-T4-03_5-Star-Reviews/01.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews/02.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews/03.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV04 Charcoal Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-29-4",
@@ -3168,8 +3324,66 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 9,
-   "real": false
+   "slides_n": 8,
+   "real": true,
+   "title": "2025 Kia Carnival Hybrid SX",
+   "code": "KK-261229-T2-04",
+   "detail": "BG15 Orange Split · owners_heads banner",
+   "slides": [
+    "img/d1229-4-1.jpg",
+    "img/d1229-4-2.jpg",
+    "img/d1229-4-3.jpg",
+    "img/d1229-4-4.jpg",
+    "img/d1229-4-5.jpg",
+    "img/d1229-4-6.jpg",
+    "img/d1229-4-7.jpg",
+    "img/d1229-4-8.jpg"
+   ],
+   "caption": {
+    "ig": "Room for everyone, hybrid mileage for the road. 🚐\n\nThis certified pre-owned 2025 Kia Carnival Hybrid SX has 17,429 miles and stickered at $47,900 new. Panthera Metal over a navy and gray interior, dual panoramic displays, the Surround View Monitor and a power liftgate. Swipe for the details and the original window sticker.\n\nStock PC2860 – $42,250 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiacarnival #kia #edmondok #certifiedpreowned",
+    "fb": "Certified pre-owned 2025 Kia Carnival Hybrid SX, Panthera Metal over navy and gray, 17,429 miles. Original window sticker: $47,900. Dual panoramic displays, Surround View Monitor and power liftgate.\n\nStock #PC2860 – $42,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860",
+     "slides": [
+      "img/d1229-4-1.jpg",
+      "img/d1229-4-2.jpg",
+      "img/d1229-4-3.jpg",
+      "img/d1229-4-4.jpg",
+      "img/d1229-4-5.jpg",
+      "img/d1229-4-6.jpg",
+      "img/d1229-4-7.jpg",
+      "img/d1229-4-8.jpg"
+     ],
+     "slides_n": 8,
+     "caption": {
+      "ig": "Room for everyone, hybrid mileage for the road. 🚐\n\nThis certified pre-owned 2025 Kia Carnival Hybrid SX has 17,429 miles and stickered at $47,900 new. Panthera Metal over a navy and gray interior, dual panoramic displays, the Surround View Monitor and a power liftgate. Swipe for the details and the original window sticker.\n\nStock PC2860 – $42,250 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiacarnival #kia #edmondok #certifiedpreowned",
+      "fb": "Certified pre-owned 2025 Kia Carnival Hybrid SX, Panthera Metal over navy and gray, 17,429 miles. Original window sticker: $47,900. Dual panoramic displays, Surround View Monitor and power liftgate.\n\nStock #PC2860 – $42,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/01.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/02.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/03.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/04.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/05.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/06.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/07.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/08.jpg",
+      "dl/KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG15 Orange Split",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_heads",
+      "vehicles": 1
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-29-5",
@@ -3183,7 +3397,8 @@
     "Instagram"
    ],
    "slides_n": 4,
-   "real": false
+   "real": false,
+   "note": "Not generated: only 9 new usable 5-star reviews this week (3 per review post). Add more reviews or pick another post type."
   },
   {
    "id": "2026-12-30-1",
@@ -3197,7 +3412,62 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "Certified Pre-Owned Kias",
+   "code": "KK-261230-T1-01",
+   "detail": "BG07 Electric Blue · bigfoot banner · 6 vehicles, prices",
+   "slides": [
+    "img/d1230-1-1.jpg",
+    "img/d1230-1-2.jpg",
+    "img/d1230-1-3.jpg",
+    "img/d1230-1-4.jpg",
+    "img/d1230-1-5.jpg",
+    "img/d1230-1-6.jpg",
+    "img/d1230-1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,500\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+    "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,500 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261230-T1-01_Certified-Pre-Owned",
+     "slides": [
+      "img/d1230-1-1.jpg",
+      "img/d1230-1-2.jpg",
+      "img/d1230-1-3.jpg",
+      "img/d1230-1-4.jpg",
+      "img/d1230-1-5.jpg",
+      "img/d1230-1-6.jpg",
+      "img/d1230-1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,500\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+      "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,500 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/01.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/02.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/03.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/04.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/05.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/06.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/07.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG07 Electric Blue",
+      "price_mode": "price",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-30-2",
@@ -3210,8 +3480,66 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 9,
-   "real": false
+   "slides_n": 8,
+   "real": true,
+   "title": "2022 Lincoln Navigator Reserve",
+   "code": "KK-261230-T2-02",
+   "detail": "BG25 Peach Coral · owners_sides banner",
+   "slides": [
+    "img/d1230-2-1.jpg",
+    "img/d1230-2-2.jpg",
+    "img/d1230-2-3.jpg",
+    "img/d1230-2-4.jpg",
+    "img/d1230-2-5.jpg",
+    "img/d1230-2-6.jpg",
+    "img/d1230-2-7.jpg",
+    "img/d1230-2-8.jpg"
+   ],
+   "caption": {
+    "ig": "Full-size luxury without the full-size price. ✨\n\nThis 2022 Lincoln Navigator Reserve stickered at $87,045 new and has 50,002 miles. Flight Blue over Roast leather, 30-way Perfect Position Seats, massaging 2nd-row seats, 28-speaker Revel Ultima 3D audio and 22-inch wheels. Swipe for the details and the original window sticker.\n\nStock PC2691A – $43,500 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #lincoln #navigator #edmondok #luxurysuv",
+    "fb": "2022 Lincoln Navigator Reserve, Flight Blue over Roast leather, 50,002 miles. Original window sticker: $87,045, including 30-way Perfect Position Seats, massaging 2nd-row seats, 28-speaker Revel Ultima 3D audio and 22-inch machined wheels.\n\nStock #PC2691A – $43,500 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A",
+     "slides": [
+      "img/d1230-2-1.jpg",
+      "img/d1230-2-2.jpg",
+      "img/d1230-2-3.jpg",
+      "img/d1230-2-4.jpg",
+      "img/d1230-2-5.jpg",
+      "img/d1230-2-6.jpg",
+      "img/d1230-2-7.jpg",
+      "img/d1230-2-8.jpg"
+     ],
+     "slides_n": 8,
+     "caption": {
+      "ig": "Full-size luxury without the full-size price. ✨\n\nThis 2022 Lincoln Navigator Reserve stickered at $87,045 new and has 50,002 miles. Flight Blue over Roast leather, 30-way Perfect Position Seats, massaging 2nd-row seats, 28-speaker Revel Ultima 3D audio and 22-inch wheels. Swipe for the details and the original window sticker.\n\nStock PC2691A – $43,500 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #lincoln #navigator #edmondok #luxurysuv",
+      "fb": "2022 Lincoln Navigator Reserve, Flight Blue over Roast leather, 50,002 miles. Original window sticker: $87,045, including 30-way Perfect Position Seats, massaging 2nd-row seats, 28-speaker Revel Ultima 3D audio and 22-inch machined wheels.\n\nStock #PC2691A – $43,500 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/01.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/02.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/03.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/04.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/05.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/06.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/07.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/08.jpg",
+      "dl/KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG25 Peach Coral",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_sides",
+      "vehicles": 1
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-30-3",
@@ -3225,7 +3553,44 @@
     "Instagram"
    ],
    "slides_n": 1,
-   "real": false
+   "real": true,
+   "title": "Customer Deliveries",
+   "code": "KK-261230-T3-03",
+   "detail": "BG18 Royal Stripes",
+   "slides": [
+    "img/d1230-3-1.jpg"
+   ],
+   "caption": {
+    "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
+    "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261230-T3-03_Customer-Deliveries",
+     "slides": [
+      "img/d1230-3-1.jpg"
+     ],
+     "slides_n": 1,
+     "caption": {
+      "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
+      "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261230-T3-03_Customer-Deliveries/01.jpg",
+      "dl/KK-261230-T3-03_Customer-Deliveries/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG18 Royal Stripes",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-30-4",
@@ -3239,7 +3604,62 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "Under $300 a Month",
+   "code": "KK-261230-T1-04",
+   "detail": "BG22 Mint · bigfoot banner · 6 vehicles, monthly payments",
+   "slides": [
+    "img/d1230-4-1.jpg",
+    "img/d1230-4-2.jpg",
+    "img/d1230-4-3.jpg",
+    "img/d1230-4-4.jpg",
+    "img/d1230-4-5.jpg",
+    "img/d1230-4-6.jpg",
+    "img/d1230-4-7.jpg"
+   ],
+   "caption": {
+    "ig": "Keep your payment under $300 a month. 💰 Six picks on our lot in Edmond:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo\n• 2023 Nissan Kicks SR – $252/mo\n• 2024 Chevrolet Trax ACTIV – $260/mo\n• 2022 Chevrolet Equinox RS – $263/mo\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo\n• 2025 Hyundai Elantra SEL Sport – $285/mo\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #budgetfriendly",
+    "fb": "Six vehicles on our lot in Edmond with estimated payments under $300 a month:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo (Stock #PC2547)\n• 2023 Nissan Kicks SR – $252/mo (Stock #PC2752)\n• 2024 Chevrolet Trax ACTIV – $260/mo (Stock #PC2501A)\n• 2022 Chevrolet Equinox RS – $263/mo (Stock #PC2560A)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo (Stock #PC2706)\n• 2025 Hyundai Elantra SEL Sport – $285/mo (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261230-T1-04_Under-300-a-Month",
+     "slides": [
+      "img/d1230-4-1.jpg",
+      "img/d1230-4-2.jpg",
+      "img/d1230-4-3.jpg",
+      "img/d1230-4-4.jpg",
+      "img/d1230-4-5.jpg",
+      "img/d1230-4-6.jpg",
+      "img/d1230-4-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Keep your payment under $300 a month. 💰 Six picks on our lot in Edmond:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo\n• 2023 Nissan Kicks SR – $252/mo\n• 2024 Chevrolet Trax ACTIV – $260/mo\n• 2022 Chevrolet Equinox RS – $263/mo\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo\n• 2025 Hyundai Elantra SEL Sport – $285/mo\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #budgetfriendly",
+      "fb": "Six vehicles on our lot in Edmond with estimated payments under $300 a month:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo (Stock #PC2547)\n• 2023 Nissan Kicks SR – $252/mo (Stock #PC2752)\n• 2024 Chevrolet Trax ACTIV – $260/mo (Stock #PC2501A)\n• 2022 Chevrolet Equinox RS – $263/mo (Stock #PC2560A)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo (Stock #PC2706)\n• 2025 Hyundai Elantra SEL Sport – $285/mo (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261230-T1-04_Under-300-a-Month/01.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/02.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/03.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/04.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/05.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/06.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/07.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG22 Mint",
+      "price_mode": "monthly",
+      "motif": "savings",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-30-5",
@@ -3252,8 +3672,51 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 4,
-   "real": false
+   "slides_n": 3,
+   "real": true,
+   "title": "5-Star Reviews: Arman + 2 more",
+   "code": "KK-261230-T4-05",
+   "detail": "RV06 Midnight Gold · Bigfoot: bigfoot_number_1",
+   "slides": [
+    "img/d1230-5-1.jpg",
+    "img/d1230-5-2.jpg",
+    "img/d1230-5-3.jpg"
+   ],
+   "caption": {
+    "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+    "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261230-T4-05_5-Star-Reviews",
+     "slides": [
+      "img/d1230-5-1.jpg",
+      "img/d1230-5-2.jpg",
+      "img/d1230-5-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261230-T4-05_5-Star-Reviews/01.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews/02.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews/03.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV06 Midnight Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-31-1",
@@ -3267,7 +3730,62 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "New Year, New Ride",
+   "code": "KK-261231-T1-01",
+   "detail": "NY01 Sparkler Bokeh · owners_heads banner · 6 vehicles, monthly payments · New Year's theme",
+   "slides": [
+    "img/d1231-1-1.jpg",
+    "img/d1231-1-2.jpg",
+    "img/d1231-1-3.jpg",
+    "img/d1231-1-4.jpg",
+    "img/d1231-1-5.jpg",
+    "img/d1231-1-6.jpg",
+    "img/d1231-1-7.jpg"
+   ],
+   "caption": {
+    "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo\n• 2026 Kia Sportage EX – $402/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $497/mo\n• 2026 Toyota Camry XSE – $526/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
+    "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $402/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $497/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $526/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261231-T1-01_New-Year-New-Ride",
+     "slides": [
+      "img/d1231-1-1.jpg",
+      "img/d1231-1-2.jpg",
+      "img/d1231-1-3.jpg",
+      "img/d1231-1-4.jpg",
+      "img/d1231-1-5.jpg",
+      "img/d1231-1-6.jpg",
+      "img/d1231-1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo\n• 2026 Kia Sportage EX – $402/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $497/mo\n• 2026 Toyota Camry XSE – $526/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
+      "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $402/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $497/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $526/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261231-T1-01_New-Year-New-Ride/01.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/02.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/03.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/04.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/05.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/06.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/07.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY01 Sparkler Bokeh",
+      "price_mode": "monthly",
+      "motif": "newyear",
+      "banner": "owners_heads",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-31-2",
@@ -3280,8 +3798,63 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 9,
-   "real": false
+   "slides_n": 7,
+   "real": true,
+   "title": "2024 Ford Bronco Wildtrak",
+   "code": "KK-261231-T2-02",
+   "detail": "NY05 Gold Fireworks · owners_right banner · New Year's theme",
+   "slides": [
+    "img/d1231-2-1.jpg",
+    "img/d1231-2-2.jpg",
+    "img/d1231-2-3.jpg",
+    "img/d1231-2-4.jpg",
+    "img/d1231-2-5.jpg",
+    "img/d1231-2-6.jpg",
+    "img/d1231-2-7.jpg"
+   ],
+   "caption": {
+    "ig": "New year, new adventures. 🥂\n\nThis 2024 Ford Bronco Wildtrak 4X4 has 13,184 miles and stickered at $60,565 new. Azure Gray Metallic Tri-Coat with the molded-in-color hard top, 35-inch all-terrain tires and a 12-inch touchscreen. Swipe for the details and the original window sticker.\n\nStock PC2500A – $47,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #fordbronco #wildtrak #edmondok #happynewyear",
+    "fb": "Happy New Year's Eve from Kalidy Kia! 🥂\n\n2024 Ford Bronco Wildtrak 4X4, Azure Gray Metallic Tri-Coat, 13,184 miles. Original window sticker: $60,565, including the molded-in-color hard top, 35-inch all-terrain tires and a 12-inch touchscreen.\n\nStock #PC2500A – $47,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A",
+     "slides": [
+      "img/d1231-2-1.jpg",
+      "img/d1231-2-2.jpg",
+      "img/d1231-2-3.jpg",
+      "img/d1231-2-4.jpg",
+      "img/d1231-2-5.jpg",
+      "img/d1231-2-6.jpg",
+      "img/d1231-2-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New year, new adventures. 🥂\n\nThis 2024 Ford Bronco Wildtrak 4X4 has 13,184 miles and stickered at $60,565 new. Azure Gray Metallic Tri-Coat with the molded-in-color hard top, 35-inch all-terrain tires and a 12-inch touchscreen. Swipe for the details and the original window sticker.\n\nStock PC2500A – $47,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #fordbronco #wildtrak #edmondok #happynewyear",
+      "fb": "Happy New Year's Eve from Kalidy Kia! 🥂\n\n2024 Ford Bronco Wildtrak 4X4, Azure Gray Metallic Tri-Coat, 13,184 miles. Original window sticker: $60,565, including the molded-in-color hard top, 35-inch all-terrain tires and a 12-inch touchscreen.\n\nStock #PC2500A – $47,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/01.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/02.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/03.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/04.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/05.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/06.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/07.jpg",
+      "dl/KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY05 Gold Fireworks",
+      "price_mode": "price",
+      "motif": "newyear",
+      "banner": "owners_right",
+      "vehicles": 1
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-31-3",
@@ -3294,8 +3867,51 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 4,
-   "real": false
+   "slides_n": 3,
+   "real": true,
+   "title": "5-Star Reviews: Stacy L. + 2 more",
+   "code": "KK-261231-T4-03",
+   "detail": "NY03 Midnight Glitter · Bigfoot: bigfoot_newyear_top_hat · New Year's theme",
+   "slides": [
+    "img/d1231-3-1.jpg",
+    "img/d1231-3-2.jpg",
+    "img/d1231-3-3.jpg"
+   ],
+   "caption": {
+    "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #HappyNewYear",
+    "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261231-T4-03_5-Star-Reviews",
+     "slides": [
+      "img/d1231-3-1.jpg",
+      "img/d1231-3-2.jpg",
+      "img/d1231-3-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #HappyNewYear",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261231-T4-03_5-Star-Reviews/01.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews/02.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews/03.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY03 Midnight Glitter",
+      "price_mode": null,
+      "motif": "newyear",
+      "banner": null,
+      "vehicles": null
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-31-4",
@@ -3308,8 +3924,60 @@
     "Facebook",
     "Instagram"
    ],
-   "slides_n": 9,
-   "real": false
+   "slides_n": 6,
+   "real": true,
+   "title": "2023 BMW 4 Series 430i",
+   "code": "KK-261231-T2-04",
+   "detail": "NY04 Sparkler Night · owners_heads banner · New Year's theme",
+   "slides": [
+    "img/d1231-4-1.jpg",
+    "img/d1231-4-2.jpg",
+    "img/d1231-4-3.jpg",
+    "img/d1231-4-4.jpg",
+    "img/d1231-4-5.jpg",
+    "img/d1231-4-6.jpg"
+   ],
+   "caption": {
+    "ig": "Ring in 2027 in style. ✨\n\nThis 2023 BMW 430i Coupe has 34,159 miles and stickered at $47,400 new. Tanzanite Blue II Metallic over Cognac, with the M Sport Package, Shadowline Package, Harman Kardon sound and wireless charging. Swipe for the details and the original window sticker.\n\nStock PC2850 – $35,250 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #bmw #430i #edmondok #happynewyear",
+    "fb": "Happy New Year's Eve from Kalidy Kia! ✨\n\n2023 BMW 430i Coupe, Tanzanite Blue II Metallic over Cognac, 34,159 miles. Original window sticker: $47,400, including the M Sport Package, Shadowline Package, Harman Kardon surround sound and wireless charging.\n\nStock #PC2850 – $35,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261231-T2-04_2023-BMW-430i-PC2850",
+     "slides": [
+      "img/d1231-4-1.jpg",
+      "img/d1231-4-2.jpg",
+      "img/d1231-4-3.jpg",
+      "img/d1231-4-4.jpg",
+      "img/d1231-4-5.jpg",
+      "img/d1231-4-6.jpg"
+     ],
+     "slides_n": 6,
+     "caption": {
+      "ig": "Ring in 2027 in style. ✨\n\nThis 2023 BMW 430i Coupe has 34,159 miles and stickered at $47,400 new. Tanzanite Blue II Metallic over Cognac, with the M Sport Package, Shadowline Package, Harman Kardon sound and wireless charging. Swipe for the details and the original window sticker.\n\nStock PC2850 – $35,250 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #bmw #430i #edmondok #happynewyear",
+      "fb": "Happy New Year's Eve from Kalidy Kia! ✨\n\n2023 BMW 430i Coupe, Tanzanite Blue II Metallic over Cognac, 34,159 miles. Original window sticker: $47,400, including the M Sport Package, Shadowline Package, Harman Kardon surround sound and wireless charging.\n\nStock #PC2850 – $35,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T13:30:00-06:00",
+     "files": [
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/01.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/02.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/03.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/04.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/05.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/06.jpg",
+      "dl/KK-261231-T2-04_2023-BMW-430i-PC2850/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY04 Sparkler Night",
+      "price_mode": "price",
+      "motif": "newyear",
+      "banner": "owners_heads",
+      "vehicles": 1
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-31-5",
@@ -3323,7 +3991,8 @@
     "Instagram"
    ],
    "slides_n": 4,
-   "real": false
+   "real": false,
+   "note": "Not generated: only 9 new usable 5-star reviews this week (3 per review post). Add more reviews or pick another post type."
   },
   {
    "id": "2027-01-01-1",

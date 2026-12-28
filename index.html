@@ -434,7 +434,7 @@ function card(p){
  return `<div class="card" role="button" tabindex="0" data-post="${esc(p.id)}"><div class="img">${visual(p)}${p.real?`<span class="vb">V${latest(p)}</span>`:''}${(vObj(p).slides_n||p.slides_n)>1?`<span class="badge">${vObj(p).slides_n||p.slides_n} slides</span>`:''}</div>
  <div class="body"><div class="row"><span class="meta">${esc(tLab(p))}</span>${chip(s)}${s==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</div>
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
- <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
+ <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${!p.real&&p.note?`<div class="chkm" style="color:var(--muted);margin-top:4px">${esc(p.note)}</div>`:''}${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
  ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
  ${f?`<div class="fb">${f} open feedback</div>`:''}${chkLine(p)}</div></div>`;
 }
