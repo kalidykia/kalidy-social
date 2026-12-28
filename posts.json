@@ -2862,13 +2862,68 @@
    "date": "2026-12-28",
    "time": "9:00 AM",
    "type": 1,
-   "theme": "New Arrivals This Week",
+   "theme": "Price Drops",
    "platforms": [
     "Facebook",
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "Fresh Price Drops",
+   "code": "KK-261228-T1-01",
+   "detail": "BG22 Mint · owners banner · 6 vehicles, prices",
+   "slides": [
+    "img/m28-1-1.jpg",
+    "img/m28-1-2.jpg",
+    "img/m28-1-3.jpg",
+    "img/m28-1-4.jpg",
+    "img/m28-1-5.jpg",
+    "img/m28-1-6.jpg",
+    "img/m28-1-7.jpg"
+   ],
+   "caption": {
+    "ig": "New week, lower prices. 📉 We just dropped the price on these six, all on our lot in Edmond:\n\n• 2020 Jeep Gladiator Sport 4X4 – $23,500\n• 2022 Ford Mustang Mach-E Select – $24,000\n• 2023 Ram 1500 Big Horn 4X4 – $33,500\n• 2026 Kia Sorento X-Line SX Prestige AWD – $36,500\n• 2024 Chrysler Voyager LX – $19,500\n• 2022 Ford Edge ST-Line AWD – $24,500\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #pricedrop",
+    "fb": "Prices just dropped on these six vehicles on our lot in Edmond:\n\n• 2020 Jeep Gladiator Sport 4X4 – $23,500 (Stock #PC2697A)\n• 2022 Ford Mustang Mach-E Select – $24,000 (Stock #PC2486A)\n• 2023 Ram 1500 Big Horn 4X4 – $33,500 (Stock #PC2647A)\n• 2026 Kia Sorento X-Line SX Prestige AWD – $36,500 (Stock #PC2769)\n• 2024 Chrysler Voyager LX – $19,500 (Stock #PC2750)\n• 2022 Ford Edge ST-Line AWD – $24,500 (Stock #PC2744)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261228-T1-01_Price-Drops",
+     "slides": [
+      "img/m28-1-1.jpg",
+      "img/m28-1-2.jpg",
+      "img/m28-1-3.jpg",
+      "img/m28-1-4.jpg",
+      "img/m28-1-5.jpg",
+      "img/m28-1-6.jpg",
+      "img/m28-1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New week, lower prices. 📉 We just dropped the price on these six, all on our lot in Edmond:\n\n• 2020 Jeep Gladiator Sport 4X4 – $23,500\n• 2022 Ford Mustang Mach-E Select – $24,000\n• 2023 Ram 1500 Big Horn 4X4 – $33,500\n• 2026 Kia Sorento X-Line SX Prestige AWD – $36,500\n• 2024 Chrysler Voyager LX – $19,500\n• 2022 Ford Edge ST-Line AWD – $24,500\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #pricedrop",
+      "fb": "Prices just dropped on these six vehicles on our lot in Edmond:\n\n• 2020 Jeep Gladiator Sport 4X4 – $23,500 (Stock #PC2697A)\n• 2022 Ford Mustang Mach-E Select – $24,000 (Stock #PC2486A)\n• 2023 Ram 1500 Big Horn 4X4 – $33,500 (Stock #PC2647A)\n• 2026 Kia Sorento X-Line SX Prestige AWD – $36,500 (Stock #PC2769)\n• 2024 Chrysler Voyager LX – $19,500 (Stock #PC2750)\n• 2022 Ford Edge ST-Line AWD – $24,500 (Stock #PC2744)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T09:20:00-06:00",
+     "files": [
+      "dl/KK-261228-T1-01_Price-Drops/01.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/02.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/03.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/04.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/05.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/06.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/07.jpg",
+      "dl/KK-261228-T1-01_Price-Drops/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG22 Mint",
+      "price_mode": "price",
+      "motif": "savings",
+      "banner": "owners",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-28-2",
@@ -2910,7 +2965,62 @@
     "Instagram"
    ],
    "slides_n": 7,
-   "real": false
+   "real": true,
+   "title": "Luxury for Less",
+   "code": "KK-261228-T1-02",
+   "detail": "BG18 Royal Stripes · Bigfoot banner · 6 vehicles, payments",
+   "slides": [
+    "img/m28-4-1.jpg",
+    "img/m28-4-2.jpg",
+    "img/m28-4-3.jpg",
+    "img/m28-4-4.jpg",
+    "img/m28-4-5.jpg",
+    "img/m28-4-6.jpg",
+    "img/m28-4-7.jpg"
+   ],
+   "caption": {
+    "ig": "Luxury doesn't have to mean a luxury price. ✨ Six premium picks on our lot in Edmond:\n\n• 2019 Cadillac XT4 Luxury – $21,750\n• 2022 Audi A3 Premium Plus AWD – $24,000\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000\n• 2022 Lincoln Nautilus Reserve AWD – $30,000\n• 2023 Lexus NX 350 AWD – $31,000\n• 2024 BMW 330i xDrive – $33,250\n\nWant a closer look at one? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurycars #usedcars",
+    "fb": "Cadillac, Audi, Volvo, Lincoln, Lexus and BMW, all on our lot in Edmond right now:\n\n• 2019 Cadillac XT4 Luxury – $21,750 (Stock #PC2839)\n• 2022 Audi A3 Premium Plus AWD – $24,000 (Stock #PC2779)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2022 Lincoln Nautilus Reserve AWD – $30,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n• 2024 BMW 330i xDrive – $33,250 (Stock #PC2615)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261228-T1-02_Luxury-for-Less",
+     "slides": [
+      "img/m28-4-1.jpg",
+      "img/m28-4-2.jpg",
+      "img/m28-4-3.jpg",
+      "img/m28-4-4.jpg",
+      "img/m28-4-5.jpg",
+      "img/m28-4-6.jpg",
+      "img/m28-4-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Luxury doesn't have to mean a luxury price. ✨ Six premium picks on our lot in Edmond:\n\n• 2019 Cadillac XT4 Luxury – $21,750\n• 2022 Audi A3 Premium Plus AWD – $24,000\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000\n• 2022 Lincoln Nautilus Reserve AWD – $30,000\n• 2023 Lexus NX 350 AWD – $31,000\n• 2024 BMW 330i xDrive – $33,250\n\nWant a closer look at one? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurycars #usedcars",
+      "fb": "Cadillac, Audi, Volvo, Lincoln, Lexus and BMW, all on our lot in Edmond right now:\n\n• 2019 Cadillac XT4 Luxury – $21,750 (Stock #PC2839)\n• 2022 Audi A3 Premium Plus AWD – $24,000 (Stock #PC2779)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2022 Lincoln Nautilus Reserve AWD – $30,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n• 2024 BMW 330i xDrive – $33,250 (Stock #PC2615)\n\nBrowse the full used lineup at kalidykia.com/sale/used-cars-edmond-ok or call 405-233-9202 to schedule a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T09:20:00-06:00",
+     "files": [
+      "dl/KK-261228-T1-02_Luxury-for-Less/01.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/02.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/03.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/04.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/05.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/06.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/07.jpg",
+      "dl/KK-261228-T1-02_Luxury-for-Less/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG18 Royal Stripes",
+      "price_mode": "monthly",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-28-5",
@@ -2924,7 +3034,53 @@
     "Instagram"
    ],
    "slides_n": 4,
-   "real": false
+   "real": true,
+   "title": "5-Star Reviews: Jeanean J. + 3 more",
+   "code": "KK-261228-T4-03",
+   "detail": "RV05 Cream Gold · 4 reviews (Jeanean J., Shelly K., Nathan L., Madeline M.) · Bigfoot poses",
+   "slides": [
+    "img/m28-5-1.jpg",
+    "img/m28-5-2.jpg",
+    "img/m28-5-3.jpg",
+    "img/m28-5-4.jpg"
+   ],
+   "caption": {
+    "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+    "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-261228-T4-03_5-Star-Reviews",
+     "slides": [
+      "img/m28-5-1.jpg",
+      "img/m28-5-2.jpg",
+      "img/m28-5-3.jpg",
+      "img/m28-5-4.jpg"
+     ],
+     "slides_n": 4,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Generated Mon Dec 28 from the 8:46 AM inventory pull.",
+     "at": "2026-12-28T09:20:00-06:00",
+     "files": [
+      "dl/KK-261228-T4-03_5-Star-Reviews/01.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews/02.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews/03.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews/04.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV05 Cream Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-29-1",
