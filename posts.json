@@ -3037,12 +3037,12 @@
    "real": true,
    "title": "5-Star Reviews: Jeanean J. + 3 more",
    "code": "KK-261228-T4-03",
-   "detail": "RV05 Cream Gold · 4 reviews (Jeanean J., Shelly K., Nathan L., Madeline M.) · Bigfoot poses",
+   "detail": "RV05 Cream Gold · 4 reviews (Jeanean J., Shelly K., Nathan L., Madeline M.) · Bigfoot: Pointing",
    "slides": [
-    "img/m28-5-1.jpg",
-    "img/m28-5-2.jpg",
-    "img/m28-5-3.jpg",
-    "img/m28-5-4.jpg"
+    "img/m28-5v2-1.jpg",
+    "img/m28-5v2-2.jpg",
+    "img/m28-5v2-3.jpg",
+    "img/m28-5v2-4.jpg"
    ],
    "caption": {
     "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
@@ -3071,6 +3071,37 @@
       "dl/KK-261228-T4-03_5-Star-Reviews/03.jpg",
       "dl/KK-261228-T4-03_5-Star-Reviews/04.jpg",
       "dl/KK-261228-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV05 Cream Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261228-T4-03_5-Star-Reviews_v2",
+     "slides": [
+      "img/m28-5v2-1.jpg",
+      "img/m28-5v2-2.jpg",
+      "img/m28-5v2-3.jpg",
+      "img/m28-5v2-4.jpg"
+     ],
+     "slides_n": 4,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Jeanean J., Shelly K., Nathan L. and Madeline M. for the kind words and for trusting us with your next ride.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "One Bigfoot (Pointing) on every slide.",
+     "at": "2026-12-28T09:50:00-06:00",
+     "files": [
+      "dl/KK-261228-T4-03_5-Star-Reviews_v2/01.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews_v2/02.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews_v2/03.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews_v2/04.jpg",
+      "dl/KK-261228-T4-03_5-Star-Reviews_v2/caption.txt"
      ],
      "attrs": {
       "background": "RV05 Cream Gold",
