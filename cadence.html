@@ -195,6 +195,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .wwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.wwd h4{margin:0 0 6px;font-size:13px}
 .wwr{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.wwb{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.wwb i{display:block;height:100%;background:var(--accent)}.wwr b{text-align:right}
 .wwread{background:var(--sunk);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:14px}.wwread h4{margin:0 0 6px;font-size:14px}.wwread ul{margin:0 0 6px 18px;padding:0}.wwread p{margin:4px 0 0}
+.wknav{display:flex;align-items:center;gap:10px}.wknav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer}.wknav button:disabled{opacity:.35;cursor:default}
 .hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
@@ -211,10 +212,10 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .tpill.wait{background:var(--sunk);color:var(--muted)}.tpill.man{background:#3b5bdb1f;color:#3b5bdb}
 </style>
 <section id="v-week" hidden>
- <div class="top"><div><h1>This week</h1><p>Five posts a day, Monday to Friday. Times are proposed slots. Click a day to review it, or a post to open it.</p></div></div>
+ <div class="top"><div><h1>This week</h1><p>Five posts a day, Monday to Friday. Click a day to review it, or a post to open it.</p></div><div class="wknav" id="wkNav"></div></div>
  <div class="legend" id="legend"></div>
  <div class="weekgrid" id="weekGrid"></div>
- <p class="muted" style="margin:0;font-size:13px">The 5 test posts show on today until they're approved and posted. The other days show the planned mix as placeholders until the system generates them.</p>
+ <p class="muted" style="margin:0;font-size:13px">Drafts that haven't gone out ride on today until they're posted (holiday posts stay on their own day). Days ahead show the planned mix as placeholders until the system generates them.</p>
 </section>
 
 <style>
@@ -235,7 +236,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:4px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2))}
 .ph b{font-family:var(--display);font-size:24px;line-height:1.05}.ph span{font-size:12.5px;opacity:.85}
 .ph em{font-style:normal;align-self:flex-start;margin-bottom:auto;font-size:11.5px;background:#ffffff26;border-radius:999px;padding:2px 9px}
-.t1{--c1:#1D5C9E;--c2:#13202B}.t2{--c1:#2F6B48;--c2:#13202B}.t3{--c1:#A86A12;--c2:#3A2C12}.t4{--c1:#BB162B;--c2:#2A1216}
+.t1{--c1:#1D5C9E;--c2:#13202B}.t2{--c1:#2F6B48;--c2:#13202B}.t3{--c1:#A86A12;--c2:#3A2C12}.t4{--c1:#6B3FA0;--c2:#1E1430}
 .fb{font-size:12px;color:var(--warn);font-weight:600}
 </style>
 <section id="v-day" hidden>
@@ -423,7 +424,7 @@ let ver=1,data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=nu
 
 const latest=p=>p.versions?.length?p.versions[p.versions.length-1].v:1;
 const vObj=(p,v)=>{const vs=p.versions;if(!vs?.length)return p;return vs.find(x=>x.v===v)||vs[vs.length-1]};
-const stOf=p=>{if(p.waiting&&!status[p.id])return 'waiting';const r=status[p.id];let s=OLD[r?.status]||r?.status||'pending';
+const stOf=p=>{if(!p.real&&!status[p.id])return 'waiting';if(p.waiting&&!status[p.id])return 'waiting';const r=status[p.id];let s=OLD[r?.status]||r?.status||'pending';
  if(r&&(r.v||1)<latest(p)&&(s==='revisions'||s==='approved'))s='pending';return s};
 const chip=s=>{s=OLD[s]||s;return `<span class="chip s-${s}">${s==='waiting'?'Not generated yet':ST[s]}</span>`};
 const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolved).length;
@@ -432,16 +433,22 @@ const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'
 let todayKey='mon';
 /* Test posts roll forward: any real post not yet posted or denied shows on today until it is. Placeholders on that day step aside. */
 const isoLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* the sidebar's "This week" and day links follow the week that holds today */
+let wkMon=null;
+function curWeek(){const D=data.days,t=(D.find(d=>d.key===todayKey)||D[0]).date;return monOf(t)}
+function weekDays(m){return data.days.filter(d=>monOf(d.date)===m)}
+function setNav(){if(!data.days.length)return;const m=curWeek();if(!wkMon)wkMon=m;const ds=weekDays(m);
+ document.querySelectorAll('#nav a.sub').forEach((a,i)=>{const d=ds[i];if(d){a.href='#day-'+d.key;a.hidden=false}else a.hidden=true})}
 function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
  const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
  data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
-  const st=stOf(p),stay=st==='posted'||st==='denied';
+  const st=stOf(p),hol=['christmas'].includes(((p.versions||[]).at(-1)?.attrs||{}).motif)&&p.orig_date<td.date,stay=st==='posted'||st==='denied'||hol;   /* a holiday post that didn't go out stays on its own day: it isn't carried into the next week */
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
-  const when=stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
+  const when=hol&&st!=='posted'?p.orig_date:stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
   const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
   /* moved by hand: stays on the chosen day (a pending post moved to a day that has passed rides on today again) */
   const d=mv&&(stay||mv>=td.date)?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
-  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date});
+  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date;p.holidayMissed=hol&&st!=='posted'});
  /* placeholders fill the rest of the day: each real post replaces the placeholder in its time slot (else one of its type, else the latest), and a day never shows more than 5 */
  data.posts.forEach(p=>{if(!p.real){const dd=dayOf(p.day)||{};p.hidden=!!dd.closed||dd.date<td.date}});   /* past days show only what really happened */
  D.forEach(d=>{const real=data.posts.filter(p=>p.real&&p.day===d.key),ph=data.posts.filter(p=>!p.real&&p.day===d.key).sort((a,b)=>tmin(a.time)-tmin(b.time));
@@ -479,7 +486,7 @@ function renderOverview(){
  $('ovTotals').innerHTML=`<div class="kpis" style="margin-top:10px">${[['Planned',ps.length,''],['Pending review',c.pending||0,''],['Approved',c.approved||0,''],['Posted',c.posted||0,''],['Needs changes',c.revisions||0,''],['Denied / not posted',c.denied||0,'']].map(([l,v])=>`<div class="kpi"><span class="lab">${l}</span><span class="val">${v}</span></div>`).join('')}</div>`;
  $('ovWeek').innerHTML=data.days.map(d=>{const dp=ps.filter(p=>p.day===d.key&&!p.hidden),cc=counts(dp);
   return `<a class="daycard ${d.key===todayKey?'today':''}" href="#day-${d.key}" style="text-decoration:none;color:inherit"><div class="dn">${esc(d.name)}</div><div class="dd">${esc(fmtDate(d.date).replace(d.name+', ',''))}${d.key===todayKey?' · today':''}</div>${d.closed?`<p class="muted" style="margin:14px 0 4px;font-weight:600">${esc(d.closed)}</p>`:`${bar(dp)}
-  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${(cc.pending||0)+(cc.waiting||0)}</b><span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} manual</div>`:''}${(()=>{const w=[...dp.filter(p=>p.code).map(p=>[p.code,p.real?p.title:p.theme]),...humanOf(d.date).map(u=>[u.id,(u.caption||'Manual post').slice(0,40)])].filter(([k])=>{const x=perfOf(k);return x&&(x.top||x.star)});
+  <div class="counts"><span>Scheduled posts</span><b>${dp.length}</b><span>Approved</span><b>${cc.approved||0}</b><span>Pending review</span><b>${cc.pending||0}</b>${cc.waiting?`<span>Not generated yet</span><b>${cc.waiting}</b>`:''}<span>Needs changes</span><b>${cc.revisions||0}</b><span>Posted / not posted</span><b>${cc.posted||0} / ${cc.denied||0}</b></div>`}${humanOf(d.date).length?`<div class="muted" style="font-size:12.5px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">+ ${humanOf(d.date).length} manual</div>`:''}${(()=>{const w=[...dp.filter(p=>p.code).map(p=>[p.code,p.real?p.title:p.theme]),...humanOf(d.date).map(u=>[u.id,(u.caption||'Manual post').slice(0,40)])].filter(([k])=>{const x=perfOf(k);return x&&(x.top||x.star)});
   return w.length?`<div class="ovperf">${w.map(([k,t])=>`<div>${perfBadge(k)} <span>${esc(t)}</span></div>`).join('')}</div>`:''})()}</a>`}).join('');
  const li=p=>`<li><button data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span><span class="t">${esc(p.real?p.title:p.theme)}</span><span class="m">${esc(dayOf(p.day).name)}${realT(p)?' '+esc(realT(p)):''} · ${esc(ST[stOf(p)]||'Not generated yet')}</span></span></button></li>`;
  const mine=ps.filter(p=>stOf(p)==='pending'&&p.real);
@@ -514,16 +521,19 @@ const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
 function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
  return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b>${perfBadge(u.id)}</span>${plinks(u)}</div>`).join('')}</div>`}
 function renderWeek(){
+ const ms=[...new Set(data.days.map(d=>monOf(d.date)))].sort();if(!wkMon||!ms.includes(wkMon))wkMon=curWeek();const wi=ms.indexOf(wkMon);
+ const lab=m=>m===curWeek()?'This week':(m<curWeek()?'Last week':'Next week')+' · '+new Date(m+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ $('wkNav').innerHTML=`<button type="button" data-wk="${ms[wi-1]||''}" ${wi>0?'':'disabled'} aria-label="Previous week">‹</button><b>${esc(lab(wkMon))}</b><button type="button" data-wk="${ms[wi+1]||''}" ${wi<ms.length-1?'':'disabled'} aria-label="Next week">›</button>`;
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting')+`<span class="perf top" style="margin-left:10px">🏆 Top post of the week</span><span class="perf star">★ Standout (score 140+)</span>`;
- $('weekGrid').innerHTML=data.days.map(d=>{const dp=shown().filter(p=>p.day===d.key);
+ $('weekGrid').innerHTML=weekDays(wkMon).map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
-  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
+  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${p.holidayMissed?'<span class="chkm" style="color:var(--muted)">Holiday post, not carried forward</span>':''}${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=d.closed&&!dp.length?d.closed:`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(dp.some(p=>p.real)?(dp.some(p=>p.moved)?' · test posts, carried to today until approved and posted':' · real posts'):dp.length?' · placeholders':' · test posts moved to today');
+ $('daySub').textContent=d.closed&&!dp.length?d.closed:`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length?' · nothing went out this day':'');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('')+humanBlock(d.date,true);
 }
@@ -579,7 +589,7 @@ function renderRank(){const R=AN?.rankings,body=$('rkBody');if(!body)return;
    <div class="muted" style="font-size:12px">${esc(new Date(i.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}${i.time?' · '+esc(i.time):''} · ${i.kind==='manual'?'<span class="rkman">Manual'+(i.kind_label?' · '+esc(i.kind_label):'')+'</span>':'Type '+i.type}${plinks({facebook:{permalink:i.links?.facebook},instagram:{permalink:i.links?.instagram}},'hp mp rkl')}</div></div></div></td>
   <td class="n">${sc(i.h72)}</td><td class="n">${nf(m.reach)}</td><td class="n">${m.er!=null?(m.er*100).toFixed(1)+'%':'–'}</td><td class="n">${nf(m.hv)}</td><td class="n">${sc(i.d7)}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No posts went out this week.</td></tr>';
  $('rkNote').textContent=`Typical post (the 100 mark, last 8 weeks): ${nf(Math.round(R.median?.h72?.reach||0))} reach, ${((R.median?.h72?.er||0)*100).toFixed(1)}% engagement, ${R.median?.h72?.hv||0} shares/saves/comments at 72 hours. Snapshots began Dec 24, so earlier posts are scored on their numbers as of then (≈). Updated ${new Date(R.generated).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`}
-document.addEventListener('click',e=>{const w=e.target.closest('[data-rkw]');if(w){rkWeek=w.dataset.rkw;renderRank();return}
+document.addEventListener('click',e=>{const wk=e.target.closest('[data-wk]');if(wk&&wk.dataset.wk){wkMon=wk.dataset.wk;renderWeek();return}const w=e.target.closest('[data-rkw]');if(w){rkWeek=w.dataset.rkw;renderRank();return}
  if(e.target.closest('a[href^="http"]'))return;const r=e.target.closest('[data-rk]');if(!r)return;
  if(r.dataset.kind==='manual')openMan(r.dataset.rk);else{const p=data.posts.find(x=>x.code===r.dataset.rk);if(p)openPost(p.id)}});
 function renderWW(){const I=AN?.rankings?.insights,f=$('wwFind');if(!f)return;
@@ -618,7 +628,7 @@ function view(){
  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h||(a.getAttribute('href')==='#overview'&&vv==='overview')?'page':'false'));
  render();
 }
-function render(){place();$('goToday').href='#day-'+todayKey;
+function render(){place();setNav();$('goToday').href='#day-'+todayKey;
  const h=location.hash.slice(1)||'overview';
  if(!data.posts.length)return;
  renderOverview();renderTasks();platBtns($('ovPlat'));kpis($('ovKpis'));$('ovAnNote').textContent=anNote();
