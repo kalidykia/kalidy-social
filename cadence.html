@@ -501,7 +501,11 @@ function renderOverview(){
 /* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
 const chkOf=p=>{const c=status[p.id]?.check;return c&&c.v===latest(p)?c:null};
 const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const chkLine=(p,full)=>{const c=chkOf(p);if(!c||['posted','denied'].includes(stOf(p)))return'';
+const chkLine=(p,full)=>{if(['posted','denied'].includes(stOf(p)))return'';
+ const rm=status[p.id]?.remade||null;
+ if(rm&&rm.version>=latest(p)){const known=(p.versions||[]).some(x=>x.v===rm.version);
+  return full?`<div class="note chk"><b>Remade for price change</b> (V${rm.from_version} → V${rm.version}, ${esc(chkTime({at:rm.at}))}): ${esc(rm.summary)}. Slides, payments and caption use the new prices; review and approve again.${known?'':` The new version is in Pending Review on the server (${esc(rm.folder||'')}); it shows here after the next dashboard update.`}</div>`:`<span class="chkm" style="color:#7a5200">↻ Remade for price change (V${rm.version})</span>`}
+ const c=chkOf(p);if(!c)return'';
  if(c.issues?.length)return full?`<div class="note chk bad"><b>Held by the morning check (${esc(chkTime(c))}).</b> Don't post this version:<ul>${c.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>Make a new version with the current details, then approve it again.</div>`:`<span class="chkm bad">Held: ${esc(c.issues[0].replace(/^.*?\) /,''))}${c.issues.length>1?` +${c.issues.length-1}`:''}</span>`;
  return full?`<div class="chk ok">✓ Checked against this morning's inventory at ${esc(chkTime(c))}${c.fresh===false?' (inventory not refreshed today)':''}</div>`:`<span class="chkm ok">✓ Checked ${esc(chkTime(c))}</span>`};
 // Top performers (from the analytics ranking): the best post of each week gets a trophy, any post scoring 140+ a star
