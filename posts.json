@@ -45,12 +45,14 @@
   {
    "key": "thu2",
    "name": "Thursday",
-   "date": "2026-12-31"
+   "date": "2026-12-31",
+   "note": "New Year's Eve · New Year's themed posts"
   },
   {
    "key": "fri2",
    "name": "Friday",
-   "date": "2027-01-01"
+   "date": "2027-01-01",
+   "closed": "New Year's Day · no posts"
   }
  ],
  "posts": [

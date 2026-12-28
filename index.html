@@ -193,6 +193,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .wwr{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;font-size:13px;margin-bottom:4px}.wwb{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.wwb i{display:block;height:100%;background:var(--accent)}.wwr b{text-align:right}
 .wwread{background:var(--sunk);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:14px}.wwread h4{margin:0 0 6px;font-size:14px}.wwread ul{margin:0 0 6px 18px;padding:0}.wwread p{margin:4px 0 0}
 .wknav{display:flex;align-items:center;gap:10px}.wknav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer}.wknav button:disabled{opacity:.35;cursor:default}
+.daynote{margin:4px 0 0;font-size:12px;font-weight:700;color:#8A6A12}
 .hday{margin-top:18px}.hday .hmini{font-size:14px;padding:8px 10px}.hday .hmini img{width:44px;height:44px}
 .mini{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--sunk);border:0;border-radius:6px;padding:7px;cursor:pointer;min-height:44px}
 .mini:hover{outline:1px solid var(--accent)}
@@ -488,14 +489,14 @@ function renderWeek(){
  $('wkNav').innerHTML=`<button type="button" data-wk="${ms[wi-1]||''}" ${wi>0?'':'disabled'} aria-label="Previous week">‹</button><b>${esc(lab(wkMon))}</b><button type="button" data-wk="${ms[wi+1]||''}" ${wi<ms.length-1?'':'disabled'} aria-label="Next week">›</button>`;
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting')+`<span class="perf top" style="margin-left:10px">🏆 Top post of the week</span><span class="perf star">★ Standout (score 140+)</span>`;
  $('weekGrid').innerHTML=weekDays(wkMon).map(d=>{const dp=shown().filter(p=>p.day===d.key);
-  return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
+  return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.note&&!d.closed?`<p class="daynote">${esc(d.note)}</p>`:''}${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
   ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${p.holidayMissed?'<span class="chkm" style="color:var(--muted)">Holiday post, not carried forward</span>':''}${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=d.closed&&!dp.length?d.closed:`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length?' · nothing went out this day':'');
+ $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length?' · nothing went out this day':'');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('')+humanBlock(d.date,true);
 }
@@ -650,7 +651,7 @@ async function saveLink(k,val){const c=open.code,cur=(manualLinks[c]||{});const 
  if(val)L[k]={permalink:val,method:'manual'};else delete L[k];drawLive();toast(val?'Link saved. Numbers fill in at the next refresh (about 6:40 AM and 2:40 PM).':'Link removed.')}
 let manualLinks={};
 // ---- Automatic tasks (status rows: analytics table, id task:<key>, written by each task when it finishes)
-const WKD=[1,2,3,4,5],NO_RUN=['2026-12-25'];
+const WKD=[1,2,3,4,5],NO_RUN=['2026-12-25','2027-01-01'];
 const TASKS=[
  {k:'inventory',n:'Website inventory pull',d:'Prices, new arrivals and sold cars from kalidykia.com',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
  {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
