@@ -53,6 +53,36 @@
    "name": "Friday",
    "date": "2027-01-01",
    "closed": "New Year's Day · no posts"
+  },
+  {
+   "key": "mon3",
+   "name": "Monday",
+   "date": "2027-01-04",
+   "note": "Not planned yet · posts pushed from last week shown"
+  },
+  {
+   "key": "tue3",
+   "name": "Tuesday",
+   "date": "2027-01-05",
+   "note": "Not planned yet · posts pushed from last week shown"
+  },
+  {
+   "key": "wed3",
+   "name": "Wednesday",
+   "date": "2027-01-06",
+   "note": "Not planned yet · posts pushed from last week shown"
+  },
+  {
+   "key": "thu3",
+   "name": "Thursday",
+   "date": "2027-01-07",
+   "note": "Not planned yet · posts pushed from last week shown"
+  },
+  {
+   "key": "fri3",
+   "name": "Friday",
+   "date": "2027-01-08",
+   "note": "Not planned yet · posts pushed from last week shown"
   }
  ],
  "posts": [

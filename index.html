@@ -481,7 +481,7 @@ const chkLine=(p,full)=>{if(['posted','denied'].includes(stOf(p)))return'';
  const rm=status[p.id]?.remade||null;
  if(rm&&rm.version>=latest(p)){const known=(p.versions||[]).some(x=>x.v===rm.version);
   const pc=!rm.reason||rm.reason==='price change';
-  return full?`<div class="note chk"><b>${pc?'Remade for price change':'Remade for a new rule'}</b> (V${rm.from_version} → V${rm.version}, ${esc(chkTime({at:rm.at}))}): ${esc(rm.summary)}. ${pc?'Slides, payments and caption use the new prices':'Everything else is the same as before (any price drops since are included)'}; review and approve again.${known?'':` The new version is in Pending Review on the server (${esc(rm.folder||'')}); it shows here after the next dashboard update.`}</div>`:`<span class="chkm" style="color:#7a5200">↻ ${pc?'Remade for price change':'Remade: new banner rule'} (V${rm.version})</span>`}
+  return full?`<div class="note chk"><b>${pc?'Remade for price change':'Remade for a new rule'}</b> (V${rm.from_version} → V${rm.version}, ${esc(chkTime({at:rm.at}))}): ${esc(rm.summary)}. ${pc?'Slides, payments and caption use the new prices':'Everything else is the same as before (any price drops since are included)'}; review and approve again.${known?'':` The new version is in Pending Review on the server (${esc(rm.folder||'')}); it shows here after the next dashboard update.`}</div>`:`<span class="chkm" style="color:#7a5200">↻ ${pc?'Remade for price change':(rm.reason==='pushed'?'Pushed: New Year look removed':'Remade: new banner rule')} (V${rm.version})</span>`}
  const c=chkOf(p);if(!c)return'';
  if(c.issues?.length)return full?`<div class="note chk bad"><b>Held by the morning check (${esc(chkTime(c))}).</b> Don't post this version:<ul>${c.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>Make a new version with the current details, then approve it again.</div>`:`<span class="chkm bad">Held: ${esc(c.issues[0].replace(/^.*?\) /,''))}${c.issues.length>1?` +${c.issues.length-1}`:''}</span>`;
  return full?`<div class="chk ok">✓ Checked against this morning's inventory at ${esc(chkTime(c))}${c.fresh===false?' (inventory not refreshed today)':''}</div>`:`<span class="chkm ok">✓ Checked ${esc(chkTime(c))}</span>`};
@@ -515,7 +515,7 @@ function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length?' · nothing went out this day':'');
+ $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length&&d.date<isoLocal(new Date())?' · nothing went out this day':'');
  $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
  $('dayPosts').innerHTML=dp.map(card).join('')+humanBlock(d.date,true);
 }
