@@ -474,7 +474,11 @@ function renderOverview(){
  if(log){$('logSum').textContent=log.summary;$('logBody').textContent=log.body}
 }
 /* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
-const chkOf=p=>{const c=status[p.id]?.check;return c&&c.v===latest(p)?c:null};
+const chkOf=p=>{const st=status[p.id]||{},c=st.check;if(!(c&&c.v===latest(p)))return null;
+ /* an approval made after the check, for this version, settles a "approve the newest version" hold */
+ if(st.status==='approved'&&(st.v||0)===latest(p)&&st.at>c.at&&c.issues?.length){const rest=c.issues.filter(i=>!/^approved V\d+, but the newest version/.test(i));
+  if(rest.length!==c.issues.length)return{...c,issues:rest,ok:!rest.length,items:(c.items||[]).map(i=>i.key==='approval'?{...i,ok:true,detail:''}:i)}}
+ return c};
 const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 /* Checklist (Marketing 2026-12-29): every check the post check ran on this version, with when it last ran */
 const CHK_STALE_MIN=120;
