@@ -4,6 +4,9 @@ on:
     paths: ["index.html", "tools/make_cadence.py"]
 permissions:
   contents: write
+concurrency:            # one rebuild at a time; a newer push replaces a waiting one
+  group: cadence
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,5 +16,7 @@ jobs:
       - run: |
           if ! git diff --quiet cadence.html; then
             git config user.name "kalidy-social-bot"; git config user.email "actions@github.com"
-            git add cadence.html && git commit -m "Rebuild cadence.html from index.html" && git push
+            git add cadence.html && git commit -m "Rebuild cadence.html from index.html"
+            # another push may have landed while this ran: rebase onto it and try again (up to 3 times)
+            for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done; exit 1
           fi
