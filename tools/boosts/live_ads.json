@@ -1,25 +1,119 @@
 {
- "read_at": "2026-12-29T16:20:00-06:00",
- "sources": ["Meta Business Suite > Ads > All ads (Kaden's login)", "Meta Ads API, ad account act_1756628482698408 (read-only)", "Meta Ad Library (public)"],
+ "read_at": "2026-12-29T16:55:00-06:00",
+ "sources": [
+  "Meta Business Suite > Ads > All ads (Kaden's login)",
+  "Meta Ads API, ad account act_1756628482698408 (read-only)",
+  "Meta Ad Library (public)"
+ ],
  "ads": [
-  {"id": "corey-f150", "title": "2022 Ford F-150 Lariat 4x4 (K10893A)", "kind": "boost", "post_code": null, "platform": "Instagram",
-   "created_by": "Corey Suter", "account": "Not visible to Kaden (Corey's ad account)", "start": "2026-12-28", "end": null,
-   "goal": "Link clicks (Shop Now to the listing)", "daily_budget": 5.00, "spend": 4.64, "views": 593, "viewers": 525, "results": 28, "result_label": "link clicks",
-   "condition": "used", "caption_list": ["2022 Ford F-150 Lariat 4x4 – $45,500 (Stock K10893A)"], "stocks": ["K10893A"]},
-  {"id": "corey-under20k", "title": "Six rides under $20K", "kind": "boost", "platform": "Facebook",
-   "created_by": "Corey Suter", "account": "Not visible to Kaden (Corey's ad account)", "start": "2026-12-28", "end": "2027-01-11",
-   "goal": "Calls (Call now)", "daily_budget": 5.00, "spend": 8.57, "views": 317, "viewers": 246, "results": 6, "result_label": "link clicks",
-   "condition": "used", "caption_list": ["2021 Kia Sportage LX – $14,750", "2021 Ford Escape SE – $14,500", "2019 Jeep Cherokee Latitude – $15,000", "2018 Jeep Compass Latitude – $16,750", "2019 GMC Acadia SLT – $16,500", "2017 Dodge Charger SE – $10,000"]},
-  {"id": "corey-3row", "title": "Six 3-row family haulers (Christmas)", "kind": "boost", "platform": "Facebook",
-   "created_by": "Corey Suter", "account": "Not visible to Kaden (Corey's ad account)", "start": "2026-12-28", "end": null,
-   "goal": "Leads (Learn more)", "daily_budget": 5.00, "spend": 7.91, "views": 275, "viewers": 211, "results": 1, "result_label": "Meta leads",
-   "condition": "used", "caption_list": ["2024 Kia Sorento LX – $21,250", "2023 Ford Explorer XLT – $25,750", "2023 Chevrolet Traverse Premier – $27,000", "2025 Kia Carnival SX Prestige – $37,000", "2025 Kia Telluride EX AWD – $42,500", "2023 Chevrolet Tahoe High Country 4X4 – $44,000"]},
-  {"id": "lead-forester", "title": "New Leads Campaign (2020 Subaru Forester lead form, likely)", "kind": "campaign", "platform": "Facebook + Instagram",
-   "created_by": "unknown", "account": "Kalidy Kia (act_1756628482698408)", "start": "2026-12-22", "end": null,
-   "goal": "Leads (instant form)", "daily_budget": 10.00, "spend": 72.22, "views": 3665, "viewers": 2137, "results": 52, "result_label": "leads",
-   "condition": "used", "caption_list": ["2020 Subaru Forester"],
-   "targeting": {"location": "Entire United States", "ages": "18-65+", "advantage_audience": true},
-   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+."}
+  {
+   "id": "corey-f150",
+   "title": "2022 Ford F-150 Lariat 4x4 (K10893A)",
+   "kind": "boost",
+   "post_code": null,
+   "platform": "Instagram",
+   "created_by": "Corey Suter",
+   "account": "Not visible to Kaden (Corey's ad account)",
+   "start": "2026-12-28",
+   "end": null,
+   "goal": "Link clicks (Shop Now to the listing)",
+   "daily_budget": 5.0,
+   "spend": 4.64,
+   "views": 593,
+   "viewers": 525,
+   "results": 28,
+   "result_label": "link clicks",
+   "condition": "used",
+   "caption_list": [
+    "2022 Ford F-150 Lariat 4x4 – $45,500 (Stock K10893A)"
+   ],
+   "stocks": [
+    "K10893A"
+   ],
+   "post_id": "2026-12-23-2"
+  },
+  {
+   "id": "corey-under20k",
+   "title": "Six rides under $20K",
+   "kind": "boost",
+   "platform": "Facebook",
+   "created_by": "Corey Suter",
+   "account": "Not visible to Kaden (Corey's ad account)",
+   "start": "2026-12-28",
+   "end": "2027-01-11",
+   "goal": "Calls (Call now)",
+   "daily_budget": 5.0,
+   "spend": 8.57,
+   "views": 317,
+   "viewers": 246,
+   "results": 6,
+   "result_label": "link clicks",
+   "condition": "used",
+   "caption_list": [
+    "2021 Kia Sportage LX – $14,750",
+    "2021 Ford Escape SE – $14,500",
+    "2019 Jeep Cherokee Latitude – $15,000",
+    "2018 Jeep Compass Latitude – $16,750",
+    "2019 GMC Acadia SLT – $16,500",
+    "2017 Dodge Charger SE – $10,000"
+   ],
+   "post_id": "2026-12-21-4"
+  },
+  {
+   "id": "corey-3row",
+   "title": "Six 3-row family haulers (Christmas)",
+   "kind": "boost",
+   "platform": "Facebook",
+   "created_by": "Corey Suter",
+   "account": "Not visible to Kaden (Corey's ad account)",
+   "start": "2026-12-28",
+   "end": null,
+   "goal": "Leads (Learn more)",
+   "daily_budget": 5.0,
+   "spend": 7.91,
+   "views": 275,
+   "viewers": 211,
+   "results": 1,
+   "result_label": "Meta leads",
+   "condition": "used",
+   "caption_list": [
+    "2024 Kia Sorento LX – $21,250",
+    "2023 Ford Explorer XLT – $25,750",
+    "2023 Chevrolet Traverse Premier – $27,000",
+    "2025 Kia Carnival SX Prestige – $37,000",
+    "2025 Kia Telluride EX AWD – $42,500",
+    "2023 Chevrolet Tahoe High Country 4X4 – $44,000"
+   ],
+   "post_id": "2026-12-24-1"
+  },
+  {
+   "id": "lead-forester",
+   "title": "New Leads Campaign: 2020 Subaru Forester Limited (our post, $311/mo version)",
+   "kind": "campaign",
+   "platform": "Facebook + Instagram",
+   "created_by": "unknown",
+   "account": "Kalidy Kia (act_1756628482698408)",
+   "start": "2026-12-22",
+   "end": null,
+   "goal": "Leads (instant form)",
+   "daily_budget": 10.0,
+   "spend": 72.22,
+   "views": 3665,
+   "viewers": 2137,
+   "results": 52,
+   "result_label": "leads",
+   "condition": "used",
+   "caption_list": [
+    "2020 Subaru Forester Limited"
+   ],
+   "targeting": {
+    "location": "Entire United States",
+    "ages": "18-65+",
+    "advantage_audience": true
+   },
+   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+.",
+   "post_id": "2026-12-21-2"
+  }
  ],
  "other_active_ads": "About 10 more active ads on the Page (Ad Library) that aren't in any account Kaden can see: used-car 'Why shop anywhere else?' ads (since Jun 2026, one since Aug 2025), three 'Kia K4 Shop Now' ads (Dec 2), a 2022 Lincoln Nautilus $30,000 offer (Dec 10) and two service ads. They look like a vendor's (DriveAuto?) and aren't counted here."
 }

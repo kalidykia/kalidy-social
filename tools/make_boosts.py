@@ -22,9 +22,9 @@ CONFIG = {
     "ad_account": "Kalidy Kia (act_1756628482698408)",
     "card": "AmEx (Facebook spend)",
     "geo": [
-        {"name": "Edmond / OKC metro", "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK", "radius_mi": 50,
+        {"name": "Edmond / OKC metro", "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK", "radius_mi": 50, "point": {"latitude": 35.6539, "longitude": -97.4789},
          "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."},
-        {"name": "Stillwater", "center": "Stillwater, OK", "radius_mi": 25, "why": "Tested before; about 60 miles out, no Kia store closer."},
+        {"name": "Stillwater", "center": "Stillwater, OK", "radius_mi": 25, "point": {"latitude": 36.1156, "longitude": -97.0584}, "why": "Tested before; about 60 miles out, no Kia store closer."},
     ],
     "geo_excluded": "Tulsa (about 100 miles, has its own Kia dealers) until boost results say otherwise. Never the whole US.",
     "location_types": "People living in or recently in these areas",
@@ -35,7 +35,7 @@ CONFIG = {
     "weights": {"single_price": 1.3, "single_payment": 1.15, "group_price": 1.0, "group_payment": 0.9},
 }
 
-CAR_SITES = ["Autotrader", "Cars.com", "CarGurus", "Edmunds", "Kelley Blue Book", "Carfax"]
+ESTIMATES, POSTS_BY_ID = {}, {}
 
 
 def money(x): return f"${x:,.0f}"
@@ -61,27 +61,65 @@ def classify(v):
     return {"luxury": lux, "truck": truck, "offroad": offroad, "family": three_row, "budget": price and price < 20000, "kia": "kia" in t}
 
 
+# Meta's own interest options, looked up read-only with the Targeting Search API (tools/boosts/interests_lookup.json).
+# Picking rules (2026-12-29 research): build each audience from the cars in the post -
+#   1. what the car is (make, model, body: "Ford F-Series", "SUVs"),
+#   2. what it's used for (towing/hunting for trucks, off-roading/camping for 4x4s, parenting for 3-rows),
+#   3. who shops for it (car shopping sites, "Used car", competing models),
+# then keep 4-10 that exist in Meta, and check the size of the whole audience inside the radius.
+PICKS = {
+    "truck":   ["Pickup truck", "Ford F-Series", "Ram Trucks", "Chevrolet Silverado", "Hunting", "Fishing"],
+    "offroad": ["Off-roading", "Overlanding", "Camping", "Jeep Wrangler", "Ford Bronco"],
+    "family":  ["SUVs", "Parenting"],
+    "van":     ["Minivans", "Parenting"],
+    "luxury":  ["Luxury vehicle", "Cadillac", "Lincoln Motor Company", "BMW", "Cadillac Escalade"],
+    "budget":  ["Used car", "Commuting"],
+    "kia":     ["Kia Motors", "Kia Sportage", "Hyundai"],
+    "shopping": ["Cars.com", "AutoTrader.com", "Kelley Blue Book", "Carfax (company)", "Car dealership"],
+    "new":     ["Vehicle leasing", "Car finance"],
+}
+MAKE_INTEREST = {"toyota": "Toyota", "ford": "Ford Motor Company", "chevrolet": "Chevrolet", "gmc": "GMC (automobile)", "jeep": "Jeep",
+                 "subaru": "Subaru", "cadillac": "Cadillac", "bmw": "BMW", "lincoln": "Lincoln Motor Company", "kia": "Kia Motors",
+                 "dodge": "Dodge", "ram": "Ram Trucks", "hyundai": "Hyundai"}
+MODEL_INTEREST = {"tacoma": "Toyota Tacoma", "bronco": "Ford Bronco", "wrangler": "Jeep Wrangler", "tahoe": "Chevrolet Tahoe",
+                  "escalade": "Cadillac Escalade", "sportage": "Kia Sportage", "forester": "Subaru Forester", "silverado": "Chevrolet Silverado",
+                  "f-150": "Ford F-Series", "1500": "Ram Trucks"}
+
+
+def _lib():
+    try:
+        rows = json.loads((HERE / "boosts" / "interests_lookup.json").read_text(encoding="utf-8"))
+    except Exception:
+        rows = []
+    return {r["name"]: r for r in rows}
+
+
+LIB = _lib()
+
+
 def interests(vs, kind):
-    """Detailed targeting ideas built from the cars in the post (check each one exists in Ads Manager when it goes live)."""
+    """Detailed targeting from the cars in the post, using only interests Meta says exist (with their ids and US sizes)."""
     tags = [classify(v) for v in vs]
-    makes = []
+    names = []
+    for v in vs:   # the exact models first, then the makes
+        t = " ".join(str(v.get(k) or "") for k in ("model", "trim")).lower()
+        for key, nm in MODEL_INTEREST.items():
+            if key in t: names.append(nm)
     for v in vs:
-        mk = v.get("make")
-        if mk and mk not in makes: makes.append(mk)
-    out = []
-    if any(t["truck"] for t in tags): out += ["Pickup trucks", "Towing", "Hunting", "Fishing", "Ford F-Series", "Ram Trucks", "Chevrolet Silverado"]
-    if any(t["offroad"] for t in tags): out += ["Off-roading", "Overlanding", "Camping", "Jeep Wrangler", "Ford Bronco"]
-    if any(t["family"] for t in tags): out += ["Sport utility vehicles", "Minivans", "Family vacations", "Parents (with kids at home)"]
-    if any(t["luxury"] for t in tags): out += ["Luxury vehicles", "Golf", "Fine dining"]
-    if any(t["budget"] for t in tags): out += ["Used cars", "First-time car buyers", "Commuting"]
-    if any(t["kia"] for t in tags): out += ["Kia Motors", "Kia Telluride", "Kia Sportage", "Hyundai"]
-    out += [f"{m} (vehicle make)" for m in makes[:4]]
-    out += CAR_SITES
-    if kind == "new": out += ["New car shoppers (in-market)", "Leasing"]
-    seen, res = set(), []
-    for x in out:
-        if x not in seen: seen.add(x); res.append(x)
-    return res[:16]
+        nm = MAKE_INTEREST.get((v.get("make") or "").lower())
+        if nm: names.append(nm)
+    names = names[:4]   # at most 4 make/model interests
+    if any((v.get("body") or "").lower() == "van" or "carnival" in str(v.get("model") or "").lower() for v in vs): names += PICKS["van"]
+    for k in ("truck", "offroad", "family", "luxury", "budget", "kia"):
+        if any(t[k] for t in tags): names += PICKS[k][:3]   # 3 use-case interests per kind of car
+    names += PICKS["shopping"][:3]
+    if kind == "new": names += PICKS["new"]
+    out, seen = [], set()
+    for nm in names:
+        r = LIB.get(nm)
+        if r and r["id"] not in seen:
+            seen.add(r["id"]); out.append({"id": r["id"], "name": r["name"], "us_size": r.get("size_low")})
+    return out[:12]
 
 
 def audience_name(vs, kind, single):
@@ -155,7 +193,11 @@ def lead_form(post_title, vs, kind):
 
 
 def build(today, inv_doc):
+    global ESTIMATES, POSTS_BY_ID
     posts = json.loads((REPO / "posts.json").read_text(encoding="utf-8"))["posts"]
+    POSTS_BY_ID = {p["id"]: p for p in posts}
+    try: ESTIMATES = json.loads((HERE / "boosts" / "estimates.json").read_text(encoding="utf-8"))
+    except Exception: ESTIMATES = {}
     inv_list = inv_doc["vehicles"]
     inv = {v["stock_number"]: v for v in inv_list}
     meta_dir = HERE / "boosts" / "meta"
@@ -225,6 +267,10 @@ def build(today, inv_doc):
         else:
             goal = {"objective": "Leads", "optimize": "Leads (instant form)", "button": "Get offer",
                     "lead_form": lead_form(c["title"], vs, c["kind"]), "why": "Group post: an instant form asks which car they want."}
+        tag = f"utm_source=facebook&utm_medium=paid_social&utm_campaign={(c['code'] or c['post_id']).lower()}&utm_content={{{{ad.id}}}}&utm_term={{{{placement}}}}"
+        goal["url_parameters"] = tag
+        if goal.get("url"): goal["tracked_url"] = goal["url"] + ("&" if "?" in goal["url"] else "?") + tag
+        goal["form_type"] = "Higher intent (adds a review screen before sending)" if not c["single"] else None
         c["goal"] = goal
         sac = "Financial products and services" if c["payment"] else "None"
         aud = {"name": audience_name(vs, c["kind"], c["single"]), "geo": CONFIG["geo"], "location_types": CONFIG["location_types"],
@@ -237,6 +283,25 @@ def build(today, inv_doc):
             aud.update(ages=f"{a[0]}-{a[1]}+" if a[1] >= 65 else f"{a[0]}-{a[1]}", interests=interests(vs, c["kind"]), income=CONFIG["income"],
                        note="Advantage+ audience OFF (it widened the Forester ad to the whole US).")
         c["audience"] = aud
+        geo = {"custom_locations": [dict(g["point"], radius=g["radius_mi"], distance_unit="mile") for g in CONFIG["geo"]],
+               "location_types": ["home", "recent"]}
+        spec = {"geo_locations": geo, "publisher_platforms": ["facebook", "instagram"]}
+        if not c["payment"]:
+            a2 = ages(vs); spec.update(age_min=a2[0], age_max=a2[1])
+            if aud["interests"]: spec["flexible_spec"] = [{"interests": [{"id": i["id"], "name": i["name"]} for i in aud["interests"]]}]
+        c["targeting_spec"] = spec
+        est = ESTIMATES.get(c["code"] or c["post_id"]) or {}
+        if est:
+            lo, hi = est.get("lower"), est.get("upper")
+            area = (ESTIMATES.get("_area") or {}).get("upper") or 0
+            share = round(100 * hi / area) if area and hi else None
+            size_note = ("Too small: add interests or widen the radius" if hi is not None and 0 <= hi < 20000 else
+                         "The whole area: no age or interest limits (Financial category)" if c["payment"] else
+                         f"About {share}% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway" if share and share >= 30 else
+                         "Good size for a 7-day boost")
+            aud["estimate"] = {"lower": lo, "upper": hi, "share_pct": share, "note": size_note, "at": est.get("at")}
+        pp = POSTS_BY_ID.get(c["post_id"]) or {}
+        c["thumb"] = (pp.get("slides") or [None])[0]
         c["placements"] = CONFIG["placements"]
         c["stop_rules"] = ["Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
                            "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
@@ -258,7 +323,8 @@ def build(today, inv_doc):
         sold = sum(1 for i in iss if i["issue"] == "sold")
         act = ("Stop now" if any(i["issue"] == "geo" for i in iss) or sold and a.get("single", len(a.get("caption_list") or []) <= 1)
                else "Stop or edit" if sold else "Edit prices" if iss else "OK")
-        live_rows.append(dict(a, issues=iss, action=act, cpr=round(a["spend"] / a["results"], 2) if a.get("results") else None))
+        lp = POSTS_BY_ID.get(a.get("post_id")) or {}
+        live_rows.append(dict(a, thumb=(lp.get("slides") or [None])[0], post_code=lp.get("code"), issues=iss, action=act, cpr=round(a["spend"] / a["results"], 2) if a.get("results") else None))
         if act != "OK": alerts.append({"ad": a["title"], "action": act, "issues": [i["text"] for i in iss], "who": a.get("created_by")})
 
     # ---- ledger: one receipt line per boost in this AmEx cycle (actual so far + simulated plan) ----

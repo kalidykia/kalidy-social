@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T16:38:25-06:00",
+ "generated_at": "2026-12-29T16:54:03-06:00",
  "today": "2026-12-29",
  "inventory_at": "2026-12-29T15:30:02.076694-06:00",
  "phase": "simulation",
@@ -25,12 +25,20 @@
     "name": "Edmond / OKC metro",
     "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
     "radius_mi": 50,
+    "point": {
+     "latitude": 35.6539,
+     "longitude": -97.4789
+    },
     "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
    },
    {
     "name": "Stillwater",
     "center": "Stillwater, OK",
     "radius_mi": 25,
+    "point": {
+     "latitude": 36.1156,
+     "longitude": -97.0584
+    },
     "why": "Tested before; about 60 miles out, no Kia store closer."
    }
   ],
@@ -108,7 +116,7 @@
    "who": "Corey Suter"
   },
   {
-   "ad": "New Leads Campaign (2020 Subaru Forester lead form, likely)",
+   "ad": "New Leads Campaign: 2020 Subaru Forester Limited (our post, $311/mo version)",
    "action": "Stop now",
    "issues": [
     "Shown to the whole United States: only $1.42 of the spend and 1 of 52 leads were in Oklahoma",
@@ -122,7 +130,7 @@
    "id": "corey-f150",
    "title": "2022 Ford F-150 Lariat 4x4 (K10893A)",
    "kind": "boost",
-   "post_code": null,
+   "post_code": "KK-261223-T2-01",
    "platform": "Instagram",
    "created_by": "Corey Suter",
    "account": "Not visible to Kaden (Corey's ad account)",
@@ -142,6 +150,8 @@
    "stocks": [
     "K10893A"
    ],
+   "post_id": "2026-12-23-2",
+   "thumb": "img/f150v7-1.jpg",
    "issues": [],
    "action": "OK",
    "cpr": 0.17
@@ -171,6 +181,9 @@
     "2019 GMC Acadia SLT – $16,500",
     "2017 Dodge Charger SE – $10,000"
    ],
+   "post_id": "2026-12-21-4",
+   "thumb": "img/mon-t1v14-1.jpg",
+   "post_code": "KK-261221-T1-04",
    "issues": [
     {
      "issue": "sold",
@@ -217,6 +230,9 @@
     "2025 Kia Telluride EX AWD – $42,500",
     "2023 Chevrolet Tahoe High Country 4X4 – $44,000"
    ],
+   "post_id": "2026-12-24-1",
+   "thumb": "img/thu-t101v3-1.jpg",
+   "post_code": "KK-261224-T1-01",
    "issues": [
     {
      "issue": "sold",
@@ -240,7 +256,7 @@
   },
   {
    "id": "lead-forester",
-   "title": "New Leads Campaign (2020 Subaru Forester lead form, likely)",
+   "title": "New Leads Campaign: 2020 Subaru Forester Limited (our post, $311/mo version)",
    "kind": "campaign",
    "platform": "Facebook + Instagram",
    "created_by": "unknown",
@@ -256,7 +272,7 @@
    "result_label": "leads",
    "condition": "used",
    "caption_list": [
-    "2020 Subaru Forester"
+    "2020 Subaru Forester Limited"
    ],
    "targeting": {
     "location": "Entire United States",
@@ -264,6 +280,9 @@
     "advantage_audience": true
    },
    "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+.",
+   "post_id": "2026-12-21-2",
+   "thumb": "img/mon-t2v14-1.jpg",
+   "post_code": "KK-261221-T2-02",
    "issues": [
     {
      "issue": "geo",
@@ -279,7 +298,7 @@
   }
  ],
  "other_active_ads": "About 10 more active ads on the Page (Ad Library) that aren't in any account Kaden can see: used-car 'Why shop anywhere else?' ads (since Jun 2026, one since Aug 2025), three 'Kia K4 Shop Now' ads (Dec 2), a 2022 Lincoln Nautilus $30,000 offer (Dec 10) and two service ads. They look like a vendor's (DriveAuto?) and aren't counted here.",
- "live_read_at": "2026-12-29T16:20:00-06:00",
+ "live_read_at": "2026-12-29T16:55:00-06:00",
  "plan": [
   {
    "post_id": "2026-12-29-1",
@@ -397,7 +416,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t1-01&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Trucks $25k-$49k",
@@ -406,12 +427,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -419,26 +448,142 @@
     "special_ad_category": "None",
     "ages": "25-65+",
     "interests": [
-     "Pickup trucks",
-     "Towing",
-     "Hunting",
-     "Fishing",
-     "Ford F-Series",
-     "Ram Trucks",
-     "Chevrolet Silverado",
-     "Off-roading",
-     "Overlanding",
-     "Camping",
-     "Jeep Wrangler",
-     "Ford Bronco",
-     "GMC (vehicle make)",
-     "Ram (vehicle make)",
-     "Ford (vehicle make)",
-     "Chevrolet (vehicle make)"
+     {
+      "id": "6003498508425",
+      "name": "Ram Trucks",
+      "us_size": 15360705
+     },
+     {
+      "id": "6002920759555",
+      "name": "Ford F-Series",
+      "us_size": 22288282
+     },
+     {
+      "id": "6003235417011",
+      "name": "Chevrolet Silverado",
+      "us_size": 17512278
+     },
+     {
+      "id": "6003025566093",
+      "name": "Pickup truck",
+      "us_size": 111747227
+     },
+     {
+      "id": "6003287139876",
+      "name": "Off-roading",
+      "us_size": 65987134
+     },
+     {
+      "id": "6002971963174",
+      "name": "Overlanding",
+      "us_size": 1733979
+     },
+     {
+      "id": "6003348662930",
+      "name": "Camping",
+      "us_size": 240108356
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 567000,
+     "upper": 667100,
+     "share_pct": 39,
+     "note": "About 39% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 25,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6003498508425",
+        "name": "Ram Trucks"
+       },
+       {
+        "id": "6002920759555",
+        "name": "Ford F-Series"
+       },
+       {
+        "id": "6003235417011",
+        "name": "Chevrolet Silverado"
+       },
+       {
+        "id": "6003025566093",
+        "name": "Pickup truck"
+       },
+       {
+        "id": "6003287139876",
+        "name": "Off-roading"
+       },
+       {
+        "id": "6002971963174",
+        "name": "Overlanding"
+       },
+       {
+        "id": "6003348662930",
+        "name": "Camping"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1229-1v5-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -523,7 +668,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Trucks ~$48k",
@@ -532,12 +680,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -545,26 +701,151 @@
     "special_ad_category": "None",
     "ages": "25-65+",
     "interests": [
-     "Pickup trucks",
-     "Towing",
-     "Hunting",
-     "Fishing",
-     "Ford F-Series",
-     "Ram Trucks",
-     "Chevrolet Silverado",
-     "Off-roading",
-     "Overlanding",
-     "Camping",
-     "Jeep Wrangler",
-     "Ford Bronco",
-     "Toyota (vehicle make)",
-     "Autotrader",
-     "Cars.com",
-     "CarGurus"
+     {
+      "id": "6002969721292",
+      "name": "Toyota Tacoma",
+      "us_size": 4929957
+     },
+     {
+      "id": "6003481743064",
+      "name": "Toyota",
+      "us_size": 242240076
+     },
+     {
+      "id": "6003025566093",
+      "name": "Pickup truck",
+      "us_size": 111747227
+     },
+     {
+      "id": "6002920759555",
+      "name": "Ford F-Series",
+      "us_size": 22288282
+     },
+     {
+      "id": "6003498508425",
+      "name": "Ram Trucks",
+      "us_size": 15360705
+     },
+     {
+      "id": "6003287139876",
+      "name": "Off-roading",
+      "us_size": 65987134
+     },
+     {
+      "id": "6002971963174",
+      "name": "Overlanding",
+      "us_size": 1733979
+     },
+     {
+      "id": "6003348662930",
+      "name": "Camping",
+      "us_size": 240108356
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 597500,
+     "upper": 703000,
+     "share_pct": 41,
+     "note": "About 41% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 25,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6002969721292",
+        "name": "Toyota Tacoma"
+       },
+       {
+        "id": "6003481743064",
+        "name": "Toyota"
+       },
+       {
+        "id": "6003025566093",
+        "name": "Pickup truck"
+       },
+       {
+        "id": "6002920759555",
+        "name": "Ford F-Series"
+       },
+       {
+        "id": "6003498508425",
+        "name": "Ram Trucks"
+       },
+       {
+        "id": "6003287139876",
+        "name": "Off-roading"
+       },
+       {
+        "id": "6002971963174",
+        "name": "Overlanding"
+       },
+       {
+        "id": "6003348662930",
+        "name": "Camping"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1229-2v4-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -626,7 +907,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Family SUVs ~$42k",
@@ -635,12 +919,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -649,8 +941,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d1229-4v4-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -790,7 +1116,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t1-06&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Luxury $15k-$28k",
@@ -799,12 +1127,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -813,8 +1149,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d1229-6v2-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -984,7 +1354,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261230-t1-01&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Family SUVs $21k-$31k",
@@ -993,12 +1365,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1006,25 +1386,124 @@
     "special_ad_category": "None",
     "ages": "25-65+",
     "interests": [
-     "Sport utility vehicles",
-     "Minivans",
-     "Family vacations",
-     "Parents (with kids at home)",
-     "Kia Motors",
-     "Kia Telluride",
-     "Kia Sportage",
-     "Hyundai",
-     "Kia (vehicle make)",
-     "Autotrader",
-     "Cars.com",
-     "CarGurus",
-     "Edmunds",
-     "Kelley Blue Book",
-     "Carfax"
+     {
+      "id": "6003331450777",
+      "name": "Kia Sportage",
+      "us_size": 14902159
+     },
+     {
+      "id": "6003166714830",
+      "name": "Kia Motors",
+      "us_size": 83433520
+     },
+     {
+      "id": "6003304473660",
+      "name": "SUVs",
+      "us_size": 232294159
+     },
+     {
+      "id": "6003232518610",
+      "name": "Parenting",
+      "us_size": 284294627
+     },
+     {
+      "id": "6003462704144",
+      "name": "Hyundai",
+      "us_size": 90555493
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 641100,
+     "upper": 754300,
+     "share_pct": 44,
+     "note": "About 44% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 25,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6003331450777",
+        "name": "Kia Sportage"
+       },
+       {
+        "id": "6003166714830",
+        "name": "Kia Motors"
+       },
+       {
+        "id": "6003304473660",
+        "name": "SUVs"
+       },
+       {
+        "id": "6003232518610",
+        "name": "Parenting"
+       },
+       {
+        "id": "6003462704144",
+        "name": "Hyundai"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1230-1v3-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1109,7 +1588,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/used-lincoln-navigator-reserve-edmond-ok/2022-lincoln-navigator-reserve-5lmjj2kt1nel01903",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261230-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/used-lincoln-navigator-reserve-edmond-ok/2022-lincoln-navigator-reserve-5lmjj2kt1nel01903?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261230-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Luxury ~$42k",
@@ -1118,12 +1600,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1131,24 +1621,124 @@
     "special_ad_category": "None",
     "ages": "30-65+",
     "interests": [
-     "Sport utility vehicles",
-     "Minivans",
-     "Family vacations",
-     "Parents (with kids at home)",
-     "Luxury vehicles",
-     "Golf",
-     "Fine dining",
-     "Lincoln (vehicle make)",
-     "Autotrader",
-     "Cars.com",
-     "CarGurus",
-     "Edmunds",
-     "Kelley Blue Book",
-     "Carfax"
+     {
+      "id": "6003336924159",
+      "name": "Lincoln Motor Company",
+      "us_size": 7078520
+     },
+     {
+      "id": "6003304473660",
+      "name": "SUVs",
+      "us_size": 232294159
+     },
+     {
+      "id": "6003232518610",
+      "name": "Parenting",
+      "us_size": 284294627
+     },
+     {
+      "id": "6004048615096",
+      "name": "Luxury vehicle",
+      "us_size": 220628171
+     },
+     {
+      "id": "6002867720710",
+      "name": "Cadillac",
+      "us_size": 18134753
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 579100,
+     "upper": 681300,
+     "share_pct": 40,
+     "note": "About 40% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 30,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6003336924159",
+        "name": "Lincoln Motor Company"
+       },
+       {
+        "id": "6003304473660",
+        "name": "SUVs"
+       },
+       {
+        "id": "6003232518610",
+        "name": "Parenting"
+       },
+       {
+        "id": "6004048615096",
+        "name": "Luxury vehicle"
+       },
+       {
+        "id": "6002867720710",
+        "name": "Cadillac"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1230-2v4-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1281,7 +1871,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261230-t1-04&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Mixed $18k-$22k",
@@ -1290,12 +1882,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1304,8 +1904,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d12304v2-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1475,7 +2109,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t1-01&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Family SUVs $24k-$37k",
@@ -1484,12 +2120,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1498,8 +2142,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d1231-1v3-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1584,7 +2262,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/used-ford-bronco-wildtrak-edmond-ok/2024-ford-bronco-wildtrak-1fmee2bp0rla23203",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/used-ford-bronco-wildtrak-edmond-ok/2024-ford-bronco-wildtrak-1fmee2bp0rla23203?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Off-road ~$46k",
@@ -1593,12 +2274,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1606,22 +2295,124 @@
     "special_ad_category": "None",
     "ages": "25-65+",
     "interests": [
-     "Off-roading",
-     "Overlanding",
-     "Camping",
-     "Jeep Wrangler",
-     "Ford Bronco",
-     "Ford (vehicle make)",
-     "Autotrader",
-     "Cars.com",
-     "CarGurus",
-     "Edmunds",
-     "Kelley Blue Book",
-     "Carfax"
+     {
+      "id": "6003172243615",
+      "name": "Ford Bronco",
+      "us_size": 2811403
+     },
+     {
+      "id": "6003667359704",
+      "name": "Ford Motor Company",
+      "us_size": 127624447
+     },
+     {
+      "id": "6003287139876",
+      "name": "Off-roading",
+      "us_size": 65987134
+     },
+     {
+      "id": "6002971963174",
+      "name": "Overlanding",
+      "us_size": 1733979
+     },
+     {
+      "id": "6003348662930",
+      "name": "Camping",
+      "us_size": 240108356
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 574100,
+     "upper": 675400,
+     "share_pct": 40,
+     "note": "About 40% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 25,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6003172243615",
+        "name": "Ford Bronco"
+       },
+       {
+        "id": "6003667359704",
+        "name": "Ford Motor Company"
+       },
+       {
+        "id": "6003287139876",
+        "name": "Off-roading"
+       },
+       {
+        "id": "6002971963174",
+        "name": "Overlanding"
+       },
+       {
+        "id": "6003348662930",
+        "name": "Camping"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1231-2v4-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1683,7 +2474,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/used-bmw-4-series-430i-edmond-ok/2023-bmw-4-series-430i-wba53ap09pcl69230",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/used-bmw-4-series-430i-edmond-ok/2023-bmw-4-series-430i-wba53ap09pcl69230?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Luxury ~$35k",
@@ -1692,12 +2486,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1706,8 +2508,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d1231-4v4-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1847,7 +2683,9 @@
      "privacy": "https://kalidykia.com/privacy-policy",
      "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
     },
-    "why": "Group post: an instant form asks which car they want."
+    "why": "Group post: an instant form asks which car they want.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261231-t1-06&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": "Higher intent (adds a review screen before sending)"
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · Used Family SUVs $21k-$49k",
@@ -1856,12 +2694,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -1869,26 +2715,151 @@
     "special_ad_category": "None",
     "ages": "25-65+",
     "interests": [
-     "Off-roading",
-     "Overlanding",
-     "Camping",
-     "Jeep Wrangler",
-     "Ford Bronco",
-     "Sport utility vehicles",
-     "Minivans",
-     "Family vacations",
-     "Parents (with kids at home)",
-     "Jeep (vehicle make)",
-     "Ford (vehicle make)",
-     "Chevrolet (vehicle make)",
-     "Autotrader",
-     "Cars.com",
-     "CarGurus",
-     "Edmunds"
+     {
+      "id": "6003330794097",
+      "name": "Jeep Wrangler",
+      "us_size": 17142865
+     },
+     {
+      "id": "6003172243615",
+      "name": "Ford Bronco",
+      "us_size": 2811403
+     },
+     {
+      "id": "6003772089753",
+      "name": "Chevrolet Tahoe",
+      "us_size": 6533027
+     },
+     {
+      "id": "6003287139876",
+      "name": "Off-roading",
+      "us_size": 65987134
+     },
+     {
+      "id": "6002971963174",
+      "name": "Overlanding",
+      "us_size": 1733979
+     },
+     {
+      "id": "6003348662930",
+      "name": "Camping",
+      "us_size": 240108356
+     },
+     {
+      "id": "6003304473660",
+      "name": "SUVs",
+      "us_size": 232294159
+     },
+     {
+      "id": "6003232518610",
+      "name": "Parenting",
+      "us_size": 284294627
+     },
+     {
+      "id": "6003177417161",
+      "name": "Cars.com",
+      "us_size": 10963035
+     },
+     {
+      "id": "6003398235135",
+      "name": "AutoTrader.com",
+      "us_size": 2765306
+     },
+     {
+      "id": "6003171081761",
+      "name": "Kelley Blue Book",
+      "us_size": 5527517
+     }
     ],
     "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US)."
+    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
+    "estimate": {
+     "lower": 710900,
+     "upper": 836400,
+     "share_pct": 49,
+     "note": "About 49% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ],
+    "age_min": 25,
+    "age_max": 65,
+    "flexible_spec": [
+     {
+      "interests": [
+       {
+        "id": "6003330794097",
+        "name": "Jeep Wrangler"
+       },
+       {
+        "id": "6003172243615",
+        "name": "Ford Bronco"
+       },
+       {
+        "id": "6003772089753",
+        "name": "Chevrolet Tahoe"
+       },
+       {
+        "id": "6003287139876",
+        "name": "Off-roading"
+       },
+       {
+        "id": "6002971963174",
+        "name": "Overlanding"
+       },
+       {
+        "id": "6003348662930",
+        "name": "Camping"
+       },
+       {
+        "id": "6003304473660",
+        "name": "SUVs"
+       },
+       {
+        "id": "6003232518610",
+        "name": "Parenting"
+       },
+       {
+        "id": "6003177417161",
+        "name": "Cars.com"
+       },
+       {
+        "id": "6003398235135",
+        "name": "AutoTrader.com"
+       },
+       {
+        "id": "6003171081761",
+        "name": "Kelley Blue Book"
+       }
+      ]
+     }
+    ]
+   },
+   "thumb": "img/d1231-6v2-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -1978,7 +2949,10 @@
     "optimize": "Landing page views",
     "button": "Shop now",
     "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842",
-    "why": "Single car: send people straight to its listing."
+    "why": "Single car: send people straight to its listing.",
+    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t5-07&utm_content={{ad.id}}&utm_term={{placement}}",
+    "tracked_url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t5-07&utm_content={{ad.id}}&utm_term={{placement}}",
+    "form_type": null
    },
    "audience": {
     "name": "OKC 50mi + Stillwater · New Kia ~$24k",
@@ -1987,12 +2961,20 @@
       "name": "Edmond / OKC metro",
       "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
       "radius_mi": 50,
+      "point": {
+       "latitude": 35.6539,
+       "longitude": -97.4789
+      },
       "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
      },
      {
       "name": "Stillwater",
       "center": "Stillwater, OK",
       "radius_mi": 25,
+      "point": {
+       "latitude": 36.1156,
+       "longitude": -97.0584
+      },
       "why": "Tested before; about 60 miles out, no Kia store closer."
      }
     ],
@@ -2001,8 +2983,42 @@
     "ages": "18-65+ (set by Meta)",
     "interests": [],
     "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting."
+    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
+    "estimate": {
+     "lower": 1400000,
+     "upper": 1700000,
+     "share_pct": 100,
+     "note": "The whole area: no age or interest limits (Financial category)",
+     "at": "2026-12-29T17:05:00-06:00"
+    }
    },
+   "targeting_spec": {
+    "geo_locations": {
+     "custom_locations": [
+      {
+       "latitude": 35.6539,
+       "longitude": -97.4789,
+       "radius": 50,
+       "distance_unit": "mile"
+      },
+      {
+       "latitude": 36.1156,
+       "longitude": -97.0584,
+       "radius": 25,
+       "distance_unit": "mile"
+      }
+     ],
+     "location_types": [
+      "home",
+      "recent"
+     ]
+    },
+    "publisher_platforms": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "thumb": "img/d1229-7v8-1.jpg",
    "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
    "stop_rules": [
     "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
@@ -2030,7 +3046,7 @@
    "created_by": "Corey Suter",
    "budget": "used",
    "amount": 4.64,
-   "note": "Spend so far (read 2026-12-29 16:20)"
+   "note": "Spend so far (read 2026-12-29 16:55)"
   },
   {
    "ref": "ACT-corey-under20k",
@@ -2041,7 +3057,7 @@
    "created_by": "Corey Suter",
    "budget": "used",
    "amount": 8.57,
-   "note": "Spend so far (read 2026-12-29 16:20)"
+   "note": "Spend so far (read 2026-12-29 16:55)"
   },
   {
    "ref": "ACT-corey-3row",
@@ -2052,18 +3068,18 @@
    "created_by": "Corey Suter",
    "budget": "used",
    "amount": 7.91,
-   "note": "Spend so far (read 2026-12-29 16:20)"
+   "note": "Spend so far (read 2026-12-29 16:55)"
   },
   {
    "ref": "ACT-lead-forester",
    "status": "actual",
    "date": "2026-12-22",
-   "what": "New Leads Campaign (2020 Subaru Forester lead form, likely)",
+   "what": "New Leads Campaign: 2020 Subaru Forester Limited (our post, $311/mo version)",
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "unknown",
    "budget": "used",
    "amount": 72.22,
-   "note": "Spend so far (read 2026-12-29 16:20)"
+   "note": "Spend so far (read 2026-12-29 16:55)"
   },
   {
    "ref": "SIM-KK-261229-T1-01",

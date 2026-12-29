@@ -1,0 +1,569 @@
+[
+  {
+    "id": "6002867720710",
+    "name": "Cadillac",
+    "size_low": 18134753,
+    "size_high": 21326470,
+    "path": "Interests > Additional interests > Cadillac"
+  },
+  {
+    "id": "6002900221762",
+    "name": "Vehicle leasing",
+    "size_low": 2900569,
+    "size_high": 3411070,
+    "path": "Interests > Additional interests > Vehicle leasing"
+  },
+  {
+    "id": "6002903289710",
+    "name": "BMW M",
+    "size_low": 17160663,
+    "size_high": 20180940,
+    "path": "Interests > Additional interests > BMW M"
+  },
+  {
+    "id": "6002920759555",
+    "name": "Ford F-Series",
+    "size_low": 22288282,
+    "size_high": 26211020,
+    "path": "Interests > Additional interests > Ford F-Series"
+  },
+  {
+    "id": "6002969721292",
+    "name": "Toyota Tacoma",
+    "size_low": 4929957,
+    "size_high": 5797630,
+    "path": "Interests > Additional interests > Toyota Tacoma"
+  },
+  {
+    "id": "6002971963174",
+    "name": "Overlanding",
+    "size_low": 1733979,
+    "size_high": 2039160,
+    "path": "Interests > Additional interests > Overlanding"
+  },
+  {
+    "id": "6002979499920",
+    "name": "Fishing",
+    "size_low": 278638503,
+    "size_high": 327678880,
+    "path": "Interests > Outdoor recreation > Fishing"
+  },
+  {
+    "id": "6003025566093",
+    "name": "Pickup truck",
+    "size_low": 111747227,
+    "size_high": 131414740,
+    "path": "Interests > Additional interests > Pickup truck"
+  },
+  {
+    "id": "6003093132817",
+    "name": "Chevrolet",
+    "size_low": 112317185,
+    "size_high": 132085010,
+    "path": "Interests > Additional interests > Chevrolet"
+  },
+  {
+    "id": "6003106813190",
+    "name": "Hunting",
+    "size_low": 201917244,
+    "size_high": 237454680,
+    "path": "Interests > Outdoor recreation > Hunting"
+  },
+  {
+    "id": "6003115972542",
+    "name": "Edmunds.com",
+    "size_low": 77372,
+    "size_high": 90990,
+    "path": "Interests > Additional interests > Edmunds.com"
+  },
+  {
+    "id": "6003125064949",
+    "name": "Electric vehicle",
+    "size_low": 98080261,
+    "size_high": 115342387,
+    "path": "Interests > Vehicles > Electric vehicle"
+  },
+  {
+    "id": "6003131916128",
+    "name": "Jeep Grand Cherokee",
+    "size_low": 11685807,
+    "size_high": 13742510,
+    "path": "Interests > Additional interests > Jeep Grand Cherokee"
+  },
+  {
+    "id": "6003143214166",
+    "name": "Toyota Hilux",
+    "size_low": 37051139,
+    "size_high": 43572140,
+    "path": "Interests > Additional interests > Toyota Hilux"
+  },
+  {
+    "id": "6003146718552",
+    "name": "Auto racing",
+    "size_low": 316189499,
+    "size_high": 371838851,
+    "path": "Interests > Sports > Auto racing"
+  },
+  {
+    "id": "6003155165905",
+    "name": "Subaru Forester",
+    "size_low": 3473954,
+    "size_high": 4085370,
+    "path": "Interests > Additional interests > Subaru Forester"
+  },
+  {
+    "id": "6003166386734",
+    "name": "Dodge Ram",
+    "size_low": 16681232,
+    "size_high": 19617130,
+    "path": "Interests > Additional interests > Dodge Ram"
+  },
+  {
+    "id": "6003166714830",
+    "name": "Kia Motors",
+    "size_low": 83433520,
+    "size_high": 98117820,
+    "path": "Interests > Additional interests > Kia Motors"
+  },
+  {
+    "id": "6003169755036",
+    "name": "Dodge",
+    "size_low": 26616836,
+    "size_high": 31301400,
+    "path": "Interests > Additional interests > Dodge"
+  },
+  {
+    "id": "6003171081761",
+    "name": "Kelley Blue Book",
+    "size_low": 5527517,
+    "size_high": 6500360,
+    "path": "Interests > Additional interests > Kelley Blue Book"
+  },
+  {
+    "id": "6003172243615",
+    "name": "Ford Bronco",
+    "size_low": 2811403,
+    "size_high": 3306210,
+    "path": "Interests > Additional interests > Ford Bronco"
+  },
+  {
+    "id": "6003172355655",
+    "name": "Golf course",
+    "size_low": 24909226,
+    "size_high": 29293250,
+    "path": "Interests > Additional interests > Golf course"
+  },
+  {
+    "id": "6003175622214",
+    "name": "Commercial vehicle",
+    "size_low": 37796284,
+    "size_high": 44448430,
+    "path": "Interests > Additional interests > Commercial vehicle"
+  },
+  {
+    "id": "6003177417161",
+    "name": "Cars.com",
+    "size_low": 10963035,
+    "size_high": 12892530,
+    "path": "Interests > Additional interests > Cars.com"
+  },
+  {
+    "id": "6003196031268",
+    "name": "Carfax (company)",
+    "size_low": 7044013,
+    "size_high": 8283760,
+    "path": "Interests > Additional interests > Carfax (company)"
+  },
+  {
+    "id": "6003207605030",
+    "name": "Minivans",
+    "size_low": 48699184,
+    "size_high": 57270241,
+    "path": "Interests > Vehicles > Minivans"
+  },
+  {
+    "id": "6003218688558",
+    "name": "Hyundai Motor Company",
+    "size_low": 54957746,
+    "size_high": 64630310,
+    "path": "Interests > Additional interests > Hyundai Motor Company"
+  },
+  {
+    "id": "6003218807011",
+    "name": "RV Road Trippers",
+    "size_low": 148080,
+    "size_high": 174143,
+    "path": "Interests > Additional interests > RV Road Trippers"
+  },
+  {
+    "id": "6003227158699",
+    "name": "Recreational fishing",
+    "size_low": 24592585,
+    "size_high": 28920880,
+    "path": "Interests > Additional interests > Recreational fishing"
+  },
+  {
+    "id": "6003227669499",
+    "name": "Plug-in hybrid",
+    "size_low": 10914591,
+    "size_high": 12835560,
+    "path": "Interests > Additional interests > Plug-in hybrid"
+  },
+  {
+    "id": "6003232518610",
+    "name": "Parenting",
+    "size_low": 284294627,
+    "size_high": 334330482,
+    "path": "Interests > Parenting"
+  },
+  {
+    "id": "6003235417011",
+    "name": "Chevrolet Silverado",
+    "size_low": 17512278,
+    "size_high": 20594440,
+    "path": "Interests > Additional interests > Chevrolet Silverado"
+  },
+  {
+    "id": "6003257785488",
+    "name": "BMW",
+    "size_low": 211558435,
+    "size_high": 248792720,
+    "path": "Interests > Additional interests > BMW"
+  },
+  {
+    "id": "6003257869482",
+    "name": "Used car",
+    "size_low": 61362891,
+    "size_high": 72162760,
+    "path": "Interests > Additional interests > Used car"
+  },
+  {
+    "id": "6003260976109",
+    "name": "Commuting",
+    "size_low": 7765153,
+    "size_high": 9131820,
+    "path": "Interests > Additional interests > Commuting"
+  },
+  {
+    "id": "6003280112623",
+    "name": "Electric vehicle conversion",
+    "size_low": 215850,
+    "size_high": 253840,
+    "path": "Interests > Additional interests > Electric vehicle conversion"
+  },
+  {
+    "id": "6003281661725",
+    "name": "Toyota Corolla",
+    "size_low": 32287261,
+    "size_high": 37969820,
+    "path": "Interests > Additional interests > Toyota Corolla"
+  },
+  {
+    "id": "6003282113241",
+    "name": "Road trip",
+    "size_low": 8347678,
+    "size_high": 9816870,
+    "path": "Interests > Additional interests > Road trip"
+  },
+  {
+    "id": "6003284404179",
+    "name": "Car dealership",
+    "size_low": 65491479,
+    "size_high": 77017980,
+    "path": "Interests > Additional interests > Car dealership"
+  },
+  {
+    "id": "6003287139876",
+    "name": "Off-roading",
+    "size_low": 65987134,
+    "size_high": 77600870,
+    "path": "Interests > Additional interests > Off-roading"
+  },
+  {
+    "id": "6003287461400",
+    "name": "Jeep",
+    "size_low": 90684404,
+    "size_high": 106644860,
+    "path": "Interests > Additional interests > Jeep"
+  },
+  {
+    "id": "6003292034028",
+    "name": "Chevrolet Camaro",
+    "size_low": 14239931,
+    "size_high": 16746160,
+    "path": "Interests > Additional interests > Chevrolet Camaro"
+  },
+  {
+    "id": "6003304473660",
+    "name": "SUVs",
+    "size_low": 232294159,
+    "size_high": 273177931,
+    "path": "Interests > Vehicles > SUVs"
+  },
+  {
+    "id": "6003330794097",
+    "name": "Jeep Wrangler",
+    "size_low": 17142865,
+    "size_high": 20160010,
+    "path": "Interests > Additional interests > Jeep Wrangler"
+  },
+  {
+    "id": "6003331450777",
+    "name": "Kia Sportage",
+    "size_low": 14902159,
+    "size_high": 17524940,
+    "path": "Interests > Additional interests > Kia Sportage"
+  },
+  {
+    "id": "6003332617577",
+    "name": "Fishing line",
+    "size_low": 20996318,
+    "size_high": 24691670,
+    "path": "Interests > Additional interests > Fishing line"
+  },
+  {
+    "id": "6003336924159",
+    "name": "Lincoln Motor Company",
+    "size_low": 7078520,
+    "size_high": 8324340,
+    "path": "Interests > Additional interests > Lincoln Motor Company"
+  },
+  {
+    "id": "6003348662930",
+    "name": "Camping",
+    "size_low": 240108356,
+    "size_high": 282367427,
+    "path": "Interests > Outdoor recreation > Camping"
+  },
+  {
+    "id": "6003368431602",
+    "name": "Camping World",
+    "size_low": 4834380,
+    "size_high": 5685231,
+    "path": "Interests > Additional interests > Camping World"
+  },
+  {
+    "id": "6003368878735",
+    "name": "Crossover (automobile)",
+    "size_low": 19569710,
+    "size_high": 23013980,
+    "path": "Interests > Additional interests > Crossover (automobile)"
+  },
+  {
+    "id": "6003372601195",
+    "name": "My Family",
+    "size_low": 20750348,
+    "size_high": 24402410,
+    "path": "Interests > Additional interests > My Family"
+  },
+  {
+    "id": "6003375362677",
+    "name": "Cadillac Escalade",
+    "size_low": 3896955,
+    "size_high": 4582820,
+    "path": "Interests > Additional interests > Cadillac Escalade"
+  },
+  {
+    "id": "6003382467537",
+    "name": "Single-family detached home",
+    "size_low": 19555085,
+    "size_high": 22996780,
+    "path": "Interests > Additional interests > Single-family detached home"
+  },
+  {
+    "id": "6003385772131",
+    "name": "Positive Parenting Solutions",
+    "size_low": 1920331,
+    "size_high": 2258310,
+    "path": "Interests > Additional interests > Positive Parenting Solutions"
+  },
+  {
+    "id": "6003398235135",
+    "name": "AutoTrader.com",
+    "size_low": 2765306,
+    "size_high": 3252000,
+    "path": "Interests > Additional interests > AutoTrader.com"
+  },
+  {
+    "id": "6003418045839",
+    "name": "Volkswagen Golf",
+    "size_low": 29892151,
+    "size_high": 35153170,
+    "path": "Interests > Additional interests > Volkswagen Golf"
+  },
+  {
+    "id": "6003430182370",
+    "name": "Hyundai Elantra",
+    "size_low": 12193035,
+    "size_high": 14339010,
+    "path": "Interests > Additional interests > Hyundai Elantra"
+  },
+  {
+    "id": "6003430470457",
+    "name": "BMW Motorrad",
+    "size_low": 35083044,
+    "size_high": 41257660,
+    "path": "Interests > Additional interests > BMW Motorrad"
+  },
+  {
+    "id": "6003450532786",
+    "name": "Rallying",
+    "size_low": 23853375,
+    "size_high": 28051570,
+    "path": "Interests > Additional interests > Rallying"
+  },
+  {
+    "id": "6003452862471",
+    "name": "Music genre",
+    "size_low": 51439064,
+    "size_high": 60492340,
+    "path": "Interests > Additional interests > Music genre"
+  },
+  {
+    "id": "6003462704144",
+    "name": "Hyundai",
+    "size_low": 90555493,
+    "size_high": 106493260,
+    "path": "Interests > Additional interests > Hyundai"
+  },
+  {
+    "id": "6003476182657",
+    "name": "Family",
+    "size_low": 1029906930,
+    "size_high": 1211170550,
+    "path": "Interests > Family"
+  },
+  {
+    "id": "6003481743064",
+    "name": "Toyota",
+    "size_low": 242240076,
+    "size_high": 284874330,
+    "path": "Interests > Additional interests > Toyota"
+  },
+  {
+    "id": "6003498508425",
+    "name": "Ram Trucks",
+    "size_low": 15360705,
+    "size_high": 18064190,
+    "path": "Interests > Additional interests > Ram Trucks"
+  },
+  {
+    "id": "6003510075864",
+    "name": "Golf",
+    "size_low": 264069122,
+    "size_high": 310545288,
+    "path": "Interests > Sports > Golf"
+  },
+  {
+    "id": "6003543391314",
+    "name": "Road Trip (film)",
+    "size_low": 9964702,
+    "size_high": 11718490,
+    "path": "Interests > Additional interests > Road Trip (film)"
+  },
+  {
+    "id": "6003667359704",
+    "name": "Ford Motor Company",
+    "size_low": 127624447,
+    "size_high": 150086350,
+    "path": "Interests > Additional interests > Ford Motor Company"
+  },
+  {
+    "id": "6003710440325",
+    "name": "GMC (automobile)",
+    "size_low": 15035782,
+    "size_high": 17682080,
+    "path": "Interests > Additional interests > GMC (automobile)"
+  },
+  {
+    "id": "6003716067183",
+    "name": "Hybrid electric vehicle",
+    "size_low": 12952440,
+    "size_high": 15232070,
+    "path": "Interests > Additional interests > Hybrid electric vehicle"
+  },
+  {
+    "id": "6003717914546",
+    "name": "Hybrids",
+    "size_low": 63554330,
+    "size_high": 74739893,
+    "path": "Interests > Vehicles > Hybrids"
+  },
+  {
+    "id": "6003737012891",
+    "name": "Parenting (magazine)",
+    "size_low": 67543146,
+    "size_high": 79430740,
+    "path": "Interests > Additional interests > Parenting (magazine)"
+  },
+  {
+    "id": "6003739380153",
+    "name": "Subaru",
+    "size_low": 29659889,
+    "size_high": 34880030,
+    "path": "Interests > Additional interests > Subaru"
+  },
+  {
+    "id": "6003739713691",
+    "name": "Car finance",
+    "size_low": 8039557,
+    "size_high": 9454520,
+    "path": "Interests > Additional interests > Car finance"
+  },
+  {
+    "id": "6003772089753",
+    "name": "Chevrolet Tahoe",
+    "size_low": 6533027,
+    "size_high": 7682840,
+    "path": "Interests > Additional interests > Chevrolet Tahoe"
+  },
+  {
+    "id": "6003854168052",
+    "name": "Used Cars",
+    "size_low": 9592704,
+    "size_high": 11281020,
+    "path": "Interests > Additional interests > Used Cars"
+  },
+  {
+    "id": "6003970928096",
+    "name": "House Hunting",
+    "size_low": 19395676,
+    "size_high": 22809316,
+    "path": "Interests > Additional interests > House Hunting"
+  },
+  {
+    "id": "6004037215009",
+    "name": "Job hunting",
+    "size_low": 33628154,
+    "size_high": 39546710,
+    "path": "Interests > Additional interests > Job hunting"
+  },
+  {
+    "id": "6004048615096",
+    "name": "Luxury vehicle",
+    "size_low": 220628171,
+    "size_high": 259458730,
+    "path": "Interests > Additional interests > Luxury vehicle"
+  },
+  {
+    "id": "6819391960155",
+    "name": "Vehicle parts manufacturing and selling",
+    "size_low": 850340,
+    "size_high": 1000000,
+    "path": "Interests > Additional interests > Vehicle parts manufacturing and selling"
+  },
+  {
+    "id": "6832284024121",
+    "name": "Vehicle Sales Websites",
+    "size_low": 850340,
+    "size_high": 1000000,
+    "path": "Interests > Additional interests > Vehicle Sales Websites"
+  },
+  {
+    "id": "6899294880073",
+    "name": "Motorsport series, events and competitions",
+    "size_low": 850340,
+    "size_high": 1000000,
+    "path": "Interests > Additional interests > Motorsport series, events and competitions"
+  }
+]

@@ -87,6 +87,7 @@ rep("""/* Saving: Auto Cadence's sign-in and database (desk_docs), mirrored to t
 rep_re(r"  try\{const r=await fetch\(`\$\{KS\.url\}/rest/v1/\$\{t\}\?select=id,data`[^\n]*", "  // Auto Cadence is the record: reviews made on the open GitHub copy are not read back in")
 rep("const known=['overview','week','day','analytics','boosts','log'];", "const known=['overview','week','day','builds','analytics','boosts','log'];")
 rep("}\n</script>\n</body>", "}\n</script>\n" + (X / "builds_script.html").read_text(encoding="utf-8") + "</body>")
+rep("const boImg=s=>s;", "const boImg=s=>/^https?:/.test(s)?s:BASE+s;")
 rep("fetch('boosts.json?t='+Date.now(),{cache:'no-store'})", "fetch(BASE+'boosts.json?t='+Date.now(),{cache:'no-store'})")   # Budget & Boosts (2026-12-29)
 (root / "cadence.html").write_text(s, encoding="utf-8")
 print("cadence.html written", len(s))

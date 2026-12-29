@@ -295,6 +295,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <div id="boPlan"></div></div>
  <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Ledger and receipts, <span id="boCycle"></span></h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">One line per boost for this billing cycle: what has actually been spent so far, plus what the plan would spend. Each line has a receipt to print for accounting.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Date</th><th>Boost</th><th>Budget</th><th>Account</th><th class="n">Amount</th><th></th></tr></thead><tbody id="boLedger"></tbody></table></div></div>
+ <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">How the plan is built</h3>
+  <div class="grid2" style="gap:12px 24px">
+   <ul class="bolist">
+    <li><b>Boost or Ads Manager.</b> A boost is a real ad with most settings hidden. The plan writes everything Ads Manager needs, so a post can run there as an "existing post" ad and keep its likes and comments.</li>
+    <li><b>Picking interests.</b> For each post the system takes the cars in it and builds three groups: what the car is (make, model, body), what it's used for (towing and hunting for trucks, off-roading for 4x4s, parenting for 3-rows) and who shops for it (car shopping sites). Every interest is checked against Meta's own list, with its size; ones Meta doesn't have are dropped.</li>
+    <li><b>Interests are suggestions now.</b> Meta has been merging and removing detailed-targeting options and now lets its system reach past them, so the area, the post itself and the tracking signal matter more than a long interest list. Interests add up (anyone with any one of them), they don't narrow.</li>
+    <li><b>Audience size.</b> Each audience is checked with Meta's estimate inside the 50-mile and 25-mile circles. Very broad interests (Camping, Parenting) make an audience almost as big as the whole area.</li>
+   </ul>
+   <ul class="bolist">
+    <li><b>Payment and lease posts.</b> Car financing has to run in Meta's Financial products and services category: no age or interest targeting, at least a 15-mile radius. Price-only posts keep full targeting.</li>
+    <li><b>Lead forms.</b> Group posts use the "Higher intent" form, which adds a review step and cuts accidental sign-ups. Later, sending "appointment" and "sold" back from the CRM lets Meta look for people who actually buy.</li>
+    <li><b>Tracking.</b> Every boost link carries UTM tags with the post code and ad id, so website visits can be tied to a boost. Next: Meta Pixel and Conversions API on kalidykia.com, then a vehicle catalog from the website feed for automatic inventory ads.</li>
+    <li><b>Judging results.</b> Give a boost 5 to 7 days before changing it. Typical car-dealer lead ads cost about $25 to $50 a lead; a much cheaper lead (like the Forester ad's $1.39) usually means the wrong people, so check where the leads are.</li>
+   </ul>
+  </div></div>
  <div class="grid2" style="margin-top:16px">
   <div class="panel"><h3 style="margin-top:0">Targeting rules</h3><ul class="bolist" id="boRules"></ul></div>
   <div class="panel"><h3 style="margin-top:0">To set up before it spends</h3><ul class="bolist" id="boTodo"></ul></div>
@@ -325,6 +340,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .botags{display:flex;flex-wrap:wrap;gap:4px}.botags span{background:var(--sunk);border-radius:999px;padding:2px 8px;font-size:12px}
 .bolist{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:6px}
 .bomini{font-size:12px;color:var(--muted)}
+.bothumb{width:64px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;background:var(--sunk);cursor:pointer}
+.bocard>summary{grid-template-columns:64px minmax(0,1fr) auto}
+.bolv{display:flex;gap:10px;align-items:flex-start}.bolv .bothumb{width:52px;height:65px}
+.bogauge{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden;margin:6px 0 4px}.bogauge i{display:block;height:100%;background:var(--accent)}
+.bocode{font:12px/1.45 var(--mono);background:var(--sunk);border-radius:6px;padding:6px 8px;word-break:break-all;margin-top:4px}
+.botags span b{font-weight:500;color:var(--muted);margin-left:4px}
 </style>
 
 <style>
@@ -675,7 +696,7 @@ function renderAnalytics(){renderLog();renderRank();renderWW();
 function loadAnalytics(){fetch(AN_URL,{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AN=j[0]?.data||null;anErr=!AN;render()}).catch(()=>{anErr=true;render()})}
 loadAnalytics();setInterval(loadAnalytics,15*60*1000);
 /* Budget & Boosts (simulation) 2026-12-29: reads boosts.json made by tools/make_boosts.py; spends nothing */
-let BO=null,boKind='all';
+let BO=null,boKind='all';const boImg=s=>s;
 const usd=(n,d=0)=>n==null?'–':'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
 const boDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'–';
 function loadBoosts(){fetch('boosts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{BO=j;if(location.hash==='#boosts')renderBoosts()}).catch(()=>{})}
@@ -690,12 +711,12 @@ function renderBoosts(){
  $('boKpis').innerHTML=k('Used',P.used)+k('New',P.new)+`<div class="kpi"><span class="lab">Ads running now</span><span class="val">${BO.live.length}</span><span class="ctx">${usd(live,2)} spent · ${BO.alerts.length} need attention</span><span class="ctx">Plus about 10 vendor ads not visible yet</span></div>`;
  $('boAlertP').hidden=!BO.alerts.length;
  $('boAlerts').innerHTML=BO.alerts.map(a=>`<div class="boal${a.action==='Edit prices'?' edit':''}"><b>${esc(a.action)}: ${esc(a.ad)}${a.who&&a.who!=='unknown'?` <span class="bomini">(made by ${esc(a.who)})</span>`:''}</b><ul>${a.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
- $('boLive').innerHTML=BO.live.map(a=>`<tr><td><b>${esc(a.title)}</b><div class="bomini">${esc(a.platform)} · since ${boDate(a.start)}${a.end?' · ends '+boDate(a.end):''}</div><div class="bomini">${esc(a.account)}</div></td><td>${esc(a.created_by)}</td><td>${esc(a.goal)}</td><td class="n">${usd(a.daily_budget,2)}</td><td class="n">${usd(a.spend,2)}</td><td class="n">${nf(a.views)}</td><td class="n">${nf(a.results)} <span class="bomini">${esc(a.result_label)}</span></td><td class="n">${a.cpr!=null?usd(a.cpr,2):'–'}</td><td>${a.action==='OK'?'<span class="chip s-approved">OK</span>':`<span class="chip ${a.action==='Edit prices'?'s-revisions':'s-denied'}">${esc(a.action)}</span>`}</td></tr>`).join('');
+ $('boLive').innerHTML=BO.live.map(a=>`<tr><td><div class="bolv">${a.thumb?`<img class="bothumb" src="${esc(boImg(a.thumb))}" alt="" data-open="${esc(a.post_id||'')}" title="Open the post">`:''}<div><b>${esc(a.title)}</b><div class="bomini">${esc(a.platform)} · since ${boDate(a.start)}${a.end?' · ends '+boDate(a.end):''}</div><div class="bomini">${esc(a.account)}${a.post_code?' · '+esc(a.post_code):''}</div></div></div></td><td>${esc(a.created_by)}</td><td>${esc(a.goal)}</td><td class="n">${usd(a.daily_budget,2)}</td><td class="n">${usd(a.spend,2)}</td><td class="n">${nf(a.views)}</td><td class="n">${nf(a.results)} <span class="bomini">${esc(a.result_label)}</span></td><td class="n">${a.cpr!=null?usd(a.cpr,2):'–'}</td><td>${a.action==='OK'?'<span class="chip s-approved">OK</span>':`<span class="chip ${a.action==='Edit prices'?'s-revisions':'s-denied'}">${esc(a.action)}</span>`}</td></tr>`).join('');
  $('boOther').textContent=(BO.other_active_ads||'')+` Read ${new Date(BO.live_read_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`;
  document.querySelectorAll('#boKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===boKind)));
  const rows=BO.plan.filter(p=>boKind==='all'||p.kind===boKind).sort((a,b)=>{const m=s=>{const x=/(\d+):(\d+)\s*(AM|PM)/i.exec(s||'');return x?(+x[1]%12+(x[3].toUpperCase()==='PM'?12:0))*60+ +x[2]:0};return a.date.localeCompare(b.date)||m(a.time)-m(b.time)});
  $('boPlan').innerHTML=rows.map(p=>{const g=p.goal,a=p.audience,lf=g.lead_form;
-  return `<details class="bocard${p.boost?'':' skip'}"><summary><div><div class="bt">${esc(p.title)} <span class="chip ${p.kind==='new'?'s-approved':'s-pending'}">${p.kind==='new'?'New':'Used'}</span> ${p.single?'<span class="chip s-pending">Single car</span>':'<span class="chip s-pending">'+p.vehicles.length+' cars</span>'}${a.special_ad_category!=='None'?' <span class="chip s-revisions">Financial category</span>':''}</div>
+  return `<details class="bocard${p.boost?'':' skip'}"><summary>${p.thumb?`<img class="bothumb" src="${esc(boImg(p.thumb))}" alt="" loading="lazy" data-open="${esc(p.post_id)}" title="Open the post">`:'<span></span>'}<div><div class="bt">${esc(p.title)} <span class="chip ${p.kind==='new'?'s-approved':'s-pending'}">${p.kind==='new'?'New':'Used'}</span> ${p.single?'<span class="chip s-pending">Single car</span>':'<span class="chip s-pending">'+p.vehicles.length+' cars</span>'}${a.special_ad_category!=='None'?' <span class="chip s-revisions">Financial category</span>':''}</div>
    <div class="bm">${esc(p.code||'')} · posts ${boDate(p.date)} ${esc(p.time||'')} · ${esc(g.objective)}: ${esc(g.optimize)} · ${esc(a.name)}</div>${p.why?`<div class="why">${esc(p.why)}</div>`:''}</div>
    <div class="bamt">${p.boost?usd(p.total)+`<div class="bomini">${usd(p.daily)}/day × ${p.days} days</div>`:'<span class="bomini">Not boosted</span>'}</div></summary>
   <div class="bbody">
@@ -703,9 +724,11 @@ function renderBoosts(){
    <div><h4>Where</h4>${a.geo.map(x=>`${esc(x.name)}: ${x.radius_mi} mi`).join('<br>')}<br><span class="bomini">${esc(a.location_types)}. Never the whole US.</span></div>
    <div><h4>Who</h4>Ages ${esc(a.ages)}<br><span class="bomini">${esc(a.income)}</span>${a.special_ad_category!=='None'?`<br><span class="bomini">Special ad category: ${esc(a.special_ad_category)}</span>`:''}</div>
    <div><h4>Audience name</h4>${esc(a.name)}<br><span class="bomini">${esc(a.note)}</span></div>
-   ${a.interests&&a.interests.length?`<div style="grid-column:1/-1"><h4>Detailed targeting (interests)</h4><div class="botags">${a.interests.map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>`:''}
+   ${a.interests&&a.interests.length?`<div style="grid-column:1/-1"><h4>Detailed targeting (Meta's own interests, US size)</h4><div class="botags">${a.interests.map(i=>`<span title="Meta id ${esc(i.id)}">${esc(i.name)}<b>${i.us_size?(i.us_size>=1e6?(i.us_size/1e6).toFixed(i.us_size>=1e7?0:1)+'M':Math.round(i.us_size/1e3)+'K'):''}</b></span>`).join('')}</div><span class="bomini">Anyone with any one of these interests (they add up, not narrow down).</span></div>`:''}
+   ${a.estimate?`<div style="grid-column:1/-1"><h4>Estimated audience in the area</h4><b>${nf(a.estimate.lower)}–${nf(a.estimate.upper)} people a month</b>${a.estimate.share_pct!=null?` · ${a.estimate.share_pct}% of the area`:''}<div class="bogauge"><i style="width:${Math.min(100,a.estimate.share_pct||0)}%"></i></div><span class="bomini">${esc(a.estimate.note)}. Meta estimate, read-only.</span></div>`:''}
    ${lf?`<div style="grid-column:1/-1"><h4>Lead form</h4><b>${esc(lf.headline)}</b><br>${esc(lf.description)}<br><span class="bomini">Asks: ${lf.questions.map(esc).join(' · ')}</span><br><span class="bomini">Thank-you: ${esc(lf.thank_you)}</span><br><span class="bomini" style="color:var(--warn)">${esc(lf.leads_to)}</span></div>`:''}
    <div style="grid-column:1/-1"><h4>Cars and links</h4>${p.urls.map(u=>`${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.label)}</a>`:esc(u.label)} <span class="bomini">${esc(u.stock)} · ${usd(u.price)}</span>`).join('<br>')}<br><span class="bomini">${esc(p.copy_note)}</span></div>
+   <div style="grid-column:1/-1"><h4>Tracking</h4>${g.tracked_url?`Link for the ad (tagged so the website shows visits from this boost):<div class="bocode">${esc(g.tracked_url)}</div>`:`URL parameters for the boost:<div class="bocode">${esc(g.url_parameters)}</div>`}${g.form_type?`<span class="bomini">Lead form type: ${esc(g.form_type)}</span>`:''}</div>
    <div><h4>Placements</h4>${esc(p.placements)}</div>
    <div style="grid-column:span 2"><h4>Stops when</h4><ul class="bolist">${p.stop_rules.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
   </div></details>`}).join('')||'<p class="muted">Nothing to boost in the next 7 days.</p>';
@@ -715,6 +738,7 @@ function renderBoosts(){
  $('boRules').innerHTML=[`Area: ${C.geo.map(g=>`${g.name} ${g.radius_mi} mi (${g.why})`).join('; ')}. Not: ${C.geo_excluded}`,`Ages ${C.age.default[0]}+ (${C.age.budget_cars[0]}+ for cars under $20K, ${C.age.luxury[0]}+ for luxury)`,C.income,C.placements,`Each boost: ${usd(C.per_boost.min_daily)}–${usd(C.per_boost.max_daily)} a day for ${C.per_boost.days} days; single cars weighted ahead of group posts, price posts ahead of payment posts`,'Posts that show a monthly payment or lease must run as Meta\'s Financial products and services category, which removes age and interest targeting. Price-only posts keep full targeting.','Billing: run every boost from one ad account on one card so charges come as Meta\'s billing-threshold charges, not one charge per post; the receipts here split them back out per boost.'].map(x=>`<li>${esc(x)}</li>`).join('');
  $('boTodo').innerHTML=BO.todo.map(t=>`<li>${esc(t.item)} <span class="bomini">(${esc(t.who)})</span></li>`).join('');
 }
+document.getElementById('v-boosts').addEventListener('click',e=>{const im=e.target.closest('[data-open]');if(!im||!im.dataset.open)return;e.preventDefault();e.stopPropagation();if(data.posts.find(x=>x.id===im.dataset.open))openPost(im.dataset.open)},true);
 $('boKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;boKind=b.dataset.k;renderBoosts()});
 $('boLedger').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const l=BO.ledger[+b.dataset.rc],w=window.open('','_blank');if(!w)return;
  w.document.write(`<!doctype html><meta charset="utf-8"><title>Receipt ${esc(l.ref)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;color:#13202B}h1{font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:7px 0;border-bottom:1px solid #ddd;vertical-align:top}td:first-child{color:#555;width:38%}.amt{font-size:28px;font-weight:700}.sim{background:#F7EBD3;padding:8px 12px;border-radius:6px}@media print{button{display:none}}</style>
