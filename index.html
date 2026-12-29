@@ -811,7 +811,7 @@ $('compose').addEventListener('submit',async e=>{e.preventDefault();const t=$('c
  if(await addComment({post:open.id,kind,text:t,resolved:false}))$('cmtText').value='';});
 
 /* load */
-Promise.all([fetch('posts.json',{cache:'no-store'}).then(r=>r.json()),fetch('log.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,l])=>{data=d;log=l;view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'});
+Promise.all([fetch('posts.json',{cache:'no-store'}).then(r=>r.json()),fetch('log.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,l])=>{data=d;log=l;const ph=location.hash.match(/^#post-(.+)$/);if(ph){const pp=data.posts.find(x=>x.id===decodeURIComponent(ph[1]));history.replaceState(null,'',pp?'#day-'+pp.id.slice(0,10):'#overview');view();if(pp)openPost(pp.id)}else view()}).catch(()=>{$('ovSub').textContent='The week could not be loaded. Reload the page to try again.'});
 view();
 (async()=>{
  
