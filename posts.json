@@ -3210,13 +3210,13 @@
    "code": "KK-261229-T1-01",
    "detail": "BG03 Graphite · owners_sides banner · 6 vehicles, prices",
    "slides": [
-    "img/d1229-1v3-1.jpg",
-    "img/d1229-1v3-2.jpg",
-    "img/d1229-1v3-3.jpg",
-    "img/d1229-1v3-4.jpg",
-    "img/d1229-1v3-5.jpg",
-    "img/d1229-1v3-6.jpg",
-    "img/d1229-1v3-7.jpg"
+    "img/d12291v4-1.jpg",
+    "img/d12291v4-2.jpg",
+    "img/d12291v4-3.jpg",
+    "img/d12291v4-4.jpg",
+    "img/d12291v4-5.jpg",
+    "img/d12291v4-6.jpg",
+    "img/d12291v4-7.jpg"
    ],
    "caption": {
     "ig": "Six 4X4 trucks ready for work, play and everything in between. 🛻 All on our lot in Edmond:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $25,500\n• 2021 Ram 1500 Limited 4X4 – $36,000\n• 2023 Ford F-150 XLT 4X4 – $38,750\n• 2023 Ram 1500 Rebel 4X4 – $44,750\n• 2026 GMC Canyon Denali 4X4 – $47,750\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #trucks #usedtrucks",
@@ -3288,6 +3288,43 @@
       "dl/KK-261229-T1-01_Trucks_v3/06.jpg",
       "dl/KK-261229-T1-01_Trucks_v3/07.jpg",
       "dl/KK-261229-T1-01_Trucks_v3/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG03 Graphite",
+      "price_mode": "price",
+      "motif": "trucks",
+      "banner": "owners_sides",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 4,
+     "folder": "KK-261229-T1-01_Trucks_v4",
+     "slides": [
+      "img/d12291v4-1.jpg",
+      "img/d12291v4-2.jpg",
+      "img/d12291v4-3.jpg",
+      "img/d12291v4-4.jpg",
+      "img/d12291v4-5.jpg",
+      "img/d12291v4-6.jpg",
+      "img/d12291v4-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Six 4X4 trucks ready for work, play and everything in between. 🛻 All on our lot in Edmond:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $25,500\n• 2021 Ram 1500 Limited 4X4 – $36,000\n• 2023 Ford F-150 XLT 4X4 – $38,750\n• 2023 Ram 1500 Rebel 4X4 – $44,750\n• 2026 GMC Canyon Denali 4X4 – $47,750\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #trucks #usedtrucks",
+      "fb": "Six 4X4 trucks on our lot in Edmond, ready for work or the weekend:\n\n• 2021 GMC Canyon Elevation Standard 4X4 – $25,500 (Stock #PC2736)\n• 2021 Ram 1500 Limited 4X4 – $36,000 (Stock #PC2801A)\n• 2023 Ford F-150 XLT 4X4 – $38,750 (Stock #PC2790)\n• 2023 Ram 1500 Rebel 4X4 – $44,750 (Stock #PC2846)\n• 2026 GMC Canyon Denali 4X4 – $47,750 (Stock #K11797A)\n• 2024 Chevrolet Silverado 1500 ZR2 4X4 – $48,750 (Stock #PC2531A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer",
+     "at": "2026-12-29T09:34:23-06:00",
+     "files": [
+      "dl/KK-261229-T1-01_Trucks_v4/01.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/02.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/03.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/04.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/05.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/06.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/07.jpg",
+      "dl/KK-261229-T1-01_Trucks_v4/caption.txt"
      ],
      "attrs": {
       "background": "BG03 Graphite",
@@ -3388,9 +3425,9 @@
    "code": "KK-261229-T4-03",
    "detail": "RV04 Charcoal Gold · Bigfoot: bigfoot_thumbs_up",
    "slides": [
-    "img/d1229-3-1.jpg",
-    "img/d1229-3-2.jpg",
-    "img/d1229-3-3.jpg"
+    "img/d12293v2-1.jpg",
+    "img/d12293v2-2.jpg",
+    "img/d12293v2-3.jpg"
    ],
    "caption": {
     "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
@@ -3417,6 +3454,35 @@
       "dl/KK-261229-T4-03_5-Star-Reviews/02.jpg",
       "dl/KK-261229-T4-03_5-Star-Reviews/03.jpg",
       "dl/KK-261229-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV04 Charcoal Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261229-T4-03_5-Star-Reviews_v2",
+     "slides": [
+      "img/d12293v2-1.jpg",
+      "img/d12293v2-2.jpg",
+      "img/d12293v2-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Whitney C., Denise S. and Tammy K. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer",
+     "at": "2026-12-29T09:33:53-06:00",
+     "files": [
+      "dl/KK-261229-T4-03_5-Star-Reviews_v2/01.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews_v2/02.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews_v2/03.jpg",
+      "dl/KK-261229-T4-03_5-Star-Reviews_v2/caption.txt"
      ],
      "attrs": {
       "background": "RV04 Charcoal Gold",
@@ -3532,17 +3598,17 @@
    "code": "KK-261230-T1-01",
    "detail": "BG07 Electric Blue · bigfoot banner · 6 vehicles, prices",
    "slides": [
-    "img/d1230-1-1.jpg",
-    "img/d1230-1-2.jpg",
-    "img/d1230-1-3.jpg",
-    "img/d1230-1-4.jpg",
-    "img/d1230-1-5.jpg",
-    "img/d1230-1-6.jpg",
-    "img/d1230-1-7.jpg"
+    "img/d12301v2-1.jpg",
+    "img/d12301v2-2.jpg",
+    "img/d12301v2-3.jpg",
+    "img/d12301v2-4.jpg",
+    "img/d12301v2-5.jpg",
+    "img/d12301v2-6.jpg",
+    "img/d12301v2-7.jpg"
    ],
    "caption": {
-    "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,500\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
-    "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,500 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,500 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+    "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,000\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+    "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,000 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -3573,6 +3639,43 @@
       "dl/KK-261230-T1-01_Certified-Pre-Owned/06.jpg",
       "dl/KK-261230-T1-01_Certified-Pre-Owned/07.jpg",
       "dl/KK-261230-T1-01_Certified-Pre-Owned/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG07 Electric Blue",
+      "price_mode": "price",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261230-T1-01_Certified-Pre-Owned_v2",
+     "slides": [
+      "img/d12301v2-1.jpg",
+      "img/d12301v2-2.jpg",
+      "img/d12301v2-3.jpg",
+      "img/d12301v2-4.jpg",
+      "img/d12301v2-5.jpg",
+      "img/d12301v2-6.jpg",
+      "img/d12301v2-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,000\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+      "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,000 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer; prices updated: 2026 Kia Sportage (PC2834) $30,500 → $30,000; 2023 Kia Sorento (PC2837) $31,500 → $31,000",
+     "at": "2026-12-29T09:34:30-06:00",
+     "files": [
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/01.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/02.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/03.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/04.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/05.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/06.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/07.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v2/caption.txt"
      ],
      "attrs": {
       "background": "BG07 Electric Blue",
@@ -3673,7 +3776,7 @@
    "code": "KK-261230-T3-03",
    "detail": "BG18 Royal Stripes",
    "slides": [
-    "img/d1230-3-1.jpg"
+    "img/d12303v2-1.jpg"
    ],
    "caption": {
     "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
@@ -3704,6 +3807,31 @@
       "banner": null,
       "vehicles": null
      }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261230-T3-03_Customer-Deliveries_v2",
+     "slides": [
+      "img/d12303v2-1.jpg"
+     ],
+     "slides_n": 1,
+     "caption": {
+      "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
+      "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer (same photos, colors and caption)",
+     "at": "2026-12-29T09:36:34-06:00",
+     "files": [
+      "dl/KK-261230-T3-03_Customer-Deliveries_v2/01.jpg",
+      "dl/KK-261230-T3-03_Customer-Deliveries_v2/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG18 Royal Stripes",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
     }
    ]
   },
@@ -3724,17 +3852,17 @@
    "code": "KK-261230-T1-04",
    "detail": "BG22 Mint · bigfoot banner · 6 vehicles, monthly payments",
    "slides": [
-    "img/d1230-4-1.jpg",
-    "img/d1230-4-2.jpg",
-    "img/d1230-4-3.jpg",
-    "img/d1230-4-4.jpg",
-    "img/d1230-4-5.jpg",
-    "img/d1230-4-6.jpg",
-    "img/d1230-4-7.jpg"
+    "img/d12304v2-1.jpg",
+    "img/d12304v2-2.jpg",
+    "img/d12304v2-3.jpg",
+    "img/d12304v2-4.jpg",
+    "img/d12304v2-5.jpg",
+    "img/d12304v2-6.jpg",
+    "img/d12304v2-7.jpg"
    ],
    "caption": {
-    "ig": "Keep your payment under $300 a month. 💰 Six picks on our lot in Edmond:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo\n• 2023 Nissan Kicks SR – $252/mo\n• 2024 Chevrolet Trax ACTIV – $260/mo\n• 2022 Chevrolet Equinox RS – $263/mo\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo\n• 2025 Hyundai Elantra SEL Sport – $285/mo\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #budgetfriendly",
-    "fb": "Six vehicles on our lot in Edmond with estimated payments under $300 a month:\n\n• 2022 Jeep Compass Limited 4X4 – $249/mo (Stock #PC2547)\n• 2023 Nissan Kicks SR – $252/mo (Stock #PC2752)\n• 2024 Chevrolet Trax ACTIV – $260/mo (Stock #PC2501A)\n• 2022 Chevrolet Equinox RS – $263/mo (Stock #PC2560A)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $263/mo (Stock #PC2706)\n• 2025 Hyundai Elantra SEL Sport – $285/mo (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+    "ig": "Keep your payment under $300 a month. 💰 Six picks on our lot in Edmond:\n\n• 2022 Jeep Compass Limited 4X4 – $241/mo\n• 2023 Nissan Kicks SR – $241/mo\n• 2024 Chevrolet Trax ACTIV – $245/mo\n• 2022 Chevrolet Equinox RS – $263/mo\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo\n• 2025 Hyundai Elantra SEL Sport – $282/mo\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #budgetfriendly",
+    "fb": "Six vehicles on our lot in Edmond with estimated payments under $300 a month:\n\n• 2022 Jeep Compass Limited 4X4 – $241/mo (Stock #PC2547)\n• 2023 Nissan Kicks SR – $241/mo (Stock #PC2752)\n• 2024 Chevrolet Trax ACTIV – $245/mo (Stock #PC2501A)\n• 2022 Chevrolet Equinox RS – $263/mo (Stock #PC2560A)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo (Stock #PC2706)\n• 2025 Hyundai Elantra SEL Sport – $282/mo (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -3773,6 +3901,43 @@
       "banner": "bigfoot",
       "vehicles": 6
      }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261230-T1-04_Under-300-a-Month_v2",
+     "slides": [
+      "img/d12304v2-1.jpg",
+      "img/d12304v2-2.jpg",
+      "img/d12304v2-3.jpg",
+      "img/d12304v2-4.jpg",
+      "img/d12304v2-5.jpg",
+      "img/d12304v2-6.jpg",
+      "img/d12304v2-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Keep your payment under $300 a month. 💰 Six picks on our lot in Edmond:\n\n• 2022 Jeep Compass Limited 4X4 – $241/mo\n• 2023 Nissan Kicks SR – $241/mo\n• 2024 Chevrolet Trax ACTIV – $245/mo\n• 2022 Chevrolet Equinox RS – $263/mo\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo\n• 2025 Hyundai Elantra SEL Sport – $282/mo\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #usedcars #budgetfriendly",
+      "fb": "Six vehicles on our lot in Edmond with estimated payments under $300 a month:\n\n• 2022 Jeep Compass Limited 4X4 – $241/mo (Stock #PC2547)\n• 2023 Nissan Kicks SR – $241/mo (Stock #PC2752)\n• 2024 Chevrolet Trax ACTIV – $245/mo (Stock #PC2501A)\n• 2022 Chevrolet Equinox RS – $263/mo (Stock #PC2560A)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo (Stock #PC2706)\n• 2025 Hyundai Elantra SEL Sport – $282/mo (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer; prices updated: 2022 Jeep Compass (PC2547) $19,000 → $18,500; 2023 Nissan Kicks (PC2752) $19,250 → $18,500; 2024 Chevrolet Trax (PC2501A) $19,750 → $18,750; 2021 Jeep Grand Cherokee (PC2706) $20,000 → $19,000; 2025 Hyundai Elantra (KRL10557A) $21,500 → $21,250",
+     "at": "2026-12-29T09:34:36-06:00",
+     "files": [
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/01.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/02.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/03.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/04.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/05.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/06.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/07.jpg",
+      "dl/KK-261230-T1-04_Under-300-a-Month_v2/caption.txt"
+     ],
+     "attrs": {
+      "background": "BG22 Mint",
+      "price_mode": "monthly",
+      "motif": "savings",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
     }
    ]
   },
@@ -3793,9 +3958,9 @@
    "code": "KK-261230-T4-05",
    "detail": "RV06 Midnight Gold · Bigfoot: bigfoot_number_1",
    "slides": [
-    "img/d1230-5-1.jpg",
-    "img/d1230-5-2.jpg",
-    "img/d1230-5-3.jpg"
+    "img/d12305v2-1.jpg",
+    "img/d12305v2-2.jpg",
+    "img/d12305v2-3.jpg"
    ],
    "caption": {
     "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
@@ -3830,6 +3995,35 @@
       "banner": null,
       "vehicles": null
      }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261230-T4-05_5-Star-Reviews_v2",
+     "slides": [
+      "img/d12305v2-1.jpg",
+      "img/d12305v2-2.jpg",
+      "img/d12305v2-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for the kind words.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer",
+     "at": "2026-12-29T09:34:02-06:00",
+     "files": [
+      "dl/KK-261230-T4-05_5-Star-Reviews_v2/01.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews_v2/02.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews_v2/03.jpg",
+      "dl/KK-261230-T4-05_5-Star-Reviews_v2/caption.txt"
+     ],
+     "attrs": {
+      "background": "RV06 Midnight Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": null
+     }
     }
    ]
   },
@@ -3850,17 +4044,17 @@
    "code": "KK-261231-T1-01",
    "detail": "NY01 Sparkler Bokeh · owners_heads banner · 6 vehicles, monthly payments · New Year's theme",
    "slides": [
-    "img/d1231-1-1.jpg",
-    "img/d1231-1-2.jpg",
-    "img/d1231-1-3.jpg",
-    "img/d1231-1-4.jpg",
-    "img/d1231-1-5.jpg",
-    "img/d1231-1-6.jpg",
-    "img/d1231-1-7.jpg"
+    "img/d12311v2-1.jpg",
+    "img/d12311v2-2.jpg",
+    "img/d12311v2-3.jpg",
+    "img/d12311v2-4.jpg",
+    "img/d12311v2-5.jpg",
+    "img/d12311v2-6.jpg",
+    "img/d12311v2-7.jpg"
    ],
    "caption": {
-    "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo\n• 2026 Kia Sportage EX – $402/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $497/mo\n• 2026 Toyota Camry XSE – $526/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
-    "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $402/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $347/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $497/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $526/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+    "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo\n• 2026 Kia Sportage EX – $387/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $497/mo\n• 2026 Toyota Camry XSE – $526/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
+    "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $387/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $497/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $526/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -3891,6 +4085,43 @@
       "dl/KK-261231-T1-01_New-Year-New-Ride/06.jpg",
       "dl/KK-261231-T1-01_New-Year-New-Ride/07.jpg",
       "dl/KK-261231-T1-01_New-Year-New-Ride/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY01 Sparkler Bokeh",
+      "price_mode": "monthly",
+      "motif": "newyear",
+      "banner": "owners_heads",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261231-T1-01_New-Year-New-Ride_v2",
+     "slides": [
+      "img/d12311v2-1.jpg",
+      "img/d12311v2-2.jpg",
+      "img/d12311v2-3.jpg",
+      "img/d12311v2-4.jpg",
+      "img/d12311v2-5.jpg",
+      "img/d12311v2-6.jpg",
+      "img/d12311v2-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo\n• 2026 Kia Sportage EX – $387/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $497/mo\n• 2026 Toyota Camry XSE – $526/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
+      "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $322/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $387/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $497/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $526/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer; prices updated: 2026 Kia Sportage (RL1175) $29,500 → $28,500; 2025 Ford Bronco Sport (PC2811A) $25,750 → $25,250",
+     "at": "2026-12-29T09:34:46-06:00",
+     "files": [
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/01.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/02.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/03.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/04.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/05.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/06.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/07.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v2/caption.txt"
      ],
      "attrs": {
       "background": "NY01 Sparkler Bokeh",
@@ -3988,9 +4219,9 @@
    "code": "KK-261231-T4-03",
    "detail": "NY03 Midnight Glitter · Bigfoot: bigfoot_newyear_top_hat · New Year's theme",
    "slides": [
-    "img/d1231-3-1.jpg",
-    "img/d1231-3-2.jpg",
-    "img/d1231-3-3.jpg"
+    "img/d12313v2-1.jpg",
+    "img/d12313v2-2.jpg",
+    "img/d12313v2-3.jpg"
    ],
    "caption": {
     "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #HappyNewYear",
@@ -4017,6 +4248,35 @@
       "dl/KK-261231-T4-03_5-Star-Reviews/02.jpg",
       "dl/KK-261231-T4-03_5-Star-Reviews/03.jpg",
       "dl/KK-261231-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "attrs": {
+      "background": "NY03 Midnight Glitter",
+      "price_mode": null,
+      "motif": "newyear",
+      "banner": null,
+      "vehicles": null
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261231-T4-03_5-Star-Reviews_v2",
+     "slides": [
+      "img/d12313v2-1.jpg",
+      "img/d12313v2-2.jpg",
+      "img/d12313v2-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #HappyNewYear",
+      "fb": "Nothing beats hearing it straight from our customers. ⭐⭐⭐⭐⭐\n\nThank you Stacy L., Rebecca M. and Wildcountry72 for the kind words and for a great 2026. Happy New Year from all of us at Kalidy Kia! 🥂.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "note": "Remade for new banner rule: \"#1 Kia dealer in Oklahoma\" line + disclaimer",
+     "at": "2026-12-29T09:34:05-06:00",
+     "files": [
+      "dl/KK-261231-T4-03_5-Star-Reviews_v2/01.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews_v2/02.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews_v2/03.jpg",
+      "dl/KK-261231-T4-03_5-Star-Reviews_v2/caption.txt"
      ],
      "attrs": {
       "background": "NY03 Midnight Glitter",
