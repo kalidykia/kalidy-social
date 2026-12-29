@@ -346,6 +346,10 @@ def build(today, inv_doc):
             "alerts": alerts, "live": live_rows, "other_active_ads": live.get("other_active_ads"), "live_read_at": live["read_at"],
             "plan": plan_rows, "ledger": ledger,
             "todo": [
+                {"item": "Confirm with management: pause a GROUP boost when 2+ of its cars sell (current setting), or at 1, or never (just flag)?", "who": "Kaden + GM"},
+                {"item": "Confirm with management: should a price change pause a boost (price up only / any change) or only be flagged (current setting)?", "who": "Kaden + GM"},
+                {"item": "Make a Meta System User key (ads_read + ads_management, Kalidy Kia ad account) and run install_stopper.ps1 on vid1.", "who": "Kaden"},
+                {"item": "After a few days of dry runs look right: set Configuration/boost_stopper.json mode to \"live\".", "who": "Kaden"},
                 {"item": "Get access to the ad account Corey's boosts run from (Business Suite > Ads shows 'Created by Corey Suter' but not the account).", "who": "Corey / Kaden"},
                 {"item": "Ask Allan (DriveAuto) which ad account runs the 'Why shop anywhere else?', K4 and Lincoln ads, and to share it read-only.", "who": "Kaden"},
                 {"item": "Find where lead form leads go (Meta Leads Center) and pick the destination (CRM / DriveAuto / email).", "who": "Kaden"},

@@ -317,6 +317,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <div class="kpis" id="boKpis"></div>
  <div class="panel" style="margin-top:16px" id="boAlertP"><h3 style="margin-top:0">Stop or fix these ads</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Ads running now, checked against this afternoon's website inventory. Stopping or editing them is done in Ads Manager or Business Suite (the system can only read).</p><div id="boAlerts"></div></div>
  <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Running now</h3><div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Made by</th><th>Goal</th><th class="n">$/day</th><th class="n">Spent</th><th class="n">Views</th><th class="n">Results</th><th class="n">Cost / result</th><th>Check</th></tr></thead><tbody id="boLive"></tbody></table></div><p class="muted" id="boOther" style="font-size:12.5px;margin:8px 0 0"></p></div>
+ <div class="panel" style="margin-top:16px" id="stopP"><div class="rkhead"><h3 style="margin:0">Auto-stopper</h3><span class="chip s-revisions" id="stopMode">Not set up yet</span></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Every 10 minutes (7 AM to 10 PM, every day) vid1 checks the website and pauses any boosted ad whose car sold. It only pauses: it never edits, restarts, deletes or spends. Single-car ad: paused when the car sells. Group ad: paused when 2 or more of its cars sell. Price changes: flagged only. Group and price rules are waiting on management before it's switched on.</p>
+  <p id="stopSum" style="margin:0 0 8px"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Cars</th><th>Action</th></tr></thead><tbody id="stopRows"></tbody></table></div></div>
  <div class="panel" style="margin-top:16px"><div class="rkhead"><h3 style="margin:0">Boost plan, next 7 days</h3><div class="seg" id="boKind" role="group" aria-label="Budget"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="used" aria-pressed="false">Used</button><button type="button" data-k="new" aria-pressed="false">New</button></div></div>
   <p class="muted" style="font-size:12.5px;margin:6px 0 10px">One boost per post. Single cars send people to the car's listing; group posts use a lead form. Budgets follow a steady pace of each monthly budget; single-car posts get a bit more. Click a row for the full setup.</p>
   <div id="boPlan"></div></div>
@@ -739,7 +743,16 @@ const usd=(n,d=0)=>n==null?'–':'$'+Number(n).toLocaleString(undefined,{minimum
 const boDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'–';
 function loadBoosts(){fetch(BASE+'boosts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{BO=j;if(location.hash==='#boosts')renderBoosts()}).catch(()=>{})}
 loadBoosts();setInterval(loadBoosts,15*60*1000);
-function renderBoosts(){
+function loadStopper(){fetch('https://tselmkzuwacnkrtwvqcp.supabase.co/rest/v1/analytics?id=eq.boost_stopper&select=data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{STOP=j[0]?.data||null;if(location.hash==='#boosts')renderStopper()}).catch(()=>{})}
+let STOP=null;loadStopper();setInterval(loadStopper,5*60*1000);
+function renderStopper(){const S=STOP;
+ if(!S){$('stopMode').textContent='Not set up yet';$('stopSum').innerHTML='<span class="muted">Waiting for the Meta key on vid1 (see the to-do list below).</span>';$('stopRows').innerHTML='';return}
+ const age=(Date.now()-new Date(S.at))/60000;
+ $('stopMode').className='chip '+(S.mode==='live'?'s-approved':'s-revisions');$('stopMode').textContent=S.mode==='live'?'On: pausing for real':'Dry run: pauses nothing';
+ $('stopSum').innerHTML=`${esc(S.summary)} · last check ${new Date(S.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}${age>30?' <b style="color:var(--bad)">(over 30 minutes ago: is vid1 on?)</b>':''}`;
+ const rows=(S.ads||[]).filter(r=>r.ad_id).sort((a,b)=>({pause:0,flag:1,ok:2}[a.action]-{pause:0,flag:1,ok:2}[b.action]));
+ $('stopRows').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.ad||r.ad_id)}</b><div class="bomini">${esc(r.campaign||'')} · ${esc(r.account)}</div></td><td>${(r.cars||[]).map(c=>`<span class="${c.status==='sold'?'down':''}">${esc(c.label)}${c.status==='sold'?' (sold)':c.status==='price'?' (price changed)':''}</span>`).join('<br>')||'<span class="muted">No car found in the ad</span>'}</td><td>${r.action==='pause'?`<span class="chip ${r.done==='paused'?'s-approved':'s-denied'}">${esc(r.done==='paused'?'Paused':r.done||'Pause')}</span>`:r.action==='flag'?'<span class="chip s-revisions">Flagged</span>':'<span class="chip s-pending">OK</span>'}<div class="bomini">${esc(r.why||'')}</div></td></tr>`).join('')||'<tr><td colspan="3" class="muted">No active ads.</td></tr>'}
+function renderBoosts(){renderStopper();
  if(!BO){$('boNote').hidden=false;$('boNote').textContent='No boost plan yet.';return}
  const c=BO.cycle;
 
