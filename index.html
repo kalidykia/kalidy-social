@@ -146,6 +146,9 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
   <div class="panel"><h3>Denied, not posted or delayed</h3><ul id="attnMiss"></ul></div>
  </div>
 
+ <div class="secthead" style="margin-top:8px"><h2>Morning check</h2><span class="muted" style="font-size:12.5px" id="vfNote">Runs by itself every weekday morning; nothing to do unless a line is orange</span></div>
+ <div class="panel"><ul class="vf" id="vfList"></ul></div>
+
  <div class="secthead" style="margin-top:8px"><h2>Automatic tasks</h2><span class="muted" style="font-size:12.5px" id="taskNote">Loading…</span></div>
  <div class="panel" style="padding:0;overflow-x:auto"><table class="tasks"><thead><tr><th>Task</th><th>Planned (Central)</th><th>Runs on</th><th>Last run</th><th>Status</th><th>Next run</th></tr></thead><tbody id="taskBody"></tbody></table></div>
 </section>
@@ -175,6 +178,9 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .mv-r{padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-height:85vh;overflow:auto}.mv-r header{display:flex;justify-content:space-between;gap:10px}.mv-r h2{margin:2px 0}
 .mstats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px}.mstats div{display:flex;flex-direction:column}.mstats b{font-size:16px}.mstats span{font-size:11.5px;color:var(--muted)}
 @media(max-width:700px){.mv{grid-template-columns:1fr}.mv-l{min-height:200px}}
+.vf{list-style:none;margin:0;padding:0}.vf li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}.vf li:last-child{border-bottom:0}
+.vf .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}.vf .ok .ic{background:#1f8a4c22;color:#1f8a4c}.vf .warn .ic{background:#b4530922;color:#b45309}.vf .info .ic{background:var(--sunk);color:var(--muted)}
+.vf .sm{display:block;color:var(--muted);font-size:12px}.vf a{color:inherit}
 .chkm{display:block;font-size:11.5px;font-weight:600;margin-top:3px}.chkm.ok{color:#1d7a46}.chkm.bad{color:#9a5b00}
 .chk.ok{font-size:13px;color:#1d7a46;font-weight:600}.note.chk.bad{background:#fff4df;border:1px solid #e9b65c;color:#5b3a00}.note.chk.bad ul{margin:6px 0 6px 18px;padding:0}
 .rkhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -405,7 +411,7 @@ function setNav(){if(!data.days.length)return;const m=curWeek();if(!wkMon)wkMon=
 function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
  const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
  data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
-  const st=stOf(p),hol=['christmas'].includes(((p.versions||[]).at(-1)?.attrs||{}).motif)&&p.orig_date<td.date,stay=st==='posted'||st==='denied'||hol;   /* a holiday post that didn't go out stays on its own day: it isn't carried into the next week */
+  const st=stOf(p),hol=['christmas','newyear'].includes(((p.versions||[]).at(-1)?.attrs||{}).motif)&&p.orig_date<td.date,stay=st==='posted'||st==='denied'||hol;   /* a holiday post that didn't go out stays on its own day: it isn't carried into the next week */
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
   const when=hol&&st!=='posted'?p.orig_date:stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
   const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
@@ -436,7 +442,7 @@ function card(p){
  <div class="ttl">${esc(p.real?p.title:p.theme)}</div>
  <div class="meta">${esc(p.platforms.join(' + '))}${p.real?'':' · placeholder'}</div>${!p.real&&p.note?`<div class="chkm" style="color:var(--muted);margin-top:4px">${esc(p.note)}</div>`:''}${p.code?`<div class="pcode" style="margin-top:4px">${esc(p.code)}</div>`:''}
  ${p.real?`<div class="cap">${esc(vObj(p).caption?.ig||p.caption.ig)}</div>`:''}
- ${f?`<div class="fb">${f} open feedback</div>`:''}${chkLine(p)}</div></div>`;
+ ${f?`<div class="fb">${f} open feedback</div>`:''}${autoLine(p)}${chkLine(p)}</div></div>`;
 }
 function counts(ps){const c={};ps.forEach(p=>{const s=stOf(p);c[s]=(c[s]||0)+1});return c}
 function bar(ps){const c=counts(ps),n=ps.length||1;return `<div class="bar">${Object.entries(c).map(([s,v])=>`<span style="width:${v/n*100}%;background:${s==='waiting'?'var(--warn)':SC[s]}" title="${esc(ST[s]||'Not generated yet')}: ${v}"></span>`).join('')}</div>`}
@@ -463,6 +469,14 @@ function renderOverview(){
 /* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
 const chkOf=p=>{const c=status[p.id]?.check;return c&&c.v===latest(p)?c:null};
 const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const fmtD=x=>new Date(x+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const flagsOf=p=>(AN?.postcheck?.flags||[]).filter(f=>f.post===p.id||(p.code&&f.code===p.code));
+/* what the morning check knows about a post: carried over from an earlier day, marked Posted by the check, or flagged */
+const autoLine=(p,full)=>{const st=status[p.id]||{},ap=st.auto_posted,out=[];
+ if(ap&&stOf(p)==='posted')out.push(full?`<div class="note chk"><b>Marked Posted by the morning check.</b> ${esc(ap.note)}</div>`:`<span class="chkm" style="color:var(--muted)">✓ Marked Posted by the morning check${ap.was==='revisions'?' (went out while marked Needs changes)':''}</span>`);
+ else if(p.moved&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Carried over from ${esc(fmtD(p.orig_date))}.</b> It wasn't found on Facebook or Instagram, so it rides on today. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">↪ Carried over from ${esc(fmtD(p.orig_date))}</span>`);
+ flagsOf(p).forEach(f=>out.push(full?`<div class="note chk"><b>Flagged by the morning check:</b> ${esc(f.text)}</div>`:`<span class="chkm bad">! ${esc(f.text)}</span>`));
+ return out.join('')};
 const chkLine=(p,full)=>{if(['posted','denied'].includes(stOf(p)))return'';
  const rm=status[p.id]?.remade||null;
  if(rm&&rm.version>=latest(p)){const known=(p.versions||[]).some(x=>x.v===rm.version);
@@ -486,7 +500,7 @@ const plinks=(o,cls='hp')=>{const f=o?.facebook?.permalink,i=o?.instagram?.perma
 const mType=u=>{const t=u.instagram?.type||u.facebook?.type||'';return {Photo:'Image',Carousel:'Carousel',Album:'Carousel'}[t]||t};
 const humanOf=date=>(AN?.unplanned||[]).filter(u=>u.date===date);
 function humanBlock(date,big){const hs=humanOf(date);if(!hs.length)return'';
- return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b>${perfBadge(u.id)}</span>${plinks(u)}</div>`).join('')}</div>`}
+ return `<div class="hum${big?' hday':''}"><h4>Manual posts</h4>${hs.map(u=>`<div class="hmini" role="button" tabindex="0" data-man="${esc(u.id||u.date+u.sort)}" aria-label="Open manual post from ${esc(u.time||'')}">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="hc"><span class="tm muted" style="font-size:11.5px">${esc([u.time,mType(u)].filter(Boolean).join(' · '))}</span><b title="${esc(u.caption)}">${esc(u.caption||'(no caption)')}</b>${u.repeat_of?`<span class="chkm bad">! Same caption as ${esc(u.repeat_of)}: a repeat, not a new manual post</span>`:''}${perfBadge(u.id)}</span>${plinks(u)}</div>`).join('')}</div>`}
 function renderWeek(){
  const ms=[...new Set(data.days.map(d=>monOf(d.date)))].sort();if(!wkMon||!ms.includes(wkMon))wkMon=curWeek();const wi=ms.indexOf(wkMon);
  const lab=m=>m===curWeek()?'This week':(m<curWeek()?'Last week':'Next week')+' · '+new Date(m+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
@@ -494,7 +508,7 @@ function renderWeek(){
  $('legend').innerHTML=Object.keys(ST).map(chip).join('')+chip('waiting')+`<span class="perf top" style="margin-left:10px">🏆 Top post of the week</span><span class="perf star">★ Standout (score 140+)</span>`;
  $('weekGrid').innerHTML=weekDays(wkMon).map(d=>{const dp=shown().filter(p=>p.day===d.key);
   return `<div class="wcol"><header><a href="#day-${d.key}">${esc(d.name)}</a><span class="muted" style="font-size:12.5px">${esc(new Date(d.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></header>${d.note&&!d.closed?`<p class="daynote">${esc(d.note)}</p>`:''}${d.closed?`<p class="muted" style="margin:6px 0;font-weight:600">${esc(d.closed)}</p>`:bar(dp)}
-  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${p.holidayMissed?'<span class="chkm" style="color:var(--muted)">Holiday post, not carried forward</span>':''}${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
+  ${dp.map(p=>`<div class="mini" role="button" tabindex="0" data-post="${esc(p.id)}">${p.real?`<img class="thumb" src="${esc(p.slides[0])}" alt="">`:`<span class="thumb tph t${p.type}"></span>`}<span style="flex:1"><span class="tm">${esc(tLab(p))}</span><span class="tt">${esc(p.real?p.title:p.theme)}</span><span class="mrow">${chip(stOf(p))}${stOf(p)==='posted'?plinks(linkOf(p.code||''),'hp mp'):''}${p.code?perfBadge(p.code):''}</span>${p.holidayMissed?'<span class="chkm" style="color:var(--muted)">Holiday post, not carried forward</span>':''}${autoLine(p)}${chkLine(p)}</span></div>`).join('')}${humanBlock(d.date)}</div>`}).join('');
 }
 function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
@@ -634,7 +648,7 @@ function drawPost(){
  $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} `+(realT(p)?` · posted ${realT(p)}`:''))+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
- $('pvNote').innerHTML=(p.code&&perfBadge(p.code,true)?`<div>${perfBadge(p.code,true)}</div>`:'')+(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+chkLine(p,true);
+ $('pvNote').innerHTML=(p.code&&perfBadge(p.code,true)?`<div>${perfBadge(p.code,true)}</div>`:'')+(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+autoLine(p,true)+chkLine(p,true);
  const r=status[p.id],stale=r&&(r.v||1)<L&&s==='pending'&&(OLD[r.status]||r.status)!=='pending';
  $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
  $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
@@ -661,7 +675,7 @@ const TASKS=[
  {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
  {k:'recheck',n:'Morning post check',d:"Re-checks today's posts (moved ones too) against the fresh inventory: holds any post whose car sold or whose price, miles or finance terms changed",t:['06:00','12:00'],days:WKD,on:'vid1 (right after the inventory pull)'},
  {k:'reviews',n:'New Google reviews',d:'Five-star reviews sorted for review posts (Composio)',t:['06:23'],days:WKD,on:'Claude scheduled task'},
- {k:'analytics',n:'Analytics refresh',d:'Instagram + Search Console numbers on this page',t:['06:41','14:41'],days:WKD,on:'Claude scheduled task'},
+ {k:'analytics',n:'Analytics refresh + posted check',d:'Facebook, Instagram and Search Console numbers; links every post that went out to its draft and marks it Posted if nobody did',t:['05:41','14:41'],days:WKD,on:'Claude scheduled task'},
  {k:'photos',n:'Customer delivery photos',d:'Kalidy Kia page tags, Corey, Kobe, Kellen (Facebook)',t:['12:47'],days:[1,4],on:'Claude scheduled task (needs Chrome open)'},
  {k:'cleanup',n:'Weekly folder tidy-up',d:'Moves old versions, caches and duplicates; report in 07 - Daily Reports',t:['12:00'],days:[5],on:'vid1 (with the noon pull)'},
  {k:'generate',n:'Generate drafts',d:'Builds the day\u2019s posts into Pending Review',t:['07:00'],days:WKD,on:'Manual this week',manual:true},
@@ -676,7 +690,7 @@ function taskSlots(t){const out=[],now=new Date();for(let i=-8;i<=8;i++){const d
  return out.sort((a,b)=>a.key<b.key?-1:1)}
 function whenTxt(key){const nowK=ctKey(new Date()),today=nowK.slice(0,10),[dd,tt]=key.split(' ');const y=ctKey(new Date(Date.now()-864e5)).slice(0,10),tm=ctKey(new Date(Date.now()+864e5)).slice(0,10);
  const day=dd===today?'Today':dd===y?'Yesterday':dd===tm?'Tomorrow':new Date(dd+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});return `${day} ${hm12(tt)}`}
-function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey(new Date());
+function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey(new Date());renderVerify();
  body.innerHTML=TASKS.map(t=>{const sl=taskSlots(t),past=sl.filter(s=>s.key<=nowK),next=sl.find(s=>s.key>nowK),due=past[past.length-1];
   const st=TASKST[t.k],lastK=st&&st.at?ctKey(new Date(st.at)):null;let pill;
   if(t.manual&&!st)pill='<span class="tpill man">Manual this week</span>';
@@ -687,6 +701,35 @@ function renderTasks(){const body=$('taskBody');if(!body)return;const nowK=ctKey
   const last=st&&st.at?`${whenTxt(lastK)}${st.summary?`<span class="sm">${esc(st.summary)}</span>`:''}`:'<span class="muted">\u2014</span>';
   return `<tr><td><span class="nm">${esc(t.n)}</span><span class="sm">${esc(t.d)}</span></td><td>${plan}</td><td>${esc(t.on)}</td><td>${last}</td><td>${pill}</td><td>${next?whenTxt(next.key):'\u2014'}</td></tr>`}).join('');
  $('taskNote').textContent=taskErr?'Couldn\u2019t load task status':'Updates when each task finishes \u00b7 times are Central \u00b7 Mon\u2013Fri, none on Dec 25'}
+function taskState(t){const nowK=ctKey(new Date()),sl=taskSlots(t),past=sl.filter(s=>s.key<=nowK),due=past[past.length-1],st=TASKST[t.k],lastK=st&&st.at?ctKey(new Date(st.at)):null;
+ if(t.manual||!due)return'wait';if(lastK&&lastK>=due.key)return st.ok===false?'fail':'done';
+ const mins=(new Date()-new Date(due.key.replace(' ','T')+':00'+ctOffset()))/6e4;return mins<60?'wait':'miss'}
+function renderVerify(){const el=$('vfList');if(!el||!data.days.length)return;const items=[],today=isoLocal(new Date()),hm=ctKey(new Date()).slice(11);
+ const li=(k,t,sub)=>items.push(`<li class="${k}"><span class="ic">${k==='ok'?'✓':k==='warn'?'!':'i'}</span><span>${t}${sub?`<span class="sm">${sub}</span>`:''}</span></li>`);
+ const go=p=>`<a href="#post-${esc(p.id)}" data-post="${esc(p.id)}">${esc(p.title)}</a>`;
+ const real=data.posts.filter(p=>p.real),byId=Object.fromEntries(real.map(p=>[p.id,p]));
+ /* 1. Facebook/Instagram posted check (inside the analytics refresh) */
+ const pc=AN?.postcheck,pcDay=pc?.at?isoLocal(new Date(pc.at)):null;
+ if(!pc)li(hm<'06:00'?'info':'warn','Posted check hasn’t run yet',hm<'06:00'?'It runs at 5:41 AM with the analytics refresh.':'It runs at 5:41 AM with the analytics refresh. Check the Analytics refresh task below.');
+ else{const n=Object.values(AN.post_links||{}).filter(r=>r.facebook||r.instagram).length,ap=pc.auto_posted||[];
+  li(pcDay===today?'ok':'warn',`Facebook and Instagram checked ${pcDay===today?'today':'on '+fmtD(pcDay)} at ${new Date(pc.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}: ${n} posts linked to their drafts`,
+   ap.length?`Marked Posted automatically (went out but nobody marked them): ${ap.map(a=>byId[a.post]?go(byId[a.post]):esc(a.title)).join(', ')}`:'Every post that went out was already marked Posted.');}
+ /* 2. anything the check flagged */
+ (pc?.flags||[]).forEach(f=>li('warn',`${byId[f.post]?go(byId[f.post]):esc(f.title||f.code)}: ${esc(f.text)}`));
+ const reps=(AN?.unplanned||[]).filter(u=>u.repeat_of&&u.date>=isoLocal(new Date(Date.now()-7*864e5)));
+ /* 3. earlier posts that never went out (carried to today) */
+ const carried=real.filter(p=>p.moved&&p.date===today&&!['posted','denied'].includes(stOf(p)));
+ li(carried.length?'info':'ok',carried.length?`${carried.length} carried over to today (not found on Facebook or Instagram)`:'No posts carried over from earlier days',carried.map(p=>`${go(p)} (from ${esc(fmtD(p.orig_date))})`).join(' · '));
+ /* 4. price check of today's posts */
+ const tp=real.filter(p=>p.date===today&&!['posted','denied'].includes(stOf(p))),unchk=tp.filter(p=>!(status[p.id]?.check?.at||status[p.id]?.remade?.at)||isoLocal(new Date(status[p.id].check?.at||status[p.id].remade.at))!==today);
+ if(tp.length)li(unchk.length&&hm>='06:30'?'warn':unchk.length?'info':'ok',unchk.length?`${unchk.length} of today’s ${tp.length} posts not price-checked yet`:`All ${tp.length} of today’s open posts price-checked against this morning’s inventory`,unchk.length?unchk.map(go).join(' · ')+(hm<'06:30'?' (the check runs at 6:00 AM)':''):'');
+ /* 5. dashboard behind the server (a remake on vid1 that isn't on this page yet) */
+ const behind=real.filter(p=>(status[p.id]?.v||0)>latest(p)&&!['posted','denied'].includes(stOf(p)));
+ li(behind.length?'warn':'ok',behind.length?`${behind.length} newer version${behind.length>1?'s are':' is'} in Pending Review on the server but not on this page yet`:'This page shows the newest version of every post',behind.map(p=>`${go(p)} V${status[p.id].v}`).join(' · '));
+ /* 6. automatic tasks */
+ const bad=TASKS.filter(t=>['miss','fail'].includes(taskState(t)));
+ li(bad.length?'warn':'ok',bad.length?`${bad.length} automatic task${bad.length>1?'s':''} missed or failed: ${bad.map(t=>esc(t.n)).join(', ')}`:'Every automatic task due so far today ran','');
+ el.innerHTML=items.join('')}
 function ctOffset(){const d=new Date(),u=new Date(d.toLocaleString('en-US',{timeZone:'UTC'})),c=new Date(d.toLocaleString('en-US',{timeZone:'America/Chicago'}));const m=Math.round((c-u)/6e4),s=m<0?'-':'+',a=Math.abs(m);return `${s}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`}
 function loadTasks(){fetch(LINK_URL+'?id=like.task:*&select=id,data',{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TASKST={};j.forEach(x=>TASKST[x.id.slice(5)]=x.data||{});taskErr=false;renderTasks()}).catch(()=>{taskErr=true;renderTasks()})}
 let WREAD=null;
@@ -712,7 +755,7 @@ function drawCap(){
 }
 function drawCmts(){
  const list=comments.filter(c=>c.post===open.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
- $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}</div>`:
+ $('pvCmts').innerHTML=list.length?list.map(c=>c.kind==='status'?`<div class="cmt sys"><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} moved this from ${esc(ST[OLD[c.from]||c.from]||c.from)} to <b>${esc(ST[OLD[c.to]||c.to]||c.to)}</b> · ${esc(ago(c.at))}${c.text?`<div style="margin-top:3px;font-weight:400">${esc(c.text)}</div>`:''}</div>`:
  `<div class="cmt ${c.kind==='feedback'?'fbk':''} ${c.resolved?'done':''}"><div class="who"><span><b>${esc(nm(c.by))}</b>${c.v?`<span class="vtag">V${c.v}</span>`:''} · ${c.kind==='feedback'?'Change request':'Discussion'}${c.resolved?' · addressed':''}</span><span>${esc(ago(c.at))}</span></div><p>${esc(c.text)}</p>
  ${c.kind==='feedback'&&!c.resolved?`<div class="addr"><button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px" data-resolve="${esc(c.id)}">Mark addressed</button></div>`:''}</div>`).join(''):'<p class="empty" style="margin:0">No comments yet.</p>';
  $('dbState').textContent=db?'Comments and status changes save for everyone with this link. Updates show within about 10 seconds.':'Saving is unavailable in this view, so comments stay on this screen only.';

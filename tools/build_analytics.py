@@ -150,17 +150,23 @@ def _anchor(title, code, text):
     t = " ".join(_norm(text)); words = _norm(title or "")
     veh = " ".join(words[:3]) if len(words) >= 3 and words[0].isdigit() else ""
     return 1.0 if (veh and veh in t) else 0.0
+def _full(a, b):
+    a, b = " ".join(_norm(a)), " ".join(_norm(b))
+    return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0
 def _pick(live, kind, caps, day, title="", taken=()):
-    best, score = None, 0
+    """Best live post for a draft: caption match first (any version), then the full text (delivery and review
+    captions open the same way every time), then the closest day on or after the planned day."""
+    best, key, score = None, None, 0
     for lp in live:
         if lp.get("id") in taken: continue
         try: gap = (dt.date.fromisoformat(lp["date"]) - dt.date.fromisoformat(day)).days
         except Exception: continue
-        if not -3 <= gap <= 4: continue
+        if not -1 <= gap <= 7: continue
         sc = max([_sim(c, lp.get("_text")) for c in caps if c] + [0])
         if sc < 0.45 and _anchor(title, "", lp.get("_text")): sc = 0.9
-        if sc > score: best, score = lp, sc
-    return (best, round(score, 2)) if score >= 0.45 else (None, round(score, 2))
+        k = (round(sc, 1), max([_full(c, lp.get("_text")) for c in caps if c] + [0]), -abs(gap))
+        if sc >= 0.45 and (key is None or k > key): best, key, score = lp, k, sc
+    return (best, round(score, 2)) if best else (None, 0)
 def _metrics(lp, kind):
     if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "viewers", "reactions", "comments", "shares", "interactions")}
     return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "reach", "likes", "comments", "saved", "shares", "interactions")}
@@ -174,6 +180,11 @@ def _ct(ts):
     try: return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(ZoneInfo("America/Chicago"))
     except Exception: return None
 post_links = {}
+autoposted, flags, capsby = [], [], {}
+def _put(table, rid, data):
+    body = json.dumps([{"id": rid, "data": data}]).encode()
+    urllib.request.urlopen(urllib.request.Request(SUPA.split("/rest/")[0] + "/rest/v1/" + table + "?on_conflict=id", data=body, method="POST", headers={
+        "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"}), timeout=30)
 try:
     BASE = SUPA.split("/rest/")[0] + "/rest/v1/"
     prev = (_get(BASE + "analytics?id=eq.latest&select=data") or [{}])[0].get("data") or {}
@@ -191,6 +202,9 @@ try:
         if st.get("status") == "posted" and st.get("at"): rec["posted_at"] = st["at"][:10]
         vs = p.get("versions") or [{}]
         cap = (vs[-1].get("caption") or p.get("caption") or {})
+        allcaps = [v.get("caption") or {} for v in reversed(vs)] or [p.get("caption") or {}]
+        planned = min(p.get("date") or "9999", st.get("on") or "9999")
+        capsby[code] = (p.get("title"), [t for c in allcaps for t in (c.get("fb"), c.get("ig")) if t])
         for kind, ck in (("facebook", "fb"), ("instagram", "ig")):
             m = manual.get(code, {}).get(kind)
             cur = rec.get(kind) or {}
@@ -202,10 +216,10 @@ try:
             elif cur.get("id"):  # already matched: refresh numbers while the post is still in the 30-day window
                 lp = next((x for x in live[kind] if x.get("id") == cur["id"]), None)
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score")}
-            elif rec.get("posted_at"):
+            elif st.get("status") != "denied" and planned <= iso(today):
                 taken = {r.get(kind, {}).get("id") for c2, r in post_links.items() if c2 != code}
-                caps = [cap.get(ck), cap.get("fb" if ck == "ig" else "ig")]
-                lp, sc = _pick(live[kind], kind, caps, rec.get("posted_on") or rec["posted_at"], p.get("title"), taken)
+                caps = [c.get(x) for c in allcaps for x in (ck, "fb" if ck == "ig" else "ig")]
+                lp, sc = _pick(live[kind], kind, caps, planned, p.get("title"), taken)
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc}
         # the day it really went out = earliest matched platform post (Central time), not the day it was marked Posted
         days = sorted(rec[k]["date"] for k in ("facebook", "instagram") if (rec.get(k) or {}).get("date"))
@@ -221,6 +235,37 @@ try:
                         "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"}), timeout=30)
                 except Exception as e:
                     errors.append({"posted_on": f"{code}: {str(e)[:120]}"})
+        # ---- Posted check (2026-12-29): a draft found live on Facebook/Instagram is Posted, whether or not
+        # anyone marked it. Strong match (caption ≥ 0.6 or the vehicle named) = marked automatically;
+        # a weaker one is only flagged for a person.
+        if days and st.get("status") not in ("posted", "denied"):
+            sc = max((rec[k].get("score") or 0) for k in ("facebook", "instagram") if rec.get(k))
+            strong = any((rec.get(k) or {}).get("method") == "manual" for k in ("facebook", "instagram")) or sc >= 0.6
+            # which version went out: the one whose caption is closest to the live text
+            txt = next((lp.get("_text") for k in ("facebook", "instagram") if rec.get(k) for lp in live[k] if lp.get("id") == rec[k].get("id")), "")
+            pv = max(reversed(vs), key=lambda v: max(_full((v.get("caption") or {}).get(x), txt) for x in ("fb", "ig"))).get("v") if txt else st.get("v")
+            where = " and ".join(k.title() for k in ("facebook", "instagram") if rec.get(k))
+            when = dt.datetime.strptime(days[0], "%Y-%m-%d").strftime("%a %b %-d") + (" at " + rec["posted_time"] if rec.get("posted_time") else "")
+            if strong:
+                note = f"Found on {where} ({when}) but not marked Posted, so the morning check marked it."
+                if st.get("status") == "revisions": note += " It went out while marked Needs changes."
+                if planned < days[0]: note += f" It had been carried over from {dt.date.fromisoformat(planned).strftime('%a %b %-d')}."
+                newst = {k: v for k, v in st.items() if k != "check"} | {"status": "posted", "by": "Morning check", "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                         "v": pv, "posted_on": days[0], "auto_posted": {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "was": st.get("status") or "pending", "note": note, "score": sc}}
+                try:
+                    _put("posts", p["id"], newst)
+                    _put("comments", "auto-" + p["id"], {"id": "auto-" + p["id"], "kind": "status", "post": p["id"], "from": st.get("status") or "pending", "to": "posted",
+                                                          "by": "Morning check", "at": newst["at"], "v": pv, "text": note})
+                    statuses[p["id"]] = newst; rec["status"] = "posted"; rec["posted_at"] = days[0]
+                    autoposted.append({"code": code, "post": p["id"], "title": p.get("title"), "note": note})
+                except Exception as e:
+                    errors.append({"auto_posted": f"{code}: {str(e)[:120]}"})
+            else:
+                flags.append({"code": code, "post": p["id"], "title": p.get("title"), "kind": "maybe_posted",
+                              "text": f"Possibly already posted on {where} ({when}); the caption only partly matches. Check it and mark Posted if it is."})
+        elif st.get("status") == "posted" and not days and (st.get("posted_on") or (st.get("at") or "")[:10]) < iso(D(1)):
+            flags.append({"code": code, "post": p["id"], "title": p.get("title"), "kind": "posted_not_found",
+                          "text": "Marked Posted but not found on Facebook or Instagram. Paste the post link on its card if it went out."})
         post_links[code] = rec
 except Exception as e:
     errors.append({"post_links": str(e)[:200]})
@@ -236,7 +281,15 @@ try:
                              "caption": lp.get("caption") or "", "thumb": lp.get("thumb"), "_text": lp.get("_text") or "", "id": "m-" + str(lp.get("id"))}
             entry[kind] = _metrics(lp, kind) | {"text": lp.get("_text") or ""}
             if not entry.get("thumb"): entry["thumb"] = lp.get("thumb")
-            if not twin: unplanned.append(entry)
+            if not twin:
+                # a "manual" post that is really one of our drafts going out a second time (or a draft we couldn't link)
+                rep = max(((c, max(_sim(t, lp.get("_text")) for t in ts)) for c, (_, ts) in capsby.items() if ts), key=lambda x: x[1], default=(None, 0))
+                if rep[1] >= 0.6:
+                    entry["repeat_of"] = rep[0]
+                    first = next((post_links[rep[0]].get(k, {}).get("date") for k in ("facebook", "instagram") if (post_links.get(rep[0]) or {}).get(k)), None)
+                    flags.append({"code": rep[0], "post": (post_links.get(rep[0]) or {}).get("post_id"), "title": capsby[rep[0]][0], "kind": "posted_twice" if first else "unlinked_copy",
+                                  "text": (f"Went out again on {lp['date']} (first posted {first})." if first else f"A post on {lp['date']} matches this draft but couldn't be linked automatically. Paste its link on the card.")})
+                unplanned.append(entry)
     for u in unplanned: u.pop("_text", None)
     unplanned.sort(key=lambda u: (u["date"], u["sort"]))
 except Exception as e:
@@ -373,10 +426,11 @@ for lst in (posts, fposts):
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "rankings": rankings, "ads": ads, "errors": errors}
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "rankings": rankings, "ads": ads, "errors": errors,
+       "postcheck": {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "auto_posted": autoposted, "flags": flags}}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
       headers={"apikey": KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 status = urllib.request.urlopen(req, timeout=30).status
 print(json.dumps({"saved": status, "errors": errors, "ig_days": len(daily), "ig_posts": len(posts), "search_days": len(search["daily"]),
-                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "unplanned": len(unplanned), "ranked": len(rankings.get("items", [])), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
+                  "followers": instagram["followers"], "fb_followers": facebook["followers"], "fb_days": len(fdaily), "fb_posts": len(fposts), "ads_lifetime_spent": ads.get("lifetime_spent"), "ads_rows": len(ads["ads"]), "linked_posts": {c: [k for k in ("facebook", "instagram") if k in r] for c, r in post_links.items()}, "unplanned": len(unplanned), "auto_posted": [a["code"] for a in autoposted], "flags": [(f["code"], f["kind"]) for f in flags], "ranked": len(rankings.get("items", [])), "ig_last7": instagram["last7"], "search_last28": search["last28"]}))
