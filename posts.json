@@ -3383,14 +3383,14 @@
    "code": "KK-261229-T2-02",
    "detail": "BG16 Purple Haze · owners_sides banner",
    "slides": [
-    "img/d1229-2-1.jpg",
-    "img/d1229-2-2.jpg",
-    "img/d1229-2-3.jpg",
-    "img/d1229-2-4.jpg",
-    "img/d1229-2-5.jpg",
-    "img/d1229-2-6.jpg",
-    "img/d1229-2-7.jpg",
-    "img/d1229-2-8.jpg"
+    "img/d1229-2v2-1.jpg",
+    "img/d1229-2v2-2.jpg",
+    "img/d1229-2v2-3.jpg",
+    "img/d1229-2v2-4.jpg",
+    "img/d1229-2v2-5.jpg",
+    "img/d1229-2v2-6.jpg",
+    "img/d1229-2v2-7.jpg",
+    "img/d1229-2v2-8.jpg"
    ],
    "caption": {
     "ig": "Built for the trail, ready for the job. 🛻\n\nThis 2022 Toyota Tacoma TRD Pro 4X4 has 21,294 miles and stickered at $48,640 new. Magnetic Gray Metallic over black leather with red stitching, TRD Pro wheels, the Panoramic View Monitor and JBL audio. Swipe for the details and the original window sticker.\n\nStock PC2812 – $48,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #tacoma #trdpro #edmondok #okcars",
@@ -3428,6 +3428,45 @@
       "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/08.jpg",
       "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812/caption.txt"
      ],
+     "attrs": {
+      "background": "BG16 Purple Haze",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_sides",
+      "vehicles": 1
+     }
+    },
+    {
+     "v": 2,
+     "folder": "KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2",
+     "slides": [
+      "img/d1229-2v2-1.jpg",
+      "img/d1229-2v2-2.jpg",
+      "img/d1229-2v2-3.jpg",
+      "img/d1229-2v2-4.jpg",
+      "img/d1229-2v2-5.jpg",
+      "img/d1229-2v2-6.jpg",
+      "img/d1229-2v2-7.jpg",
+      "img/d1229-2v2-8.jpg"
+     ],
+     "slides_n": 8,
+     "caption": {
+      "ig": "Built for the trail, ready for the job. 🛻\n\nThis 2022 Toyota Tacoma TRD Pro 4X4 has 21,294 miles and stickered at $48,640 new. Magnetic Gray Metallic over black leather with red stitching, TRD Pro wheels, the Panoramic View Monitor and JBL audio. Swipe for the details and the original window sticker.\n\nStock PC2812 – $48,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #tacoma #trdpro #edmondok #okcars",
+      "fb": "2022 Toyota Tacoma TRD Pro 4X4, Magnetic Gray Metallic over black leather, 21,294 miles. Original window sticker: $48,640. TRD Pro wheels, Panoramic View Monitor and JBL premium audio.\n\nStock #PC2812 – $48,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/01.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/02.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/03.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/04.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/05.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/06.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/07.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/08.jpg",
+      "dl/KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v2/caption.txt"
+     ],
+     "at": "2026-12-29T10:48:03-06:00",
+     "note": "Rear 3/4 slide boxed (title banner, bigger car, callout panel).",
      "attrs": {
       "background": "BG16 Purple Haze",
       "price_mode": "price",
