@@ -283,7 +283,7 @@ def build(today, inv_doc):
                 {"item": "Get access to the ad account Corey's boosts run from (Business Suite > Ads shows 'Created by Corey Suter' but not the account).", "who": "Corey / Kaden"},
                 {"item": "Ask Allan (DriveAuto) which ad account runs the 'Why shop anywhere else?', K4 and Lincoln ads, and to share it read-only.", "who": "Kaden"},
                 {"item": "Find where lead form leads go (Meta Leads Center) and pick the destination (CRM / DriveAuto / email).", "who": "Kaden"},
-                {"item": "Confirm the AmEx statement closing day (set to the 1st for now).", "who": "Kaden"},
+                {"item": "Confirm the card statement closing day (set to the 1st for now).", "who": "Kaden"},
                 {"item": "Reconnect the Facebook connection with leads access so the system can read lead forms.", "who": "Kaden + Claude"},
                 {"item": "Meta Pixel + Conversions API on kalidykia.com, and tracking links on boosted posts, to measure visits and leads per boost.", "who": "Website vendor"},
             ]}
