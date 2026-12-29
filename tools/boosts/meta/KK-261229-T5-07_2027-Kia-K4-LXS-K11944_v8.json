@@ -1,0 +1,37 @@
+{
+ "post": "KK-261229-T5-07_2027-Kia-K4-LXS-K11944_v8",
+ "code": "KK-261229-T5-07",
+ "version": 8,
+ "type": 5,
+ "price_mode": "lease",
+ "motif": null,
+ "generated_at": "2026-12-29T15:21:33.671184-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {}
+ },
+ "vehicles": [
+  {
+   "stock_number": "K11944",
+   "year": 2027,
+   "make": "Kia",
+   "model": "K4",
+   "trim": "LXS",
+   "price": 23971,
+   "mileage": 12,
+   "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": {
+  "monthly": 329,
+  "tag": "$0 Down",
+  "disclaimer": "Lease for 36 months at 10,000 miles per year. Tax, title, license, first payment and acquisition fee due at signing. With approved credit. See dealer for details.",
+  "source": "Marketing (Kaden Wittig) 2026-12-29: $329/mo, $0 down, 36 mo / 10k mi/yr; disclaimer as written (first letter capitalized, approved); 2026-12-29 10:21: disclaimer reworded for grammar with abbreviations written out (approved)"
+ }
+}

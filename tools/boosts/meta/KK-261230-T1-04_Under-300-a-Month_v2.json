@@ -1,0 +1,159 @@
+{
+ "post": "KK-261230-T1-04_Under-300-a-Month_v2",
+ "code": "KK-261230-T1-04",
+ "version": 2,
+ "type": 1,
+ "price_mode": "monthly",
+ "motif": "savings",
+ "generated_at": "2026-12-29T09:34:36.719280-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2547": {
+    "amount_financed": 16500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 16500.0,
+    "monthly_payment": 240.96,
+    "total_of_payments": 20240.81,
+    "finance_charge": 3740.81,
+    "method": "standard amortization"
+   },
+   "PC2752": {
+    "amount_financed": 16500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 16500.0,
+    "monthly_payment": 240.96,
+    "total_of_payments": 20240.81,
+    "finance_charge": 3740.81,
+    "method": "standard amortization"
+   },
+   "PC2501A": {
+    "amount_financed": 16750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 16750.0,
+    "monthly_payment": 244.61,
+    "total_of_payments": 20547.49,
+    "finance_charge": 3797.49,
+    "method": "standard amortization"
+   },
+   "PC2560A": {
+    "amount_financed": 18000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 18000.0,
+    "monthly_payment": 262.87,
+    "total_of_payments": 22080.89,
+    "finance_charge": 4080.89,
+    "method": "standard amortization"
+   },
+   "PC2706": {
+    "amount_financed": 17000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 17000.0,
+    "monthly_payment": 248.26,
+    "total_of_payments": 20854.17,
+    "finance_charge": 3854.17,
+    "method": "standard amortization"
+   },
+   "KRL10557A": {
+    "amount_financed": 19250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19250.0,
+    "monthly_payment": 281.12,
+    "total_of_payments": 23614.28,
+    "finance_charge": 4364.28,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2547",
+   "year": 2022,
+   "make": "Jeep",
+   "model": "Compass",
+   "trim": "Limited",
+   "price": 18500,
+   "mileage": 41673,
+   "url": "https://kalidykia.com/for-sale/used-jeep-compass-limited-edmond-ok/2022-jeep-compass-limited-3c4njdcb8nt224179",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2752",
+   "year": 2023,
+   "make": "Nissan",
+   "model": "Kicks",
+   "trim": "SR",
+   "price": 18500,
+   "mileage": 25991,
+   "url": "https://kalidykia.com/for-sale/used-nissan-kicks-sr-edmond-ok/2023-nissan-kicks-sr-3n1cp5dv6pl574128",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2501A",
+   "year": 2024,
+   "make": "Chevrolet",
+   "model": "Trax",
+   "trim": "ACTIV",
+   "price": 18750,
+   "mileage": 60358,
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-trax-activ-edmond-ok/2024-chevrolet-trax-activ-kl77lke26rc208064",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2560A",
+   "year": 2022,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "RS",
+   "price": 20000,
+   "mileage": 43834,
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-equinox-rs-edmond-ok/2022-chevrolet-equinox-rs-3gnaxmev0ns120836",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2706",
+   "year": 2021,
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "trim": "80th Anniversary",
+   "price": 19000,
+   "mileage": 63036,
+   "url": "https://kalidykia.com/for-sale/used-jeep-grand-cherokee-80th-anniversary-edmond-ok/2021-jeep-grand-cherokee-80th-anniversary-1c4rjebg9mc784484",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "KRL10557A",
+   "year": 2025,
+   "make": "Hyundai",
+   "model": "Elantra",
+   "trim": "SEL Sport",
+   "price": 21250,
+   "mileage": 12116,
+   "url": "https://kalidykia.com/for-sale/used-hyundai-elantra-sel-sport-edmond-ok/2025-hyundai-elantra-sel-sport-kmhlm4dg6su047718",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

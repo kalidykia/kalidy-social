@@ -1,0 +1,159 @@
+{
+ "post": "KK-261230-T1-01_Certified-Pre-Owned_v3",
+ "code": "KK-261230-T1-01",
+ "version": 3,
+ "type": 1,
+ "price_mode": "price",
+ "motif": "default",
+ "generated_at": "2026-12-29T11:51:13.258376-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2686A": {
+    "amount_financed": 19000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19000.0,
+    "monthly_payment": 277.47,
+    "total_of_payments": 23307.6,
+    "finance_charge": 4307.6,
+    "method": "standard amortization"
+   },
+   "K11485A": {
+    "amount_financed": 20750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 20750.0,
+    "monthly_payment": 303.03,
+    "total_of_payments": 25454.36,
+    "finance_charge": 4704.36,
+    "method": "standard amortization"
+   },
+   "PC2767": {
+    "amount_financed": 24500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24500.0,
+    "monthly_payment": 357.79,
+    "total_of_payments": 30054.54,
+    "finance_charge": 5554.54,
+    "method": "standard amortization"
+   },
+   "K11541AA": {
+    "amount_financed": 25750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25750.0,
+    "monthly_payment": 376.05,
+    "total_of_payments": 31587.94,
+    "finance_charge": 5837.94,
+    "method": "standard amortization"
+   },
+   "PC2834": {
+    "amount_financed": 28000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 28000.0,
+    "monthly_payment": 408.91,
+    "total_of_payments": 34348.05,
+    "finance_charge": 6348.05,
+    "method": "standard amortization"
+   },
+   "PC2837": {
+    "amount_financed": 29000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 29000.0,
+    "monthly_payment": 423.51,
+    "total_of_payments": 35574.76,
+    "finance_charge": 6574.76,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2686A",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Seltos",
+   "trim": "S",
+   "price": 21000,
+   "mileage": 36511,
+   "url": "https://kalidykia.com/for-sale/certified-kia-seltos-s-edmond-ok/2025-kia-seltos-s-kndeu2aa4s7715435",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11485A",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "SX-Prestige",
+   "price": 22750,
+   "mileage": 70999,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sportage-sx-prestige-edmond-ok/2023-kia-sportage-sx-prestige-5xyk53af0pg104040",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2767",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "S",
+   "price": 26500,
+   "mileage": 72,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-s-edmond-ok/2023-kia-sorento-s-5xyrl4lcxpg211450",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11541AA",
+   "year": 2026,
+   "make": "Kia",
+   "model": "K4",
+   "trim": "GT-Line",
+   "price": 27750,
+   "mileage": 9052,
+   "url": "https://kalidykia.com/for-sale/certified-kia-k4-gt-line-edmond-ok/2026-kia-k4-gt-line-3kpfw4de4te349891",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2834",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "EX",
+   "price": 30000,
+   "mileage": 3299,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df4tg378367",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2837",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "X-Line SX Prestige",
+   "price": 31000,
+   "mileage": 28394,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-x-line-sx-prestige-edmond-ok/2023-kia-sorento-x-line-sx-prestige-5xyrkdlf6pg225293",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

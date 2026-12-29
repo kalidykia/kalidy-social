@@ -1,0 +1,159 @@
+{
+ "post": "KK-261231-T1-06_4x4-Adventure_v2",
+ "code": "KK-261231-T1-06",
+ "version": 2,
+ "type": 1,
+ "price_mode": "price",
+ "motif": "newyear",
+ "generated_at": "2026-12-29T11:50:00.612427-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "K11848A": {
+    "amount_financed": 20750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 20750.0,
+    "monthly_payment": 303.03,
+    "total_of_payments": 25454.36,
+    "finance_charge": 4704.36,
+    "method": "standard amortization"
+   },
+   "PC2729": {
+    "amount_financed": 19750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19750.0,
+    "monthly_payment": 288.42,
+    "total_of_payments": 24227.64,
+    "finance_charge": 4477.64,
+    "method": "standard amortization"
+   },
+   "PC2842": {
+    "amount_financed": 25250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25250.0,
+    "monthly_payment": 368.74,
+    "total_of_payments": 30974.58,
+    "finance_charge": 5724.58,
+    "method": "standard amortization"
+   },
+   "PC2636": {
+    "amount_financed": 27000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 27000.0,
+    "monthly_payment": 394.3,
+    "total_of_payments": 33121.33,
+    "finance_charge": 6121.33,
+    "method": "standard amortization"
+   },
+   "PC2338": {
+    "amount_financed": 41500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 41500.0,
+    "monthly_payment": 606.06,
+    "total_of_payments": 50908.71,
+    "finance_charge": 9408.71,
+    "method": "standard amortization"
+   },
+   "PC2794A": {
+    "amount_financed": 47000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 47000.0,
+    "monthly_payment": 686.38,
+    "total_of_payments": 57655.65,
+    "finance_charge": 10655.65,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "K11848A",
+   "year": 2020,
+   "make": "Jeep",
+   "model": "Wrangler",
+   "trim": "Sport S",
+   "price": 22750,
+   "mileage": 34076,
+   "url": "https://kalidykia.com/for-sale/used-jeep-wrangler-sport-s-edmond-ok/2020-jeep-wrangler-sport-s-1c4gjxag8lw274208",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2729",
+   "year": 2023,
+   "make": "Ford",
+   "model": "Bronco Sport",
+   "trim": "Big Bend",
+   "price": 21750,
+   "mileage": 33177,
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-sport-big-bend-edmond-ok/2023-ford-bronco-sport-big-bend-3fmcr9b60prd49190",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2842",
+   "year": 2023,
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "trim": "Limited",
+   "price": 27250,
+   "mileage": 36897,
+   "url": "https://kalidykia.com/for-sale/used-jeep-grand-cherokee-limited-edmond-ok/2023-jeep-grand-cherokee-limited-1c4rjhbg7p8899156",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2636",
+   "year": 2022,
+   "make": "Ford",
+   "model": "Explorer",
+   "trim": "Timberline",
+   "price": 29000,
+   "mileage": 27744,
+   "url": "https://kalidykia.com/for-sale/used-ford-explorer-timberline-edmond-ok/2022-ford-explorer-timberline-1fmsk8jh5ngc15406",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2338",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Tahoe",
+   "trim": "High Country",
+   "price": 43500,
+   "mileage": 72615,
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-tahoe-high-country-edmond-ok/2023-chevrolet-tahoe-high-country-1gnsktkl5pr329866",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2794A",
+   "year": 2025,
+   "make": "Ford",
+   "model": "Bronco",
+   "trim": "Heritage Edition",
+   "price": 49000,
+   "mileage": 14786,
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-heritage-edition-edmond-ok/2025-ford-bronco-heritage-edition-1fmee4dpxslb45226",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

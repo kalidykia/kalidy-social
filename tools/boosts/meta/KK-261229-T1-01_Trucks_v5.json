@@ -1,0 +1,159 @@
+{
+ "post": "KK-261229-T1-01_Trucks_v5",
+ "code": "KK-261229-T1-01",
+ "version": 5,
+ "type": 1,
+ "price_mode": "price",
+ "motif": "trucks",
+ "generated_at": "2026-12-29T12:30:31.410675-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2736": {
+    "amount_financed": 23500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 23500.0,
+    "monthly_payment": 343.19,
+    "total_of_payments": 28827.82,
+    "finance_charge": 5327.82,
+    "method": "standard amortization"
+   },
+   "PC2801A": {
+    "amount_financed": 34000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 34000.0,
+    "monthly_payment": 496.53,
+    "total_of_payments": 41708.34,
+    "finance_charge": 7708.34,
+    "method": "standard amortization"
+   },
+   "PC2790": {
+    "amount_financed": 36750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 36750.0,
+    "monthly_payment": 536.69,
+    "total_of_payments": 45081.81,
+    "finance_charge": 8331.81,
+    "method": "standard amortization"
+   },
+   "PC2846": {
+    "amount_financed": 42250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 42250.0,
+    "monthly_payment": 617.01,
+    "total_of_payments": 51828.75,
+    "finance_charge": 9578.75,
+    "method": "standard amortization"
+   },
+   "K11797A": {
+    "amount_financed": 45750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 45750.0,
+    "monthly_payment": 668.12,
+    "total_of_payments": 56122.25,
+    "finance_charge": 10372.25,
+    "method": "standard amortization"
+   },
+   "PC2531A": {
+    "amount_financed": 46750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 46750.0,
+    "monthly_payment": 682.73,
+    "total_of_payments": 57348.97,
+    "finance_charge": 10598.97,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2736",
+   "year": 2021,
+   "make": "GMC",
+   "model": "Canyon",
+   "trim": "Elevation Standard",
+   "price": 25500,
+   "mileage": 43842,
+   "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-elevation-standard-edmond-ok/2021-gmc-canyon-4wd-elevation-standard-1gth6ben9m1212090",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2801A",
+   "year": 2021,
+   "make": "Ram",
+   "model": "1500",
+   "trim": "Limited",
+   "price": 36000,
+   "mileage": 74129,
+   "url": "https://kalidykia.com/for-sale/used-ram-1500-limited-edmond-ok/2021-ram-1500-limited-1c6srfht8mn602922",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2790",
+   "year": 2023,
+   "make": "Ford",
+   "model": "F-150",
+   "trim": "XLT",
+   "price": 38750,
+   "mileage": 35505,
+   "url": "https://kalidykia.com/for-sale/used-ford-f150-xlt-edmond-ok/2023-ford-f150-xlt-1ftfw1e85pfc72774",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2846",
+   "year": 2023,
+   "make": "Ram",
+   "model": "1500",
+   "trim": "Rebel",
+   "price": 44250,
+   "mileage": 29040,
+   "url": "https://kalidykia.com/for-sale/used-ram-1500-rebel-edmond-ok/2023-ram-1500-rebel-1c6srflt9pn671145",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11797A",
+   "year": 2026,
+   "make": "GMC",
+   "model": "Canyon",
+   "trim": "Denali",
+   "price": 47750,
+   "mileage": 6970,
+   "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-denali-edmond-ok/2026-gmc-canyon-4wd-denali-1gtp2fek4t1141660",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2531A",
+   "year": 2024,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "ZR2",
+   "price": 48750,
+   "mileage": 44341,
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-zr2-edmond-ok/2024-chevrolet-silverado-1500-zr2-3gcudhe88rg407446",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

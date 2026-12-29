@@ -1,0 +1,159 @@
+{
+ "post": "KK-261228-T1-01_Price-Drops",
+ "code": "KK-261228-T1-01",
+ "version": 1,
+ "type": 1,
+ "price_mode": "price",
+ "motif": "savings",
+ "generated_at": "2026-12-28T08:53:42.248376-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2697A": {
+    "amount_financed": 21500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 21500.0,
+    "monthly_payment": 313.98,
+    "total_of_payments": 26374.39,
+    "finance_charge": 4874.39,
+    "method": "standard amortization"
+   },
+   "PC2486A": {
+    "amount_financed": 22000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22000.0,
+    "monthly_payment": 321.28,
+    "total_of_payments": 26987.75,
+    "finance_charge": 4987.75,
+    "method": "standard amortization"
+   },
+   "PC2647A": {
+    "amount_financed": 31500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 31500.0,
+    "monthly_payment": 460.02,
+    "total_of_payments": 38641.55,
+    "finance_charge": 7141.55,
+    "method": "standard amortization"
+   },
+   "PC2769": {
+    "amount_financed": 34500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 34500.0,
+    "monthly_payment": 503.83,
+    "total_of_payments": 42321.7,
+    "finance_charge": 7821.7,
+    "method": "standard amortization"
+   },
+   "PC2750": {
+    "amount_financed": 17500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 17500.0,
+    "monthly_payment": 255.57,
+    "total_of_payments": 21467.53,
+    "finance_charge": 3967.53,
+    "method": "standard amortization"
+   },
+   "PC2744": {
+    "amount_financed": 22500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22500.0,
+    "monthly_payment": 328.58,
+    "total_of_payments": 27601.11,
+    "finance_charge": 5101.11,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2697A",
+   "year": 2020,
+   "make": "Jeep",
+   "model": "Gladiator",
+   "trim": "Sport",
+   "price": 23500,
+   "mileage": 62492,
+   "url": "https://kalidykia.com/for-sale/used-jeep-gladiator-sport-edmond-ok/2020-jeep-gladiator-sport-1c6hjtag8ll201295",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2486A",
+   "year": 2022,
+   "make": "Ford",
+   "model": "Mustang Mach-E",
+   "trim": "Select",
+   "price": 24000,
+   "mileage": 36859,
+   "url": "https://kalidykia.com/for-sale/used-ford-mustang-mach-e-select-edmond-ok/2022-ford-mustang-mach-e-select-3fmtk1rm3nma25204",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2647A",
+   "year": 2023,
+   "make": "Ram",
+   "model": "1500",
+   "trim": "Big Horn",
+   "price": 33500,
+   "mileage": 38596,
+   "url": "https://kalidykia.com/for-sale/used-ram-1500-big-horn-edmond-ok/2023-ram-1500-big-horn-1c6srffm8pn538591",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2769",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "X-Line SX Prestige",
+   "price": 36500,
+   "mileage": 19860,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-x-line-sx-prestige-edmond-ok/2026-kia-sorento-x-line-sx-prestige-5xyrkdjf2tg437024",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2750",
+   "year": 2024,
+   "make": "Chrysler",
+   "model": "Voyager",
+   "trim": "LX",
+   "price": 19500,
+   "mileage": 55019,
+   "url": "https://kalidykia.com/for-sale/used-chrysler-voyager-lx-edmond-ok/2024-chrysler-voyager-lx-2c4rc1cg7rr127991",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2744",
+   "year": 2022,
+   "make": "Ford",
+   "model": "Edge",
+   "trim": "ST-Line",
+   "price": 24500,
+   "mileage": 29594,
+   "url": "https://kalidykia.com/for-sale/used-ford-edge-st-line-edmond-ok/2022-ford-edge-st-line-2fmpk4j90nbb07614",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

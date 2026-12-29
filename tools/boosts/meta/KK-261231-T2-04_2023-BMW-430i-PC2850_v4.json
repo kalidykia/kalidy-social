@@ -1,0 +1,44 @@
+{
+ "post": "KK-261231-T2-04_2023-BMW-430i-PC2850_v4",
+ "code": "KK-261231-T2-04",
+ "version": 4,
+ "type": 2,
+ "price_mode": "monthly",
+ "motif": "newyear",
+ "generated_at": "2026-12-29T11:36:02.731995-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2850": {
+    "amount_financed": 33250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 33250.0,
+    "monthly_payment": 485.58,
+    "total_of_payments": 40788.3,
+    "finance_charge": 7538.3,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2850",
+   "year": 2023,
+   "make": "BMW",
+   "model": "4 Series",
+   "trim": "430i",
+   "price": 35250,
+   "mileage": 34159,
+   "url": "https://kalidykia.com/for-sale/used-bmw-4-series-430i-edmond-ok/2023-bmw-4-series-430i-wba53ap09pcl69230",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

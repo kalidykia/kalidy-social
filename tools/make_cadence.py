@@ -85,7 +85,8 @@ rep("""/* Saving: Auto Cadence's sign-in and database (desk_docs), mirrored to t
 """/* Saving: Auto Cadence's sign-in and database (desk_docs), copied to the Kalidy Social database so the
    GitHub page and the server folder mover see Cadence approvals. Only Auto Cadence is read back. */""")
 rep_re(r"  try\{const r=await fetch\(`\$\{KS\.url\}/rest/v1/\$\{t\}\?select=id,data`[^\n]*", "  // Auto Cadence is the record: reviews made on the open GitHub copy are not read back in")
-rep("const known=['overview','week','day','analytics','log'];", "const known=['overview','week','day','builds','analytics','log'];")
+rep("const known=['overview','week','day','analytics','boosts','log'];", "const known=['overview','week','day','builds','analytics','boosts','log'];")
 rep("}\n</script>\n</body>", "}\n</script>\n" + (X / "builds_script.html").read_text(encoding="utf-8") + "</body>")
+rep("fetch('boosts.json?t='+Date.now(),{cache:'no-store'})", "fetch(BASE+'boosts.json?t='+Date.now(),{cache:'no-store'})")   # Budget & Boosts (2026-12-29)
 (root / "cadence.html").write_text(s, encoding="utf-8")
 print("cadence.html written", len(s))

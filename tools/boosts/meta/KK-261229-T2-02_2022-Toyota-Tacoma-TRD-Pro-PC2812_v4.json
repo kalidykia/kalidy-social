@@ -1,0 +1,44 @@
+{
+ "post": "KK-261229-T2-02_2022-Toyota-Tacoma-TRD-Pro-PC2812_v4",
+ "code": "KK-261229-T2-02",
+ "version": 4,
+ "type": 2,
+ "price_mode": "price",
+ "motif": null,
+ "generated_at": "2026-12-29T11:35:22.958581-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2812": {
+    "amount_financed": 46000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 46000.0,
+    "monthly_payment": 671.77,
+    "total_of_payments": 56428.93,
+    "finance_charge": 10428.93,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2812",
+   "year": 2022,
+   "make": "Toyota",
+   "model": "Tacoma",
+   "trim": "TRD Pro",
+   "price": 48000,
+   "mileage": 21294,
+   "url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

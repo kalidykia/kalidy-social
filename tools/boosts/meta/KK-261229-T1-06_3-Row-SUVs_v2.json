@@ -1,0 +1,159 @@
+{
+ "post": "KK-261229-T1-06_3-Row-SUVs_v2",
+ "code": "KK-261229-T1-06",
+ "version": 2,
+ "type": 1,
+ "price_mode": "monthly",
+ "motif": "default",
+ "generated_at": "2026-12-29T11:34:58.721539-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2670": {
+    "amount_financed": 13500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 13500.0,
+    "monthly_payment": 197.15,
+    "total_of_payments": 16560.66,
+    "finance_charge": 3060.66,
+    "method": "standard amortization"
+   },
+   "PC2715": {
+    "amount_financed": 22500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22500.0,
+    "monthly_payment": 328.58,
+    "total_of_payments": 27601.11,
+    "finance_charge": 5101.11,
+    "method": "standard amortization"
+   },
+   "PC2746": {
+    "amount_financed": 22750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22750.0,
+    "monthly_payment": 332.24,
+    "total_of_payments": 27907.79,
+    "finance_charge": 5157.79,
+    "method": "standard amortization"
+   },
+   "PC2753": {
+    "amount_financed": 24000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24000.0,
+    "monthly_payment": 350.49,
+    "total_of_payments": 29441.18,
+    "finance_charge": 5441.18,
+    "method": "standard amortization"
+   },
+   "K11640A": {
+    "amount_financed": 25000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25000.0,
+    "monthly_payment": 365.09,
+    "total_of_payments": 30667.9,
+    "finance_charge": 5667.9,
+    "method": "standard amortization"
+   },
+   "PC2822": {
+    "amount_financed": 25250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25250.0,
+    "monthly_payment": 368.74,
+    "total_of_payments": 30974.58,
+    "finance_charge": 5724.58,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2670",
+   "year": 2019,
+   "make": "GMC",
+   "model": "Acadia",
+   "trim": "SLT",
+   "price": 15500,
+   "mileage": 86290,
+   "url": "https://kalidykia.com/for-sale/used-gmc-acadia-slt-edmond-ok/2019-gmc-acadia-slt-1gkknmls6kz191246",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2715",
+   "year": 2023,
+   "make": "Ford",
+   "model": "Explorer",
+   "trim": "XLT",
+   "price": 24500,
+   "mileage": 39858,
+   "url": "https://kalidykia.com/for-sale/used-ford-explorer-xlt-edmond-ok/2023-ford-explorer-xlt-1fmsk7dh2pga83231",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2746",
+   "year": 2024,
+   "make": "Buick",
+   "model": "Enclave",
+   "trim": "Premium",
+   "price": 24750,
+   "mileage": 74584,
+   "url": "https://kalidykia.com/for-sale/used-buick-enclave-premium-edmond-ok/2024-buick-enclave-premium-5gaevbkw1rj124047",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2753",
+   "year": 2022,
+   "make": "Cadillac",
+   "model": "XT6",
+   "trim": "Luxury",
+   "price": 26000,
+   "mileage": 52801,
+   "url": "https://kalidykia.com/for-sale/used-cadillac-xt6-luxury-edmond-ok/2022-cadillac-xt6-luxury-1gykpar49nz147527",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11640A",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Traverse",
+   "trim": "Premier",
+   "price": 27000,
+   "mileage": 72378,
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-traverse-premier-edmond-ok/2023-chevrolet-traverse-premier-1gnerkkw0pj310153",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2822",
+   "year": 2023,
+   "make": "Volkswagen",
+   "model": "Atlas",
+   "trim": "3.6L V6 SEL",
+   "price": 27250,
+   "mileage": 49463,
+   "url": "https://kalidykia.com/for-sale/used-volkswagen-atlas-36l-v6-sel-edmond-ok/2023-volkswagen-atlas-36l-v6-sel-1v2br2ca9pc517822",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

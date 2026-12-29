@@ -1,0 +1,159 @@
+{
+ "post": "KK-261228-T1-02_Luxury-for-Less_v2",
+ "code": "KK-261228-T1-02",
+ "version": 2,
+ "type": 1,
+ "price_mode": "monthly",
+ "motif": "default",
+ "generated_at": "2026-12-28T12:33:57.025463-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2839": {
+    "amount_financed": 19750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19750.0,
+    "monthly_payment": 288.42,
+    "total_of_payments": 24227.64,
+    "finance_charge": 4477.64,
+    "method": "standard amortization"
+   },
+   "PC2779": {
+    "amount_financed": 22000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22000.0,
+    "monthly_payment": 321.28,
+    "total_of_payments": 26987.75,
+    "finance_charge": 4987.75,
+    "method": "standard amortization"
+   },
+   "K11819A": {
+    "amount_financed": 24000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24000.0,
+    "monthly_payment": 350.49,
+    "total_of_payments": 29441.18,
+    "finance_charge": 5441.18,
+    "method": "standard amortization"
+   },
+   "PC2412": {
+    "amount_financed": 27000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 27000.0,
+    "monthly_payment": 394.3,
+    "total_of_payments": 33121.33,
+    "finance_charge": 6121.33,
+    "method": "standard amortization"
+   },
+   "PC2819": {
+    "amount_financed": 29000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 29000.0,
+    "monthly_payment": 423.51,
+    "total_of_payments": 35574.76,
+    "finance_charge": 6574.76,
+    "method": "standard amortization"
+   },
+   "PC2615": {
+    "amount_financed": 30750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 30750.0,
+    "monthly_payment": 449.07,
+    "total_of_payments": 37721.51,
+    "finance_charge": 6971.51,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2839",
+   "year": 2019,
+   "make": "Cadillac",
+   "model": "XT4",
+   "trim": "Luxury",
+   "price": 21750,
+   "mileage": 31946,
+   "url": "https://kalidykia.com/for-sale/used-cadillac-xt4-fwd-luxury-edmond-ok/2019-cadillac-xt4-fwd-luxury-1gyazar45kf178437",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2779",
+   "year": 2022,
+   "make": "Audi",
+   "model": "A3",
+   "trim": "Premium Plus",
+   "price": 24000,
+   "mileage": 34413,
+   "url": "https://kalidykia.com/for-sale/used-audi-a3-premium-plus-edmond-ok/2022-audi-a3-premium-plus-wauhudgy4na095476",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11819A",
+   "year": 2023,
+   "make": "Volvo",
+   "model": "XC40",
+   "trim": "Ultimate Dark Theme",
+   "price": 26000,
+   "mileage": 55416,
+   "url": "https://kalidykia.com/for-sale/used-volvo-xc40-ultimate-dark-theme-edmond-ok/2023-volvo-xc40-ultimate-dark-theme-yv4l12ux9p2106603",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2412",
+   "year": 2022,
+   "make": "Lincoln",
+   "model": "Nautilus",
+   "trim": "Reserve",
+   "price": 29000,
+   "mileage": 45555,
+   "url": "https://kalidykia.com/for-sale/used-lincoln-nautilus-reserve-edmond-ok/2022-lincoln-nautilus-reserve-2lmpj8k93nbl25737",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2819",
+   "year": 2023,
+   "make": "Lexus",
+   "model": "NX",
+   "trim": "NX 350",
+   "price": 31000,
+   "mileage": 67852,
+   "url": "https://kalidykia.com/for-sale/used-lexus-nx-nx-350-edmond-ok/2023-lexus-nx-nx-350-2t2agcez0pc026991",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2615",
+   "year": 2024,
+   "make": "BMW",
+   "model": "3 Series",
+   "trim": "330i xDrive",
+   "price": 32750,
+   "mileage": 11816,
+   "url": "https://kalidykia.com/for-sale/used-bmw-3-series-330i-xdrive-edmond-ok/2024-bmw-3-series-330i-xdrive-3mw89ff07r8e16890",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

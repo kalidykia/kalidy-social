@@ -1,0 +1,44 @@
+{
+ "post": "KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860_v4",
+ "code": "KK-261229-T2-04",
+ "version": 4,
+ "type": 2,
+ "price_mode": "monthly",
+ "motif": null,
+ "generated_at": "2026-12-29T11:35:44.937083-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2860": {
+    "amount_financed": 40250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 40250.0,
+    "monthly_payment": 587.8,
+    "total_of_payments": 49375.32,
+    "finance_charge": 9125.32,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2860",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Carnival Hybrid",
+   "trim": "SX",
+   "price": 42250,
+   "mileage": 17429,
+   "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

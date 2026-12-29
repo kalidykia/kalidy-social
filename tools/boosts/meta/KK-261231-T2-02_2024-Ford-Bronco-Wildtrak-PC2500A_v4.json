@@ -1,0 +1,44 @@
+{
+ "post": "KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A_v4",
+ "code": "KK-261231-T2-02",
+ "version": 4,
+ "type": 2,
+ "price_mode": "price",
+ "motif": "newyear",
+ "generated_at": "2026-12-29T11:35:57.526444-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2500A": {
+    "amount_financed": 44000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 44000.0,
+    "monthly_payment": 642.57,
+    "total_of_payments": 53975.5,
+    "finance_charge": 9975.5,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2500A",
+   "year": 2024,
+   "make": "Ford",
+   "model": "Bronco",
+   "trim": "Wildtrak",
+   "price": 46000,
+   "mileage": 13184,
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-wildtrak-edmond-ok/2024-ford-bronco-wildtrak-1fmee2bp0rla23203",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}

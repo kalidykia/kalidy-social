@@ -1,0 +1,159 @@
+{
+ "post": "KK-261231-T1-01_New-Year-New-Ride_v3",
+ "code": "KK-261231-T1-01",
+ "version": 3,
+ "type": 1,
+ "price_mode": "monthly",
+ "motif": "newyear",
+ "generated_at": "2026-12-29T11:49:54.735649-06:00",
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2758": {
+    "amount_financed": 22000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22000.0,
+    "monthly_payment": 321.28,
+    "total_of_payments": 26987.75,
+    "finance_charge": 4987.75,
+    "method": "standard amortization"
+   },
+   "RL1175": {
+    "amount_financed": 26500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 26500.0,
+    "monthly_payment": 387.0,
+    "total_of_payments": 32507.97,
+    "finance_charge": 6007.97,
+    "method": "standard amortization"
+   },
+   "PC2811A": {
+    "amount_financed": 23250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 23250.0,
+    "monthly_payment": 339.54,
+    "total_of_payments": 28521.15,
+    "finance_charge": 5271.15,
+    "method": "standard amortization"
+   },
+   "PC2798": {
+    "amount_financed": 28500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 28500.0,
+    "monthly_payment": 416.21,
+    "total_of_payments": 34961.4,
+    "finance_charge": 6461.4,
+    "method": "standard amortization"
+   },
+   "PC2768": {
+    "amount_financed": 33000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 33000.0,
+    "monthly_payment": 481.92,
+    "total_of_payments": 40481.63,
+    "finance_charge": 7481.63,
+    "method": "standard amortization"
+   },
+   "K11074B": {
+    "amount_financed": 34500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 34500.0,
+    "monthly_payment": 503.83,
+    "total_of_payments": 42321.7,
+    "finance_charge": 7821.7,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "vehicles": [
+  {
+   "stock_number": "PC2758",
+   "year": 2026,
+   "make": "Jeep",
+   "model": "Compass",
+   "trim": "Latitude Altitude",
+   "price": 24000,
+   "mileage": 12241,
+   "url": "https://kalidykia.com/for-sale/used-jeep-compass-latitude-altitude-edmond-ok/2026-jeep-compass-latitude-altitude-3c4njdbn0tt163144",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "RL1175",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "EX",
+   "price": 28500,
+   "mileage": 6656,
+   "url": "https://kalidykia.com/for-sale/used-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df0tg441240",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2811A",
+   "year": 2025,
+   "make": "Ford",
+   "model": "Bronco Sport",
+   "trim": "Big Bend",
+   "price": 25250,
+   "mileage": 34790,
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-sport-big-bend-edmond-ok/2025-ford-bronco-sport-big-bend-3fmcr9bn6srf21738",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2798",
+   "year": 2025,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid XLE",
+   "price": 30500,
+   "mileage": 57126,
+   "url": "https://kalidykia.com/for-sale/used-toyota-rav4-hybrid-xle-edmond-ok/2025-toyota-rav4-hybrid-xle-4t3rwrfv2su164670",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "PC2768",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "SX",
+   "price": 35000,
+   "mileage": 16909,
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-sx-edmond-ok/2026-kia-sorento-sx-5xyrk4jf8tg429073",
+   "monthly": null,
+   "condition": null
+  },
+  {
+   "stock_number": "K11074B",
+   "year": 2026,
+   "make": "Toyota",
+   "model": "Camry",
+   "trim": "XSE",
+   "price": 36500,
+   "mileage": 4121,
+   "url": "https://kalidykia.com/for-sale/used-toyota-camry-xse-edmond-ok/2026-toyota-camry-xse-4t1daackxtu279189",
+   "monthly": null,
+   "condition": null
+  }
+ ],
+ "lease": null
+}
