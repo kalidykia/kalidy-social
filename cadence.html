@@ -430,7 +430,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ST={pending:'Pending Review',approved:'Approved',posted:'Posted',revisions:'Needs Changes',denied:'Denied / Not Posted'};
 const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisions:'var(--warn)',denied:'var(--bad)'};
 const OLD={gm:'pending',saved:'pending',scheduled:'approved',published:'posted',missed:'denied'}; // statuses saved by the first version
-const TYPES={1:'Inventory slideshow',2:'Vehicle highlight',3:'Sold / deliveries',4:'Five-star review'};
+const TYPES={1:'Inventory slideshow',2:'Vehicle highlight',3:'Sold / deliveries',4:'Five-star review',5:'New car $0 down lease'};
 const BTN=[['Approve','approved','primary'],['Mark posted','posted',''],['Needs changes','revisions',''],['Deny / not posted','denied','danger'],['Back to pending','pending','']];
 let ver=1,data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=null,me=null,names={},open=null,slideI=0,capTab='ig',kind='feedback';
 
