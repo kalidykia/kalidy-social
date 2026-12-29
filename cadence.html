@@ -74,6 +74,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
  <div class="brand"><i></i><b>Kalidy Social</b><span>Content operations</span></div>
  <div class="find"><input id="findIn" type="search" placeholder="Find a post code or title" aria-label="Find a post by code or title" autocomplete="off"><ul id="findOut" hidden></ul></div>
  <nav class="nav" id="nav">
+  <a href="#day-mon" id="navToday" class="navtoday">Today <small id="navTodayDate"></small></a>
   <a href="#overview">Overview</a>
   <a href="#week">This week <small id="navWeek"></small></a>
   <a class="sub" href="#day-mon">Monday</a><a class="sub" href="#day-tue">Tuesday</a><a class="sub" href="#day-wed">Wednesday</a><a class="sub" href="#day-thu">Thursday</a><a class="sub" href="#day-fri">Friday</a>
@@ -184,7 +185,7 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .vf{list-style:none;margin:0;padding:0}.vf li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}.vf li:last-child{border-bottom:0}
 .vf .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}.vf .ok .ic{background:#1f8a4c22;color:#1f8a4c}.vf .warn .ic{background:#b4530922;color:#b45309}.vf .info .ic{background:var(--sunk);color:var(--muted)}
 .vf .sm{display:block;color:var(--muted);font-size:12px}.vf a{color:inherit}
-.chkm{display:block;font-size:11.5px;font-weight:600;margin-top:3px}.chkm.ok{color:#1d7a46}.chkm.bad{color:#9a5b00}
+.chkm{display:block;font-size:11.5px;font-weight:600;margin-top:3px}.cklist{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}.ckh{font-weight:700;margin-bottom:4px;color:var(--muted)}.ckstale{color:#9a5b00}.ckrow{display:flex;gap:8px;align-items:flex-start;padding:3px 0}.ck{flex:0 0 18px;height:18px;border-radius:50%;text-align:center;font-size:12px;line-height:18px;font-weight:800}.ck.y{background:#dff3e6;color:#1d7a46}.ck.n{background:#3a2a00;color:#ffd27a}.ck.q{background:#eef0f3;color:#6b7280}.ckd{display:block;color:var(--muted);font-size:12px}.msrpbadge{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:5px;background:#3a2a00;color:#ffd27a;font-size:11.5px;font-weight:800;letter-spacing:.03em}.note.msrp{background:#fff1c9;border:2px solid #c98a00;color:#3a2a00}.note.msrp b{font-size:15px}.note.msrp ul{margin:6px 0 6px 18px;padding:0}.note.msrp.ack{border-width:1px;background:#fff8e6}.chkm.msrpm{color:#8a5a00}.chkm.ok{color:#1d7a46}.chkm.bad{color:#9a5b00}
 .chk.ok{font-size:13px;color:#1d7a46;font-weight:600}.note.chk.bad{background:#fff4df;border:1px solid #e9b65c;color:#5b3a00}.note.chk.bad ul{margin:6px 0 6px 18px;padding:0}
 .rkhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .rkbest{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.rkb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--sunk);border:0;border-radius:6px;padding:8px 10px;cursor:pointer;text-align:left;max-width:240px;font:inherit}
@@ -229,6 +230,10 @@ main{padding:26px 32px 70px;display:flex;flex-direction:column;gap:18px;max-widt
 .daynav{display:flex;gap:8px;flex-wrap:wrap}
 .daynav a{min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px}
 .daynav a[aria-current=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.daynav a.istoday{font-weight:700;box-shadow:inset 0 -3px 0 var(--accent,#05141F)}.daynav a.gotoday{background:#fff4df;border-color:#e9b65c;font-weight:700}
+.wksel{display:inline-flex;align-items:center;gap:4px;margin-right:6px}.wkarrow{min-width:40px;justify-content:center;font-size:20px}.wkarrow.off{opacity:.35;pointer-events:none}
+.wklab{display:inline-flex;flex-direction:column;align-items:center;font-weight:700;font-size:13.5px;line-height:1.1;padding:0 6px}.wklab small{font-weight:500;color:var(--muted);font-size:11.5px}
+.nav a.navtoday{font-weight:700}.nav a.navtoday small{display:block;font-weight:500;opacity:.75;font-size:11.5px}
 .posts{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%}
 .card:hover{border-color:var(--accent)}
@@ -445,6 +450,8 @@ let wkMon=null;
 function curWeek(){const D=data.days,t=(D.find(d=>d.key===todayKey)||D[0]).date;return monOf(t)}
 function weekDays(m){return data.days.filter(d=>monOf(d.date)===m)}
 function setNav(){if(!data.days.length)return;const m=curWeek();if(!wkMon)wkMon=m;const ds=weekDays(m);
+ const tdd=dayOf(todayKey);$('navToday').href='#day-'+todayKey;$('navTodayDate').textContent=tdd?new Date(tdd.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'';
+ $('navToday').setAttribute('aria-current',location.hash==='#day-'+todayKey?'page':'false');
  document.querySelectorAll('#nav a.sub').forEach((a,i)=>{const d=ds[i];if(d){a.href='#day-'+d.key;a.hidden=false}else a.hidden=true})}
 function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
  const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
@@ -505,8 +512,26 @@ function renderOverview(){
  if(log){$('logSum').textContent=log.summary;$('logBody').textContent=log.body}
 }
 /* Posts the team made outside the system: found by the analytics refresh (Facebook/Instagram posts not linked to a dashboard post) */
-const chkOf=p=>{const c=status[p.id]?.check;return c&&c.v===latest(p)?c:null};
+const chkOf=p=>{const st=status[p.id]||{},c=st.check;if(!(c&&c.v===latest(p)))return null;
+ /* an approval made after the check, for this version, settles a "approve the newest version" hold */
+ if(st.status==='approved'&&(st.v||0)===latest(p)&&st.at>c.at&&c.issues?.length){const rest=c.issues.filter(i=>!/^approved V\d+, but the newest version/.test(i));
+  if(rest.length!==c.issues.length)return{...c,issues:rest,ok:!rest.length,items:(c.items||[]).map(i=>i.key==='approval'?{...i,ok:true,detail:''}:i)}}
+ return c};
 const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+/* Checklist (Marketing 2026-12-29): every check the post check ran on this version, with when it last ran */
+const CHK_STALE_MIN=120;
+const chkAge=c=>c?Math.round((Date.now()-new Date(c.at))/60000):null;
+const checklist=p=>{const c=chkOf(p),raw=status[p.id]?.check;if(['posted','denied'].includes(stOf(p))||!p.real)return'';
+ if(!c)return`<div class="cklist"><div class="ckh">Checks</div><div class="ckrow"><span class="ck q">–</span>${raw?`Last checked V${raw.v}; V${latest(p)} hasn't been checked yet. The next post check (or the one 30 minutes before it goes out) covers it.`:"Not checked yet. The post check runs at 6 AM, 12 PM and 30 minutes before each post."}</div></div>`;
+ const age=chkAge(c),stale=age>CHK_STALE_MIN,its=c.items||[];
+ return`<div class="cklist"><div class="ckh">Checks on V${c.v} · ${esc(chkTime(c))}${c.kind==='pre-post'?' (before posting)':''}${stale?` · <b class="ckstale">${Math.round(age/60)}h old</b>`:''}</div>`+
+  (its.length?its.map(i=>`<div class="ckrow"><span class="ck ${i.ok===true?'y':i.ok===false?'n':'q'}">${i.ok===true?'✓':i.ok===false?'✗':'!'}</span><span>${esc(i.label)}${i.detail?`<span class="ckd">${esc(i.detail)}</span>`:''}</span></div>`).join(''):`<div class="ckrow"><span class="ck ${c.ok?'y':'n'}">${c.ok?'✓':'✗'}</span>Availability, prices, miles and finance terms</div>`)+`</div>`};
+const approveWarn=p=>{const c=chkOf(p),w=[];
+ if(!c)w.push(`V${latest(p)} hasn't been through the post check yet`);
+ else{if(chkAge(c)>CHK_STALE_MIN)w.push(`the last check was ${Math.round(chkAge(c)/60)} hours ago`);
+  for(const i of c.items||[])if(i.ok===false&&i.key!=='approval')w.push(i.label+(i.detail?': '+i.detail:''));
+  if(!(c.items||[]).length&&c.issues?.length)w.push(...c.issues)}
+ return w};
 const fmtD=x=>new Date(x+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const flagsOf=p=>(AN?.postcheck?.flags||[]).filter(f=>f.post===p.id||(p.code&&f.code===p.code));
 /* what the morning check knows about a post: carried over from an earlier day, marked Posted by the check, or flagged */
@@ -516,7 +541,11 @@ const autoLine=(p,full)=>{const st=status[p.id]||{},ap=st.auto_posted,out=[];
  else if(p.moved&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Carried over from ${esc(fmtD(p.orig_date))}.</b> It wasn't found on Facebook or Instagram, so it rides on today. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">↪ Carried over from ${esc(fmtD(p.orig_date))}</span>`);
  flagsOf(p).forEach(f=>out.push(full?`<div class="note chk"><b>Flagged by the morning check:</b> ${esc(f.text)}</div>`:`<span class="chkm bad">! ${esc(f.text)}</span>`));
  return out.join('')};
+const msrpLine=(p,full)=>{const c=chkOf(p);if(!c?.msrp?.length)return'';const ack=c.msrp_ack;
+ if(ack)return full?`<div class="note msrp ack"><b>Price at or above MSRP: approved anyway</b> by ${esc(ack.by||'someone')} (${esc(chkTime(ack))}).<ul>${c.msrp.map(i=>`<li>${esc(i.replace(/^PRICE AT OR ABOVE MSRP: /,''))}</li>`).join('')}</ul></div>`:`<span class="chkm msrpm">⚠ Price ≥ MSRP (approved anyway)</span>`;
+ return full?`<div class="note msrp"><b>⚠ ON HOLD: PRICE AT OR ABOVE MSRP</b><ul>${c.msrp.map(i=>`<li>${esc(i.replace(/^PRICE AT OR ABOVE MSRP: /,''))}</li>`).join('')}</ul>Check with sales before this goes out. Approving it now marks the price as known and lets it move forward.</div>`:`<span class="msrpbadge">⚠ ON HOLD: PRICE ≥ MSRP</span>`};
 const chkLine=(p,full)=>{if(['posted','denied'].includes(stOf(p)))return'';
+ const mz=msrpLine(p,full);if(mz&&!chkOf(p).msrp_ack)return mz+(full?'':'');
  const rm=status[p.id]?.remade||null;
  if(rm&&rm.version>=latest(p)){const known=(p.versions||[]).some(x=>x.v===rm.version);
   const pc=!rm.reason||rm.reason==='price change';
@@ -555,7 +584,12 @@ function renderDay(k){
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
  $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length&&d.date<isoLocal(new Date())?' · nothing went out this day':'');
- $('dayNav').innerHTML=data.days.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}">${esc(x.name.slice(0,3))}</a>`).join('');
+ {const ms=[...new Set(data.days.map(x=>monOf(x.date)))].sort(),wm=monOf(d.date),wi=ms.indexOf(wm),wd=weekDays(wm),idx=wd.findIndex(x=>x.key===d.key);
+  const jump=m=>{if(!m)return'';const w=weekDays(m);return(w[idx]||w[0]).key};
+  const wlab=wm===curWeek()?'This week':(wm<curWeek()?'Last week':'Next week');
+  $('dayNav').innerHTML=`<span class="wksel"><a class="wkarrow${wi>0?'':' off'}" href="${wi>0?'#day-'+jump(ms[wi-1]):'#'}" aria-label="Previous week">‹</a><span class="wklab">${esc(wlab)}<small>${esc(new Date(wm+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</small></span><a class="wkarrow${wi<ms.length-1?'':' off'}" href="${wi<ms.length-1?'#day-'+jump(ms[wi+1]):'#'}" aria-label="Next week">›</a></span>`+
+   wd.map(x=>`<a href="#day-${x.key}" aria-current="${x.key===d.key}"${x.key===todayKey?' class="istoday"':''}>${esc(x.name.slice(0,3))} ${new Date(x.date+'T12:00:00').getDate()}</a>`).join('')+
+   (d.key!==todayKey?`<a href="#day-${todayKey}" class="gotoday">Today</a>`:'')}
  $('dayPosts').innerHTML=dp.map(card).join('')+humanBlock(d.date,true);
 }
 /* Live analytics: saved by the analytics builder (Composio) into the dashboard database. */
@@ -642,7 +676,9 @@ function renderAnalytics(){renderLog();renderRank();renderWW();
 }
 function loadAnalytics(){fetch(AN_URL,{headers:{apikey:AN_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AN=j[0]?.data||null;anErr=!AN;render()}).catch(()=>{anErr=true;render()})}
 loadAnalytics();setInterval(loadAnalytics,15*60*1000);
-function view(){
+let postLinkDone=false;
+function view(){if(!postLinkDone&&data.posts.length){postLinkDone=true;const ph=location.hash.match(/^#post-(.+)$/);   /* #post-<id> links open that post (2026-12-29) */
+ if(ph){const pp=data.posts.find(x=>x.id===decodeURIComponent(ph[1]));history.replaceState(null,'',pp?'#day-'+((data.days.find(x=>x.date===pp.id.slice(0,10))||{}).key||todayKey):'#overview');view();if(pp)openPost(pp.id);return}}
  const h=location.hash.slice(1)||'overview',v=h.startsWith('day-')?'day':h;
  const known=['overview','week','day','builds','analytics','log'];const vv=known.includes(v)?v:'overview';
  for(const k of known)$('v-'+k).hidden=k!==vv;
@@ -688,7 +724,7 @@ function drawPost(){
  $('pvWhen').innerHTML=(p.code?`<span class="pcode" title="Post code">${esc(p.code)}</span> · `:'')+esc(`${dayOf(p.day).name}, ${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})} `+(realT(p)?` · posted ${realT(p)}`:''))+(p.real?` · <label class="mvl">Move to <select id="pvMove" aria-label="Move this post to another day">${data.days.map(d=>`<option value="${d.date}"${d.date===p.date?' selected':''}>${esc(d.name)} ${new Date(d.date+'T12:00:00').getDate()}</option>`).join('')}</select></label>`:'');
  $('pvTitle').textContent=p.real?p.title:p.theme;
  $('pvFacts').innerHTML=[`Type ${p.type}: ${TYPES[p.type]}`,p.platforms.join(' + '),p.real?p.detail:'Placeholder until generated'].map(x=>`<span>${esc(x)}</span>`).join('');
- $('pvNote').innerHTML=(p.code&&perfBadge(p.code,true)?`<div>${perfBadge(p.code,true)}</div>`:'')+(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+autoLine(p,true)+chkLine(p,true);
+ $('pvNote').innerHTML=(p.code&&perfBadge(p.code,true)?`<div>${perfBadge(p.code,true)}</div>`:'')+(p.waiting&&!status[p.id]?`<div class="note">${esc(p.waiting)}</div>`:'')+autoLine(p,true)+chkLine(p,true)+checklist(p);
  const r=status[p.id],stale=r&&(r.v||1)<L&&s==='pending'&&(OLD[r.status]||r.status)!=='pending';
  $('pvStatus').innerHTML=chip(s)+(stale?` <span class="muted" style="font-size:12.5px">V${L} is new since this was marked ${esc(ST[OLD[r.status]||r.status])} on V${r.v||1}</span>`:'')+(!stale&&status[p.id]?.by?` <span class="muted" style="font-size:12.5px">by ${esc(nm(status[p.id].by))}, ${esc(ago(status[p.id].at))}</span>`:'');
  $('pvActions').innerHTML=p.real&&ver!==L?`<span class="muted" style="font-size:13.5px">You're viewing V${ver}. Switch to V${L} to approve or mark it.</span>`:s==='waiting'?'<span class="muted" style="font-size:13.5px">Actions open once the system generates this post.</span>':
@@ -713,9 +749,10 @@ const WKD=[1,2,3,4,5],NO_RUN=['2026-12-25','2027-01-01'];
 const TASKS=[
  {k:'inventory',n:'Website inventory pull',d:'Prices, new arrivals and sold cars from kalidykia.com',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
  {k:'cadence',n:'Auto Cadence build sheets',d:'Window stickers / features for every car (read-only)',t:['06:00','12:00'],days:WKD,on:'vid1 (Task Scheduler)'},
- {k:'recheck',n:'Morning post check',d:"Re-checks today's posts (moved ones too) against the fresh inventory: holds any post whose car sold or whose price, miles or finance terms changed",t:['06:00','12:00'],days:WKD,on:'vid1 (right after the inventory pull)'},
+ {k:'recheck',n:'Morning post check',d:"Re-checks today's posts (moved ones too) against the fresh inventory: holds any post whose car sold or whose price, miles or finance terms changed, and checks every number on the post against its source",t:['06:00','12:00'],days:WKD,on:'vid1 (right after the inventory pull)'},
+ {k:'prepost',n:'Pre-post check',d:"Every 30 minutes: fresh website pull, then every post due in the next 45 minutes is re-checked (availability, price, MSRP, every number on the post, reviews, approval is for the newest version)",t:['08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'],days:WKD,on:'vid1'},
  {k:'reviews',n:'New Google reviews',d:'Five-star reviews sorted for review posts (Composio)',t:['06:23'],days:WKD,on:'Claude scheduled task'},
- {k:'analytics',n:'Analytics refresh + posted check',d:'Facebook, Instagram and Search Console numbers; links every post that went out to its draft and marks it Posted if nobody did',t:['05:41','14:41'],days:WKD,on:'Claude scheduled task'},
+ {k:'analytics',n:'Analytics refresh + posted check',d:'Facebook, Instagram and Search Console numbers; links every post that went out to its draft and marks it Posted if nobody did (every hour)',t:['05:41','06:41','07:41','08:41','09:41','10:41','11:41','12:41','13:41','14:41','15:41','16:41','17:41','18:41','19:41'],days:WKD,on:'Claude scheduled task'},
  {k:'photos',n:'Customer delivery photos',d:'Kalidy Kia page tags, Corey, Kobe, Kellen (Facebook)',t:['12:47'],days:[1,4],on:'Claude scheduled task (needs Chrome open)'},
  {k:'cleanup',n:'Weekly folder tidy-up',d:'Moves old versions, caches and duplicates; report in 07 - Daily Reports',t:['12:00'],days:[5],on:'vid1 (with the noon pull)'},
  {k:'generate',n:'Generate drafts',d:'Builds the day\u2019s posts into Pending Review',t:['07:00'],days:WKD,on:'Manual this week',manual:true},
@@ -831,7 +868,9 @@ function needName(){if(me)return false;if(!me){toast('Add your name first so the
 async function addComment(c){c.id=uid();c.at=new Date().toISOString();c.by=me;if(open?.real&&c.v==null)c.v=ver;
  if(db){try{await db.doc('comments/'+c.id).set(c)}catch(e){toast('That didn\'t save. Sign in to Auto Cadence again and retry.');return false}}else{comments.push(c);drawCmts();render()}return true}
 $('pvActions').addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||!open)return;if(needName())return;const from=stOf(open),to=b.dataset.to;b.disabled=true;
- const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open),...(status[open.id]?.on?{on:status[open.id].on}:{})};
+ const prevSt=status[open.id]||{};
+ if(to==='approved'){const w=approveWarn(open);if(w.length&&!confirm('Before approving V'+latest(open)+':\n\n- '+w.join('\n- ')+'\n\nApprove anyway?')){b.disabled=false;return}}
+ const rec={status:to,by:me,at:new Date().toISOString(),v:latest(open),...(prevSt.on?{on:prevSt.on}:{}),...(prevSt.check?{check:prevSt.check}:{}),...(prevSt.remade?{remade:prevSt.remade}:{})};
  if(db){try{await db.doc('posts/'+open.id).set(rec)}catch(err){toast('That didn\'t save. Sign in to Auto Cadence again and retry.');b.disabled=false;return}}else{status[open.id]=rec}
  await addComment({post:open.id,kind:'status',from,to});
  if(!db){drawPost();render()}toast(ST[to]);
