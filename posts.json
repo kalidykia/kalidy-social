@@ -3815,14 +3815,14 @@
    "code": "KK-261229-T2-07",
    "detail": "BG20 Clear Sky · new car · lease $329/mo, $0 down",
    "slides": [
-    "img/d1229-7v5-1.jpg",
-    "img/d1229-7v5-2.jpg",
-    "img/d1229-7v5-3.jpg",
-    "img/d1229-7v5-4.jpg",
-    "img/d1229-7v5-5.jpg",
-    "img/d1229-7v5-6.jpg",
-    "img/d1229-7v5-7.jpg",
-    "img/d1229-7v5-8.jpg"
+    "img/d1229-7v6-1.jpg",
+    "img/d1229-7v6-2.jpg",
+    "img/d1229-7v6-3.jpg",
+    "img/d1229-7v6-4.jpg",
+    "img/d1229-7v6-5.jpg",
+    "img/d1229-7v6-6.jpg",
+    "img/d1229-7v6-7.jpg",
+    "img/d1229-7v6-8.jpg"
    ],
    "caption": {
     "ig": "Brand new 2027 Kia K4 LXS for $329/mo with $0 down. 🔑\n\nAurora Black Pearl over a black interior, a 2.0L four-cylinder rated up to 39 MPG highway, a dual-screen dash and charging ports up front. Swipe for the details and the window sticker.\n\nStock K11944 – lease for $329/mo, $0 down\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nLease for 36 months at 10,000 miles per year. Tax, title, license, first payment and acquisition fee due at signing. With approved credit. See dealer for details.\n\n#kalidykia #kiak4 #kia #edmondok #newkia",
@@ -4013,6 +4013,46 @@
      ],
      "at": "2026-12-29T10:40:28.923079-06:00",
      "note": "Rear 3/4 slide boxed (title banner, bigger car with the Kalidy plate, callout panel).",
+     "attrs": {
+      "background": "BG15 Orange Split",
+      "price_mode": "lease",
+      "motif": null,
+      "banner": "owners_heads",
+      "vehicles": 1,
+      "condition": "new"
+     }
+    },
+    {
+     "v": 6,
+     "folder": "KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6",
+     "slides": [
+      "img/d1229-7v6-1.jpg",
+      "img/d1229-7v6-2.jpg",
+      "img/d1229-7v6-3.jpg",
+      "img/d1229-7v6-4.jpg",
+      "img/d1229-7v6-5.jpg",
+      "img/d1229-7v6-6.jpg",
+      "img/d1229-7v6-7.jpg",
+      "img/d1229-7v6-8.jpg"
+     ],
+     "slides_n": 8,
+     "caption": {
+      "ig": "Brand new 2027 Kia K4 LXS for $329/mo with $0 down. 🔑\n\nAurora Black Pearl over a black interior, a 2.0L four-cylinder rated up to 39 MPG highway, a dual-screen dash and charging ports up front. Swipe for the details and the window sticker.\n\nStock K11944 – lease for $329/mo, $0 down\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nLease for 36 months at 10,000 miles per year. Tax, title, license, first payment and acquisition fee due at signing. With approved credit. See dealer for details.\n\n#kalidykia #kiak4 #kia #edmondok #newkia",
+      "fb": "Brand new 2027 Kia K4 LXS for $329/mo with $0 down. 🔑\n\nAurora Black Pearl over a black interior, a 2.0L four-cylinder rated up to 39 MPG highway, a dual-screen dash and charging ports up front. Swipe for the details and the window sticker.\n\nStock K11944 – lease for $329/mo, $0 down\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nLease for 36 months at 10,000 miles per year. Tax, title, license, first payment and acquisition fee due at signing. With approved credit. See dealer for details."
+     },
+     "files": [
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/01.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/02.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/03.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/04.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/05.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/06.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/07.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/08.jpg",
+      "dl/KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v6/caption.txt"
+     ],
+     "at": "2026-12-29T11:05:13-06:00",
+     "note": "New plate: straight-on photo of the real Kalidy plate, matched to the car's light and sharpness.",
      "attrs": {
       "background": "BG15 Orange Split",
       "price_mode": "lease",
