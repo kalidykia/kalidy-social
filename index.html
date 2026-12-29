@@ -474,6 +474,7 @@ const flagsOf=p=>(AN?.postcheck?.flags||[]).filter(f=>f.post===p.id||(p.code&&f.
 /* what the morning check knows about a post: carried over from an earlier day, marked Posted by the check, or flagged */
 const autoLine=(p,full)=>{const st=status[p.id]||{},ap=st.auto_posted,out=[];
  if(ap&&stOf(p)==='posted')out.push(full?`<div class="note chk"><b>Marked Posted by the morning check.</b> ${esc(ap.note)}</div>`:`<span class="chkm" style="color:var(--muted)">✓ Marked Posted by the morning check${ap.was==='revisions'?' (went out while marked Needs changes)':''}</span>`);
+ else if(p.moved&&status[p.id]?.on&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Pushed from ${esc(fmtD(p.orig_date))}.</b> ${esc(status[p.id].push_note||'Moved to this day on purpose.')}</div>`:`<span class="chkm" style="color:var(--muted)">→ Pushed from ${esc(fmtD(p.orig_date))}</span>`);
  else if(p.moved&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Carried over from ${esc(fmtD(p.orig_date))}.</b> It wasn't found on Facebook or Instagram, so it rides on today. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">↪ Carried over from ${esc(fmtD(p.orig_date))}</span>`);
  flagsOf(p).forEach(f=>out.push(full?`<div class="note chk"><b>Flagged by the morning check:</b> ${esc(f.text)}</div>`:`<span class="chkm bad">! ${esc(f.text)}</span>`));
  return out.join('')};
@@ -719,7 +720,7 @@ function renderVerify(){const el=$('vfList');if(!el||!data.days.length)return;co
  (pc?.flags||[]).forEach(f=>li('warn',`${byId[f.post]?go(byId[f.post]):esc(f.title||f.code)}: ${esc(f.text)}`));
  const reps=(AN?.unplanned||[]).filter(u=>u.repeat_of&&u.date>=isoLocal(new Date(Date.now()-7*864e5)));
  /* 3. earlier posts that never went out (carried to today) */
- const carried=real.filter(p=>p.moved&&p.date===today&&!['posted','denied'].includes(stOf(p)));
+ const carried=real.filter(p=>p.moved&&!status[p.id]?.on&&p.date===today&&!['posted','denied'].includes(stOf(p)));
  li(carried.length?'info':'ok',carried.length?`${carried.length} carried over to today (not found on Facebook or Instagram)`:'No posts carried over from earlier days',carried.map(p=>`${go(p)} (from ${esc(fmtD(p.orig_date))})`).join(' · '));
  /* 4. price check of today's posts */
  const tp=real.filter(p=>p.date===today&&!['posted','denied'].includes(stOf(p))),unchk=tp.filter(p=>!(status[p.id]?.check?.at||status[p.id]?.remade?.at)||isoLocal(new Date(status[p.id].check?.at||status[p.id].remade.at))!==today);
