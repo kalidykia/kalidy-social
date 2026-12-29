@@ -1,7 +1,7 @@
 name: Build Auto Cadence page
 on:
   push:
-    paths: ["index.html", "tools/make_cadence.py"]
+    paths: ["index.html", "tools/make_cadence.py", ".github/workflows/cadence.yml"]
 permissions:
   contents: write
 concurrency:            # one rebuild at a time; a newer push replaces a waiting one
@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # full history so the rebase below works
       - run: python3 tools/make_cadence.py
       - run: |
           if ! git diff --quiet cadence.html; then
