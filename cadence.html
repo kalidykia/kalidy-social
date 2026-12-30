@@ -314,18 +314,48 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="v-boosts" hidden>
  <div class="top"><div><h1>Budget &amp; Boosts</h1><p id="boNote" hidden></p></div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="boCsv">Download ledger (CSV)</button></div></div>
  <div class="bosim"><b>Simulation, still being built.</b> Nothing on this page spends money or changes an ad. It shows what the system <i>would</i> boost, for how much and to whom, so the plan can be checked before Meta is connected for real.</div>
- <div class="kpis" id="boKpis"></div>
- <div class="panel" style="margin-top:16px" id="boAlertP"><h3 style="margin-top:0">Stop or fix these ads</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Ads running now, checked against this afternoon's website inventory. Stopping or editing them is done in Ads Manager or Business Suite (the system can only read).</p><div id="boAlerts"></div></div>
- <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Running now</h3><div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Made by</th><th>Goal</th><th class="n">$/day</th><th class="n">Spent</th><th class="n">Views</th><th class="n">Results</th><th class="n">Cost / result</th><th>Check</th></tr></thead><tbody id="boLive"></tbody></table></div><p class="muted" id="boOther" style="font-size:12.5px;margin:8px 0 0"></p></div>
- <div class="panel" style="margin-top:16px" id="stopP"><div class="rkhead"><h3 style="margin:0">Auto-stopper</h3><span class="chip s-revisions" id="stopMode">Not set up yet</span></div>
-  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Every 10 minutes (7 AM to 10 PM, every day) vid1 checks the website and pauses any boosted ad whose car sold. It only pauses: it never edits, restarts, deletes or spends. Single-car ad: paused when the car sells. Group ad: paused when 2 or more of its cars sell. Price changes: flagged only. Group and price rules are waiting on management before it's switched on.</p>
+ <div class="panel" id="boBudgetP"><div class="rkhead"><h3 style="margin:0">Monthly budget</h3><button class="btn" type="button" id="boReset" style="min-height:32px;padding:4px 12px">Reset to defaults</button></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 12px">Type a budget and the plan below re-runs. Saved in this browser only.</p>
+  <div class="bofields">
+   <label>Used cars, per month<span class="boin"><i>$</i><input type="number" min="0" step="100" id="boInUsed" inputmode="numeric"></span></label>
+   <label>New cars, per month<span class="boin"><i>$</i><input type="number" min="0" step="100" id="boInNew" inputmode="numeric"></span></label>
+   <label>Each boost runs<select id="boInFlight"><option value="5">5 days</option><option value="7">7 days</option><option value="10">10 days</option><option value="14">14 days</option></select></label>
+   <label>Held back to extend winners<span class="boin"><input type="number" min="0" max="50" step="5" id="boInReserve" inputmode="numeric"><i>%</i></span></label>
+   <label>Most boosts at once, per budget<span class="boin"><input type="number" min="1" max="20" step="1" id="boInMaxN" inputmode="numeric"></span></label>
+   <label>Per boost, per day<span class="boin"><i>$</i><input type="number" min="1" step="1" id="boInMin" inputmode="numeric" aria-label="Minimum per day"><i style="white-space:nowrap">to $</i><input type="number" min="5" step="5" id="boInMax" inputmode="numeric" aria-label="Maximum per day"></span></label>
+  </div>
+  <div id="boMath" class="bomath"></div></div>
+ <div class="kpis" id="boKpis" style="margin-top:16px"></div>
+ <div class="panel" style="margin-top:16px" id="boAlertP"><h3 style="margin-top:0">Stop or fix these ads</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Ads running now, checked against the latest website inventory.</p><div id="boAlerts"></div></div>
+ <div class="panel" style="margin-top:16px"><div class="rkhead"><h3 style="margin:0">Boosting now</h3><span class="bomini" id="boLiveAt"></span></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Every boost running on the Page that the system can see, with the automatic checks that would pause it. Pause here is simulated; "Ads Manager" opens the real ad.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Status</th><th class="n">$/day</th><th class="n">Spent</th><th class="n">Results</th><th>Auto checks</th><th></th></tr></thead><tbody id="boLive"></tbody></table></div><p class="muted" id="boOther" style="font-size:12.5px;margin:8px 0 0"></p></div>
+ <div class="panel" style="margin-top:16px"><div class="rkhead"><h3 style="margin:0">Recommended boosts, <span id="boFlightLab"></span></h3><div class="seg" id="boKind" role="group" aria-label="Budget"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="used" aria-pressed="false">Used</button><button type="button" data-k="new" aria-pressed="false">New</button></div></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Every vehicle post from the last 14 days and the next 7, ranked by score. The money goes to the top posts first, split by score. Boost and Skip are simulated: they change the plan here, nothing is sent to Meta. Click a row for the score and full setup.</p>
+  <div id="boPlan"></div><div id="boSimLog" class="bomini" style="margin-top:8px"></div></div>
+ <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">How a post is scored (0 to 100)</h3><div id="boHow"></div></div>
+ <div class="panel" style="margin-top:16px" id="stopP"><div class="rkhead"><h3 style="margin:0">Auto triggers</h3><span class="chip s-revisions" id="stopMode">Not set up yet</span></div>
+  <p class="muted" style="font-size:12.5px;margin:6px 0 8px">Once the Meta key is on vid1, these run every 10 minutes (7 AM to 10 PM). They only pause: never edit, restart, delete or spend.</p>
+  <ul class="bolist" id="boTrig" style="margin-bottom:10px"></ul>
   <p id="stopSum" style="margin:0 0 8px"></p>
   <div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Cars</th><th>Action</th></tr></thead><tbody id="stopRows"></tbody></table></div></div>
- <div class="panel" style="margin-top:16px"><div class="rkhead"><h3 style="margin:0">Boost plan, next 7 days</h3><div class="seg" id="boKind" role="group" aria-label="Budget"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="used" aria-pressed="false">Used</button><button type="button" data-k="new" aria-pressed="false">New</button></div></div>
-  <p class="muted" style="font-size:12.5px;margin:6px 0 10px">One boost per post. Single cars send people to the car's listing; group posts use a lead form. Budgets follow a steady pace of each monthly budget; single-car posts get a bit more. Click a row for the full setup.</p>
-  <div id="boPlan"></div></div>
- <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Ledger and receipts, <span id="boCycle"></span></h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">One line per boost for this billing cycle: what has actually been spent so far, plus what the plan would spend. Each line has a receipt to print for accounting.</p>
+ <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Ledger and receipts, <span id="boCycle"></span></h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">One line per boost for this billing cycle: actual spend so far, plus the recommended boosts above (simulated). Each line has a receipt to print for accounting.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Date</th><th>Boost</th><th>Budget</th><th>Account</th><th class="n">Amount</th><th></th></tr></thead><tbody id="boLedger"></tbody></table></div></div>
+ <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Meta access this page needs</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>To do this</th><th>Meta needs</th><th>Now</th></tr></thead><tbody>
+   <tr><td><b>See spend and results</b> of boosts in the Kalidy Kia ad account</td><td><code>ads_read</code> on the Kalidy Kia ad account</td><td><span class="chip s-approved">Working</span><div class="bomini">Read hourly</div></td></tr>
+   <tr><td><b>See Corey's boosts</b></td><td>His boosts run from an ad account that isn't in the Kalidy Kia business portfolio. Either boost from the Kalidy Kia ad account from now on, or add that account to the portfolio and give access</td><td><span class="chip s-denied">Missing</span></td></tr>
+   <tr><td><b>See vendor ads</b> (the "Why shop anywhere else?", K4 and service ads)</td><td>The agency shares its ad account with the portfolio as a partner, with View performance access</td><td><span class="chip s-denied">Missing</span></td></tr>
+   <tr><td><b>Read leads</b> and tie them to the post that made them</td><td><code>leads_retrieval</code>, <code>pages_manage_ads</code>, <code>pages_read_engagement</code>, <code>pages_show_list</code>, and Leads access on the Page for the key</td><td><span class="chip s-denied">Missing</span></td></tr>
+   <tr><td><b>Pause, and the auto triggers</b></td><td><code>ads_management</code> on the Kalidy Kia ad account</td><td><span class="chip s-denied">Missing</span><div class="bomini">System User key, to-do</div></td></tr>
+   <tr><td><b>Boost a post</b> from this page</td><td><code>ads_management</code> + <code>pages_manage_ads</code> + <code>pages_read_engagement</code>, the ad account's payment method, and the System User added to the Page with "Create ads"</td><td><span class="chip s-denied">Missing</span></td></tr>
+   <tr><td><b>Receipts</b> matched to card charges</td><td>Business Settings, then Billing and payments, then Payment activity (one receipt per Meta charge)</td><td><span class="chip s-pending">By hand</span></td></tr>
+  </tbody></table></div>
+  <ul class="bolist" style="margin-top:10px">
+   <li>One <b>System User key</b> covers all of it: Business Settings, then Users, then System users. Make one, give it the Kalidy Kia ad account (Manage campaigns) and the Page (Create ads, Leads access), then generate the key with the permissions above. It lives only in Windows Credential Manager on vid1.</li>
+   <li>Meta's <b>Standard access</b> is enough because the app only manages Kalidy Kia's own ad account. No App Review needed.</li>
+   <li>The dashboard is a public page, so the Boost and Pause buttons stay simulated until there's a <b>manager sign-in</b>. Then a button press goes into a private queue, vid1 carries it out with the key, and the result shows here.</li>
+  </ul></div>
  <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">How the plan is built</h3>
   <div class="grid2" style="gap:12px 24px">
    <ul class="bolist">
@@ -377,6 +407,30 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .bogauge{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden;margin:6px 0 4px}.bogauge i{display:block;height:100%;background:var(--accent)}
 .bocode{font:12px/1.45 var(--mono);background:var(--sunk);border-radius:6px;padding:6px 8px;word-break:break-all;margin-top:4px}
 .botags span b{font-weight:500;color:var(--muted);margin-left:4px}
+.bofields{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.bofields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+.bofields select,.boin{min-height:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.boin{display:flex;align-items:center;gap:4px;padding:0 10px}.boin i{font-style:normal;color:var(--muted)}
+.boin input{flex:1 1 40px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;width:100%;min-width:0;padding:8px 0;font-variant-numeric:tabular-nums}.boin input:focus{outline:none}.boin:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.bofields select{padding:0 10px;font-weight:600}
+.bomath{margin-top:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.bomath>div{background:var(--sunk);border-radius:var(--r);padding:10px 12px;font-size:13px;line-height:1.55}
+.bomath b.t{display:block;font-size:13.5px;margin-bottom:2px}
+.bomath .eq{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-variant-numeric:tabular-nums}.bomath .eq span:nth-child(even){text-align:right}.bomath .eq .tot{font-weight:700;border-top:1px solid var(--line);padding-top:2px;margin-top:2px}
+.borow{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 150px auto;gap:6px 14px;align-items:center}
+.bocard>summary.borow{grid-template-columns:28px 64px minmax(0,1fr) 150px auto}
+.borank{font-family:var(--display);font-weight:600;font-size:18px;color:var(--muted);text-align:center}
+.boscore{display:flex;flex-direction:column;gap:3px}.boscore .n{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.bobar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--sunk)}.bobar i{display:block;height:100%}
+.bobar .c1{background:var(--accent)}.bobar .c2{background:light-dark(#4F8FD0,#7DB3E8)}.bobar .c3{background:light-dark(#8DB6DF,#A9CDF0)}.bobar .c4{background:light-dark(#C2D7EC,#4A6A8A)}
+.boact{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:120px}
+.boact .btn{min-height:32px;padding:4px 12px}
+.bost{font-size:12px;font-weight:600}.bost.on{color:var(--good)}.bost.off{color:var(--muted)}.bost.bad{color:var(--bad)}.bost.warn{color:var(--warn)}
+.bocard.run{border-color:var(--good)}.bocard.sim{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.bobreak{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:13px;font-variant-numeric:tabular-nums}.bobreak span:nth-child(3n){text-align:right;font-weight:600}
+.botrig{display:flex;flex-direction:column;gap:2px;font-size:12px}.botrig .ok{color:var(--good)}.botrig .p{color:var(--bad);font-weight:600}.botrig .f{color:var(--warn);font-weight:600}
+.bolegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 8px}.bolegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media (max-width:720px){.bocard>summary.borow{grid-template-columns:24px 52px minmax(0,1fr)}.bocard>summary.borow .boscore{grid-column:3}.bocard>summary.borow .boact{grid-column:1/-1;flex-direction:row;justify-content:flex-end;align-items:center}.borow .bothumb{width:52px;height:65px}}
 </style>
 
 <style>
@@ -752,25 +806,79 @@ function renderStopper(){const S=STOP;
  $('stopSum').innerHTML=`${esc(S.summary)} · last check ${new Date(S.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}${age>30?' <b style="color:var(--bad)">(over 30 minutes ago: is vid1 on?)</b>':''}`;
  const rows=(S.ads||[]).filter(r=>r.ad_id).sort((a,b)=>({pause:0,flag:1,ok:2}[a.action]-{pause:0,flag:1,ok:2}[b.action]));
  $('stopRows').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.ad||r.ad_id)}</b><div class="bomini">${esc(r.campaign||'')} · ${esc(r.account)}</div></td><td>${(r.cars||[]).map(c=>`<span class="${c.status==='sold'?'down':''}">${esc(c.label)}${c.status==='sold'?' (sold)':c.status==='price'?' (price changed)':''}</span>`).join('<br>')||'<span class="muted">No car found in the ad</span>'}</td><td>${r.action==='pause'?`<span class="chip ${r.done==='paused'?'s-approved':'s-denied'}">${esc(r.done==='paused'?'Paused':r.done||'Pause')}</span>`:r.action==='flag'?'<span class="chip s-revisions">Flagged</span>':'<span class="chip s-pending">OK</span>'}<div class="bomini">${esc(r.why||'')}</div></td></tr>`).join('')||'<tr><td colspan="3" class="muted">No active ads.</td></tr>'}
-function renderBoosts(){renderStopper();
- if(!BO){$('boNote').hidden=false;$('boNote').textContent='No boost plan yet.';return}
- const c=BO.cycle;
-
- $('boCycle').textContent=`${boDate(c.start)} – ${boDate(c.end)}`;
- const P=BO.pace,k=(lab,p)=>`<div class="kpi"><span class="lab">${lab} budget</span><span class="val">${usd(p.budget)}</span><span class="ctx">${usd(p.actual,2)} spent so far · ${usd(p.week_cap)} a week at a steady pace</span><span class="ctx">Plan this week: ${usd(p.planned_week)} on ${p.boosts} boost${p.boosts===1?'':'s'}${p.unused_week>=25?` · <b>${usd(p.unused_week)} unused</b>`:''}</span></div>`;
- const live=BO.live.reduce((a,x)=>a+(x.spend||0),0);
- $('boKpis').innerHTML=k('Used',P.used)+k('New',P.new)+`<div class="kpi"><span class="lab">Ads running now</span><span class="val">${BO.live.length}</span><span class="ctx">${usd(live,2)} spent · ${BO.alerts.length} need attention</span><span class="ctx">Plus about 10 vendor ads not visible yet</span></div>`;
- $('boAlertP').hidden=!BO.alerts.length;
- $('boAlerts').innerHTML=BO.alerts.map(a=>`<div class="boal${a.action==='Edit prices'?' edit':''}"><b>${esc(a.action)}: ${esc(a.ad)}${a.who&&a.who!=='unknown'?` <span class="bomini">(made by ${esc(a.who)})</span>`:''}</b><ul>${a.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
- $('boLive').innerHTML=BO.live.map(a=>`<tr><td><div class="bolv">${a.thumb?`<img class="bothumb" src="${esc(boImg(a.thumb))}" alt="" data-open="${esc(a.post_id||'')}" title="Open the post">`:''}<div><b>${esc(a.title)}</b><div class="bomini">${esc(a.platform)} · since ${boDate(a.start)}${a.end?' · ends '+boDate(a.end):''}</div><div class="bomini">${esc(a.account)}${a.post_code?' · '+esc(a.post_code):''}</div></div></div></td><td>${esc(a.created_by)}</td><td>${esc(a.goal)}</td><td class="n">${usd(a.daily_budget,2)}</td><td class="n">${usd(a.spend,2)}</td><td class="n">${nf(a.views)}</td><td class="n">${nf(a.results)} <span class="bomini">${esc(a.result_label)}</span></td><td class="n">${a.cpr!=null?usd(a.cpr,2):'–'}</td><td>${a.action==='OK'?'<span class="chip s-approved">OK</span>':a.action==='Paused'?'<span class="chip s-pending">Paused</span>':`<span class="chip ${a.action==='Edit prices'?'s-revisions':'s-denied'}">${esc(a.action)}</span>`}</td></tr>`).join('');
- $('boOther').textContent=(BO.other_active_ads||'')+` Read ${new Date(BO.live_read_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`;
- document.querySelectorAll('#boKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===boKind)));
- const rows=BO.plan.filter(p=>boKind==='all'||p.kind===boKind).sort((a,b)=>{const m=s=>{const x=/(\d+):(\d+)\s*(AM|PM)/i.exec(s||'');return x?(+x[1]%12+(x[3].toUpperCase()==='PM'?12:0))*60+ +x[2]:0};return a.date.localeCompare(b.date)||m(a.time)-m(b.time)});
- $('boPlan').innerHTML=rows.map(p=>{const g=p.goal,a=p.audience,lf=g.lead_form;
-  return `<details class="bocard${p.boost?'':' skip'}"><summary>${p.thumb?`<img class="bothumb" src="${esc(boImg(p.thumb))}" alt="" loading="lazy" data-open="${esc(p.post_id)}" title="Open the post">`:'<span></span>'}<div><div class="bt">${esc(p.title)} <span class="chip ${p.kind==='new'?'s-approved':'s-pending'}">${p.kind==='new'?'New':'Used'}</span> ${p.single?'<span class="chip s-pending">Single car</span>':'<span class="chip s-pending">'+p.vehicles.length+' cars</span>'}${a.special_ad_category!=='None'?' <span class="chip s-revisions">Financial category</span>':''}</div>
-   <div class="bm">${esc(p.code||'')} · posts ${boDate(p.date)} ${esc(p.time||'')} · ${esc(g.objective)}: ${esc(g.optimize)} · ${esc(a.name)}</div>${p.why?`<div class="why">${esc(p.why)}</div>`:''}</div>
-   <div class="bamt">${p.boost?usd(p.total)+`<div class="bomini">${usd(p.daily)}/day × ${p.days} days</div>`:'<span class="bomini">Not boosted</span>'}</div></summary>
-  <div class="bbody">
+/* Budget planner 2026-12-30: a monthly budget in, ranked boosts out. Scores use live analytics and our own boost results; nothing is sent to Meta. */
+const BOS_KEY='kk-bo-settings',BOSIM_KEY='kk-bo-sim';
+const boLoad=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return d}};
+const boSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let boSet=null,boSim=null,LEDGER=[],boCalcOut=null;
+const boSettings=()=>boSet||(boSet=boLoad(BOS_KEY,Object.assign({},BO.scoring.defaults)));
+const boSims=()=>boSim||(boSim=boLoad(BOSIM_KEY,{posts:{},ads:{},log:[]}));
+const boDay=s=>new Date(s+'T12:00:00'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),boDays=(a,b)=>Math.round((boDay(b)-boDay(a))/864e5);
+const boKindOf=p=>p.single?'link_click':'lead',boRes=(k,n)=>k==='lead'?(n===1?'lead':'leads'):(n===1?'link click':'link clicks');
+function boOwn(p){const ads=AN?.post_links?.[p.code]?.ads;if(!ads)return null;const k=boKindOf(p);let spend=0,results=0;
+ Object.values(ads).forEach(a=>{const wide=(a.other_leads||0)>(a.ok_leads||0);spend+=wide?(a.ok_spend||0):(a.spend||0);results+=k==='lead'?(wide?(a.ok_leads||0):(a.leads||0)):(a.link_clicks||0)});return {spend,results}}
+function boEst(k,own){const S=BO.scoring,L=BO.learn[k]||{spend:0,results:0},w=S.prior_weight[k],pr=S.prior_cost[k];
+ let sp=L.spend,rs=L.results;if(own&&own.results){sp+=own.spend;rs+=own.results}
+ return {cost:(sp+w*pr)/(rs+w),prior:pr,n:rs,ours:rs?sp/rs:null}}
+function boScore(p){const S=BO.scoring,W=S.parts,today=BO.today;
+ const fk=p.type===5?'lease':(p.single?'single_':'group_')+(p.payment?'payment':'price'),fmt=S.format[fk]??.75,pa=p.min_price&&p.min_price>30000?S.price_over_30k:1;
+ const conv=W.conversion*fmt*pa;
+ const r=(AN?.rankings?.items||[]).find(i=>i.code===p.code),os=r?(r.h72?.score??r.d7?.score??null):null;
+ const org=os==null?S.organic_no_data:W.organic*clamp((os-50)/150,0,1);
+ const k=boKindOf(p),own=boOwn(p),est=boEst(k,own),paid=clamp(10*est.prior/est.cost,0,W.paid);
+ const age=boDays(p.date,today),fresh=W.fresh*clamp(1-Math.max(0,age)/S.fresh_days,0,1);
+ const posted=AN?.post_links?.[p.code]?.status==='posted'||age>0;
+ const mult=p.holiday&&today>=S.holiday_after?S.holiday_factor:1;
+ const gate=p.sold?'sold':p.price_changed&&posted?'price':null;
+ return {total:Math.round((conv+org+paid+fresh)*mult),conv,fmt,fk,pa,org,os,paid,est,own,k,fresh,age,mult,posted,gate}}
+function boCalc(){const st=boSettings(),sim=boSims(),C=BO.cycle,S=BO.scoring,today=BO.today,F=+st.flight_days||7,out={};
+ for(const pool of ['used','new']){
+  const B=Math.max(0,+st[pool]||0),spent=BO.pace[pool].actual,daysLeft=boDays(today,C.end)+1,steady=B/C.days;
+  const rateNow=Math.max(0,Math.min((B-spent)/daysLeft,(+st.pace_cap||1.5)*steady));
+  let pot=0,inCycle=0,nextRate=0;
+  for(let i=0;i<F;i++){const d=boDay(today);d.setDate(d.getDate()+i);
+   if(d<=boDay(C.end)){pot+=rateNow;inCycle++}else{nextRate=B/new Date(d.getFullYear(),d.getMonth()+1,0).getDate();pot+=nextRate}}
+  const run=BO.live.filter(a=>(a.condition||'used')===pool&&a.action!=='Paused'&&a.status!=='paused'&&!sim.ads[a.id]);
+  const committed=run.reduce((s,a)=>{const left=a.end?Math.max(0,boDays(today,a.end)+1):F;return s+(a.daily_budget||0)*Math.min(F,left)},0);
+  const reserve=pot*(+st.reserve_pct||0)/100,avail=Math.max(0,pot-committed-reserve);
+  const rows=BO.plan.filter(p=>p.kind===pool).map(p=>({p,s:boScore(p),ov:sim.posts[p.post_id]}));
+  rows.forEach(r=>{const liveIds=r.p.running.filter(id=>!sim.ads[id]);r.st=liveIds.length?'running':r.s.gate==='sold'?'sold':r.s.gate==='price'?'hold':r.ov==='skip'?'skipped':null});
+  const elig=rows.filter(r=>!r.st&&(r.ov==='boost'||r.s.total>=S.cutoff)).sort((a,b)=>(b.ov==='boost')-(a.ov==='boost')||b.s.total-a.s.total);
+  const minT=(+st.min_daily||5)*F,maxT=Math.max(minT,(+st.max_daily||40)*F),maxN=Math.max(1,+st.max_boosts||6),n=Math.min(elig.length,maxN,Math.floor(avail/minT));
+  const pick=elig.slice(0,n);elig.slice(n).forEach(r=>r.st=n>=maxN&&elig.length>maxN?'full':'nobudget');
+  const al=new Map(pick.map(r=>[r,0]));let rem=avail,open=[...pick];
+  for(let pass=0;pass<6&&open.length&&rem>1;pass++){const tw=open.reduce((s,r)=>s+r.s.total,0)||1,nx=[];let used=0;
+   open.forEach(r=>{const was=al.get(r);let v=was+rem*r.s.total/tw;if(v>=maxT)v=maxT;else nx.push(r);used+=v-was;al.set(r,v)});rem-=used;open=nx}
+  pick.forEach(r=>{const v=Math.max(minT,Math.min(maxT,al.get(r)));r.daily=Math.floor(v/F);r.total=r.daily*F;r.st='boost';r.exp=r.total/r.s.est.cost});
+  let over=pick.reduce((s,r)=>s+r.total,0)-avail;pick.slice().reverse().forEach(r=>{while(over>0&&r.daily>(+st.min_daily||5)){r.daily--;r.total-=F;over-=F}r.exp=r.total/r.s.est.cost});
+  rows.filter(r=>!r.st).forEach(r=>r.st='below');
+  const rec=pick.reduce((s,r)=>s+r.total,0),capped=pick.length&&pick.every(r=>r.daily>=(+st.max_daily||40));
+  out[pool]={capped,maxN,elig:elig.length,B,spent,daysLeft,steady,rateNow,F,inCycle,nextRate,pot,committed,reserve,avail,rec,unused:Math.max(0,avail-rec),rows,run,pick}}
+ return out}
+function boTriggers(a){const S=BO.scoring.triggers,t=[],iss=a.issues||[];
+ if(a.action==='Paused')return [{l:'ok',x:'Paused'}];
+ iss.filter(i=>i.issue==='geo').forEach(i=>t.push({l:'p',x:'Outside the area: pause'}));
+ const sold=iss.filter(i=>i.issue==='sold').length;if(sold)t.push({l:(a.single===false&&sold<2)?'f':'p',x:sold>1?`${sold} cars sold: pause`:'Car sold: '+((a.single===false)?'flag (group, 1 sold)':'pause')});
+ if(iss.some(i=>i.issue==='price'))t.push({l:'f',x:'Price changed: flag'});
+ const k=/lead/i.test(a.result_label||'')?'lead':'link_click',e=boEst(k,null);
+ if(a.spend>=S.cpr_after_spend&&(!a.results||a.spend/a.results>S.cpr_multiple*e.cost))t.push({l:'p',x:`Cost per result over ${S.cpr_multiple}× (${usd(e.cost,2)} expected): pause`});
+ if(a.end&&a.end<BO.today)t.push({l:'ok',x:'Ended'});
+ const pool=boCalcOut?.[a.condition||'used'];if(pool&&pool.B&&pool.spent>=pool.B)t.push({l:'p',x:'Monthly budget used up: pause'});
+ return t.length?t:[{l:'ok',x:'All checks OK'}]}
+function boSimAct(kind,id,act,label){const sim=boSims();
+ if(kind==='post'){if(act==='undo')delete sim.posts[id];else sim.posts[id]=act}else{if(act==='undo')delete sim.ads[id];else sim.ads[id]=act}
+ sim.log.unshift({at:new Date().toISOString(),txt:(act==='undo'?'Undid: ':act==='boost'?'Boost: ':act==='skip'?'Skip: ':'Pause: ')+label});sim.log=sim.log.slice(0,8);
+ boSave(BOSIM_KEY,sim);toast('Simulated: nothing was sent to Meta');renderBoosts()}
+function boCardBody(p,r){const g=p.goal,a=p.audience,lf=g.lead_form,s=r.s,W=BO.scoring.parts,S=BO.scoring;
+ const fl={single_price:'single car with a price',single_payment:'single car with a payment',lease:'new-car lease',group_price:'group post with prices',group_payment:'group post with payments'}[s.fk];
+ const ev=s.est;
+ return `<div style="grid-column:1/-1"><h4>Score ${s.total} of 100</h4><div class="bobreak">
+  <span>Conversion potential</span><span class="bomini">${esc(fl)} (×${s.fmt})${s.pa<1?`, cheapest car over $30K (×${s.pa})`:''}</span><span>${s.conv.toFixed(1)} / ${W.conversion}</span>
+  <span>How the post is doing</span><span class="bomini">${s.os==null?'No reach data yet: middle score until it has been out a day':`Analytics score ${s.os} (100 = a typical post)`}</span><span>${s.org.toFixed(1)} / ${W.organic}</span>
+  <span>Paid track record</span><span class="bomini">Expected ${usd(ev.cost,2)} per ${boRes(s.k,1)}: industry ${usd(ev.prior,2)} blended with ${ev.n} of our own${ev.ours!=null?` (${usd(ev.ours,2)} each)`:''}${s.own&&s.own.results?`, including this post's own ${s.own.results}`:''}</span><span>${s.paid.toFixed(1)} / ${W.paid}</span>
+  <span>Freshness</span><span class="bomini">${s.age<0?`Posts in ${-s.age} day${s.age===-1?'':'s'}`:s.age===0?'Posts today':`Posted ${s.age} day${s.age===1?'':'s'} ago (0 after ${S.fresh_days})`}</span><span>${s.fresh.toFixed(1)} / ${W.fresh}</span>
+  ${s.mult<1?`<span>Holiday post</span><span class="bomini">Holiday is over</span><span>×${s.mult}</span>`:''}
+ </div></div>
    <div><h4>Goal</h4>${esc(g.objective)}, optimized for ${esc(g.optimize)}. Button: ${esc(g.button)}.<br><span class="bomini">${esc(g.why)}</span>${g.url?`<br><a href="${esc(g.url)}" target="_blank" rel="noopener">Listing link ↗</a>`:''}</div>
    <div><h4>Where</h4>${a.geo.map(x=>`${esc(x.name)}: ${x.radius_mi} mi`).join('<br>')}<br><span class="bomini">${esc(a.location_types)}. Never the whole US.</span></div>
    <div><h4>Who</h4>Ages ${esc(a.ages)}<br><span class="bomini">${esc(a.income)}</span>${a.special_ad_category!=='None'?`<br><span class="bomini">Special ad category: ${esc(a.special_ad_category)}</span>`:''}</div>
@@ -778,26 +886,103 @@ function renderBoosts(){renderStopper();
    ${a.interests&&a.interests.length?`<div style="grid-column:1/-1"><h4>Detailed targeting (Meta's own interests, US size)</h4><div class="botags">${a.interests.map(i=>`<span title="Meta id ${esc(i.id)}">${esc(i.name)}<b>${i.us_size?(i.us_size>=1e6?(i.us_size/1e6).toFixed(i.us_size>=1e7?0:1)+'M':Math.round(i.us_size/1e3)+'K'):''}</b></span>`).join('')}</div><span class="bomini">Anyone with any one of these interests (they add up, not narrow down).</span></div>`:''}
    ${a.estimate?`<div style="grid-column:1/-1"><h4>Estimated audience in the area</h4><b>${nf(a.estimate.lower)}–${nf(a.estimate.upper)} people a month</b>${a.estimate.share_pct!=null?` · ${a.estimate.share_pct}% of the area`:''}<div class="bogauge"><i style="width:${Math.min(100,a.estimate.share_pct||0)}%"></i></div><span class="bomini">${esc(a.estimate.note)}. Meta estimate, read-only.</span></div>`:''}
    ${lf?`<div style="grid-column:1/-1"><h4>Lead form</h4><b>${esc(lf.headline)}</b><br>${esc(lf.description)}<br><span class="bomini">Asks: ${lf.questions.map(esc).join(' · ')}</span><br><span class="bomini">Thank-you: ${esc(lf.thank_you)}</span><br><span class="bomini" style="color:var(--warn)">${esc(lf.leads_to)}</span></div>`:''}
-   <div style="grid-column:1/-1"><h4>Cars and links</h4>${p.urls.map(u=>`${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.label)}</a>`:esc(u.label)} <span class="bomini">${esc(u.stock)} · ${usd(u.price)}</span>`).join('<br>')}<br><span class="bomini">${esc(p.copy_note)}</span></div>
+   <div style="grid-column:1/-1"><h4>Cars and links</h4>${p.urls.length?p.urls.map(u=>`${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.label)}</a>`:esc(u.label)} <span class="bomini">${esc(u.stock)} · ${usd(u.price)}</span>`).join('<br>'):'<span class="bomini">No car from this post is on the website now.</span>'}${p.from_caption?'<br><span class="bomini">Cars read from the caption (this post was made before specs were saved).</span>':''}<br><span class="bomini">${esc(p.copy_note)}</span></div>
    <div style="grid-column:1/-1"><h4>Tracking</h4>${g.tracked_url?`Link for the ad (tagged so the website shows visits from this boost):<div class="bocode">${esc(g.tracked_url)}</div>`:`URL parameters for the boost:<div class="bocode">${esc(g.url_parameters)}</div>`}${g.form_type?`<span class="bomini">Lead form type: ${esc(g.form_type)}</span>`:''}</div>
    <div><h4>Placements</h4>${esc(p.placements)}</div>
-   <div style="grid-column:span 2"><h4>Stops when</h4><ul class="bolist">${p.stop_rules.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
-  </div></details>`}).join('')||'<p class="muted">Nothing to boost in the next 7 days.</p>';
- $('boLedger').innerHTML=BO.ledger.map((l,i)=>`<tr><td><span class="bomini">${esc(l.ref)}</span></td><td>${boDate(l.date)}</td><td>${esc(l.what)}<div class="bomini">${esc(l.note)}</div></td><td>${l.budget==='new'?'New':'Used'}</td><td><span class="bomini">${esc(l.account)}</span></td><td class="n">${usd(l.amount,2)}${l.status==='simulated'?'<div class="bomini">simulated</div>':''}</td><td><button class="btn" type="button" data-rc="${i}" style="min-height:30px;padding:4px 10px">Receipt</button></td></tr>`).join('')
-  +`<tr><td></td><td></td><td><b>Total actual so far</b></td><td></td><td></td><td class="n"><b>${usd(BO.ledger.filter(l=>l.status==='actual').reduce((a,l)=>a+l.amount,0),2)}</b></td><td></td></tr><tr><td></td><td></td><td><b>Total with the simulated plan</b></td><td></td><td></td><td class="n"><b>${usd(BO.ledger.reduce((a,l)=>a+l.amount,0),2)}</b></td><td></td></tr>`;
+   <div style="grid-column:span 2"><h4>Stops when</h4><ul class="bolist">${p.stop_rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+function boSetInputs(){const st=boSettings();$('boInUsed').value=st.used;$('boInNew').value=st.new;$('boInFlight').value=String(st.flight_days);$('boInReserve').value=st.reserve_pct;$('boInMin').value=st.min_daily;$('boInMaxN').value=st.max_boosts;$('boInMax').value=st.max_daily}
+function renderBoosts(){renderStopper();
+ if(!BO){$('boNote').hidden=false;$('boNote').textContent='No boost plan yet.';return}
+ if(!BO.scoring){$('boNote').hidden=false;$('boNote').textContent='Boost plan is out of date.';return}
+ if(!renderBoosts.inp){renderBoosts.inp=1;boSetInputs()}
+ const c=BO.cycle,st=boSettings(),sim=boSims(),R=boCalcOut=boCalc(),F=+st.flight_days;
+ $('boCycle').textContent=`${boDate(c.start)} – ${boDate(c.end)}`;
+ const fEnd=boDay(BO.today);fEnd.setDate(fEnd.getDate()+F-1);
+ $('boFlightLab').textContent=`${boDate(BO.today)} – ${fEnd.toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
+ const nm=fEnd.toLocaleDateString(undefined,{month:'short'});
+ $('boMath').innerHTML=['used','new'].map(k=>{const x=R[k],lab=k==='used'?'Used':'New';
+  return `<div><b class="t">${lab}: ${usd(x.rec)} recommended for the next ${F} days</b><div class="eq">
+   <span>Monthly budget</span><span>${usd(x.B)}</span>
+   <span>Spent so far this month</span><span>−${usd(x.spent,2)}</span>
+   <span>Pace: ${x.daysLeft} day${x.daysLeft===1?'':'s'} left at ${usd(x.rateNow,2)}/day${x.rateNow+.01>=(+st.pace_cap)*x.steady&&x.B>x.spent?` <span class="bomini">(capped at ${st.pace_cap}× the steady ${usd(x.steady,2)}/day so month-end leftovers aren't dumped)</span>`:''}</span><span>${usd(x.rateNow*x.inCycle)}</span>
+   ${x.inCycle<F?`<span>Then ${F-x.inCycle} day${F-x.inCycle===1?'':'s'} of ${nm} at ${usd(x.nextRate,2)}/day</span><span>+${usd(x.nextRate*(F-x.inCycle))}</span>`:''}
+   <span class="tot">Money for these ${F} days</span><span class="tot">${usd(x.pot)}</span>
+   <span>Already committed to boosts running now</span><span>−${usd(x.committed)}</span>
+   <span>Held back to extend winners (${st.reserve_pct}%)</span><span>−${usd(x.reserve)}</span>
+   <span class="tot">To split by score</span><span class="tot">${usd(x.avail)}</span>
+   <span>Recommended on ${x.pick.length} post${x.pick.length===1?'':'s'}</span><span>${usd(x.rec)}</span>
+   ${x.unused>=(+st.min_daily)*F?`<span><b>Not used:</b> ${x.capped?`${x.pick.length===1?'the only post that qualifies is':`all ${x.pick.length} posts are`} at the ${usd(st.max_daily)}/day cap${x.pick.length<x.maxN?`. More ${k} posts scoring ${BO.scoring.cutoff}+ (or a higher cap) would use it`:'. A higher cap or more boosts at once would use it'}`:'left over from rounding to whole dollars a day'}</span><span><b>${usd(x.unused)}</b></span>`:''}
+  </div></div>`}).join('');
+ const liveSp=BO.live.reduce((a,x)=>a+(x.spend||0),0),runN=BO.live.filter(a=>a.action!=='Paused'&&!sim.ads[a.id]).length;
+ const k=(lab,x)=>`<div class="kpi"><span class="lab">${lab}: this month</span><span class="val">${usd(x.spent,0)} <small style="font-size:16px;color:var(--muted)">of ${usd(x.B)}</small></span><div class="bogauge"><i style="width:${x.B?Math.min(100,100*x.spent/x.B):0}%"></i></div><span class="ctx">Next ${F} days: <b>${usd(x.rec)}</b> on ${x.pick.length} boost${x.pick.length===1?'':'s'}${x.unused>=(+st.min_daily)*F?` · <b>${usd(x.unused)} not used</b>`:''}</span></div>`;
+ $('boKpis').innerHTML=k('Used',R.used)+k('New',R.new)+`<div class="kpi"><span class="lab">Boosting now</span><span class="val">${runN}</span><span class="ctx">${usd(liveSp,2)} spent on them · ${BO.alerts.length} need attention</span><span class="ctx">Plus about 10 vendor ads not visible yet</span></div>`;
+ $('boAlertP').hidden=!BO.alerts.length;
+ $('boAlerts').innerHTML=BO.alerts.map(a=>`<div class="boal${a.action==='Edit prices'?' edit':''}"><b>${esc(a.action)}: ${esc(a.ad)}${a.who&&a.who!=='unknown'?` <span class="bomini">(made by ${esc(a.who)})</span>`:''}</b><ul>${a.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+ $('boLiveAt').textContent='Read '+new Date(BO.live_read_at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ $('boLive').innerHTML=BO.live.map(a=>{const sp=sim.ads[a.id],t=boTriggers(a),real=a.action==='Paused',acct=/act_(\d+)/.exec(a.account||'');
+  const amUrl=acct?`https://adsmanager.facebook.com/adsmanager/manage/ads?act=${acct[1]}&selected_ad_ids=${encodeURIComponent(a.id)}`:'https://business.facebook.com/latest/ad_center/';
+  const k2=/lead/i.test(a.result_label||'')?'lead':'link_click',e=boEst(k2,null);
+  return `<tr><td><div class="bolv">${a.thumb?`<img class="bothumb" src="${esc(boImg(a.thumb))}" alt="" data-open="${esc(a.post_id||'')}" title="Open the post">`:''}<div><b>${esc(a.title)}</b><div class="bomini">${esc(a.goal)} · ${esc(a.platform)}</div><div class="bomini">${boDate(a.start)}${a.end?' – '+boDate(a.end):''} · by ${esc(a.created_by)}</div><div class="bomini">${esc(a.account)}</div></div></div></td>
+  <td>${real?'<span class="chip s-pending">Paused</span>':sp?'<span class="chip s-revisions">Paused (sim)</span>':'<span class="chip s-approved">Running</span>'}</td>
+  <td class="n">${usd(a.daily_budget,2)}</td><td class="n">${usd(a.spend,2)}</td>
+  <td class="n">${nf(a.results)} <span class="bomini">${esc(a.result_label)}</span>${a.cpr!=null?`<div class="bomini">${usd(a.cpr,2)} each · expect ${usd(e.cost,2)}</div>`:''}</td>
+  <td><div class="botrig">${t.map(x=>`<span class="${x.l}">${x.l==='ok'?'✓':x.l==='p'?'■':'!'} ${esc(x.x)}</span>`).join('')}</div></td>
+  <td><div class="boact">${real?'':sp?`<button class="btn" type="button" data-simad="${esc(a.id)}" data-act="undo" data-lab="${esc(a.title)}">Undo pause</button>`:`<button class="btn danger" type="button" data-simad="${esc(a.id)}" data-act="pause" data-lab="${esc(a.title)}">Pause</button>`}<a class="bomini" href="${esc(amUrl)}" target="_blank" rel="noopener">${acct?'Ads Manager ↗':'Business Suite ↗'}</a></div></td></tr>`}).join('');
+ $('boOther').textContent=BO.other_active_ads||'';
+ document.querySelectorAll('#boKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===boKind)));
+ const ord={boost:0,running:1,full:2,nobudget:2,below:3,skipped:4,hold:5,sold:6};
+ const rows=['used','new'].filter(x=>boKind==='all'||x===boKind).flatMap(x=>R[x].rows).sort((a,b)=>ord[a.st]-ord[b.st]||b.s.total-a.s.total);
+ let rank=0;
+ $('boPlan').innerHTML=`<div class="bolegend"><span><i style="background:var(--accent)"></i>Conversion potential</span><span><i class="c2" style="background:light-dark(#4F8FD0,#7DB3E8)"></i>How the post is doing</span><span><i style="background:light-dark(#8DB6DF,#A9CDF0)"></i>Paid track record</span><span><i style="background:light-dark(#C2D7EC,#4A6A8A)"></i>Freshness</span></div>`+rows.map(r=>{const p=r.p,s=r.s,a=p.audience,ov=r.ov;
+  const n=r.st==='boost'?++rank:'';
+  const stt={boost:`<span class="bost on">${ov==='boost'?'Boost (your pick, sim)':'Recommended'}</span>`,running:'<span class="bost on">Boosting now</span>',nobudget:'<span class="bost warn">Budget ran out before this one</span>',full:`<span class="bost warn">Next in line (${st.max_boosts} boosts at once)</span>`,below:`<span class="bost off">Score under ${BO.scoring.cutoff}</span>`,skipped:'<span class="bost off">Skipped (sim)</span>',hold:'<span class="bost warn">Price changed since it posted: remake first</span>',sold:'<span class="bost bad">Car sold: can\'t boost</span>'}[r.st];
+  const amt=r.st==='boost'?`<div class="bamt">${usd(r.total)}</div><div class="bomini">${usd(r.daily)}/day × ${F} days</div><div class="bomini">≈ ${Math.max(1,Math.round(r.exp*.6))}–${Math.max(1,Math.round(r.exp*1.4))} ${boRes(s.k,2)}</div>`:'';
+  const btn=r.st==='running'||r.st==='sold'?'':ov?`<button class="btn" type="button" data-simpost="${esc(p.post_id)}" data-act="undo" data-lab="${esc(p.title)}">Undo</button>`:r.st==='boost'?`<button class="btn" type="button" data-simpost="${esc(p.post_id)}" data-act="skip" data-lab="${esc(p.title)}">Skip</button>`:r.st==='hold'?'':`<button class="btn primary" type="button" data-simpost="${esc(p.post_id)}" data-act="boost" data-lab="${esc(p.title)}">Boost</button>`;
+  const W=BO.scoring.parts,seg=(v,cl)=>`<i class="${cl}" style="width:${v*s.mult}%"></i>`;
+  return `<details class="bocard${r.st==='running'?' run':''}${ov?' sim':''}${['below','skipped','hold','sold','nobudget','full'].includes(r.st)?' skip':''}"><summary class="borow"><span class="borank">${n}</span>${p.thumb?`<img class="bothumb" src="${esc(boImg(p.thumb))}" alt="" loading="lazy" data-open="${esc(p.post_id)}" title="Open the post">`:'<span></span>'}
+   <div><div class="bt">${esc(p.title)} <span class="chip ${p.kind==='new'?'s-approved':'s-pending'}">${p.kind==='new'?'New':'Used'}</span> ${p.single?'<span class="chip s-pending">Single car</span>':'<span class="chip s-pending">'+p.vehicles.length+' cars</span>'}${a.special_ad_category!=='None'?' <span class="chip s-revisions">Financial category</span>':''}</div>
+   <div class="bm">${esc(p.code||'')} · ${s.age>0?'posted':'posts'} ${boDate(p.date)} ${esc(p.time||'')} · ${esc(p.goal.objective)}: ${esc(p.goal.optimize)}</div>${stt}</div>
+   <div class="boscore"><span class="n">${s.total}</span><div class="bobar" title="Conversion ${s.conv.toFixed(0)} · Doing ${s.org.toFixed(0)} · Paid ${s.paid.toFixed(0)} · Fresh ${s.fresh.toFixed(0)}">${seg(s.conv,'c1')}${seg(s.org,'c2')}${seg(s.paid,'c3')}${seg(s.fresh,'c4')}</div></div>
+   <div class="boact">${amt}${btn}</div></summary>
+  <div class="bbody">${boCardBody(p,r)}</div></details>`}).join('')||'<p class="muted">No vehicle posts in the window.</p>';
+ $('boSimLog').innerHTML=sim.log.length?`Simulated actions: ${sim.log.map(l=>esc(l.txt)).join(' · ')} <button class="btn" type="button" id="boSimClear" style="min-height:28px;padding:2px 10px;margin-left:6px">Clear</button>`:'';
+ const S=BO.scoring,W=S.parts,Lc=BO.learn.link_click,Ll=BO.learn.lead;
+ $('boHow').innerHTML=`<div class="grid2" style="gap:12px 24px"><ul class="bolist">
+  <li><b>Conversion potential, up to ${W.conversion}.</b> How likely the post is to turn into a shopper: a single car with its price scores highest because it sends people straight to the listing. Payment and lease posts lose some, because Meta's Financial category removes age and interest targeting. Group posts use a lead form and score lower. Cheapest car over $30K: ×${S.price_over_30k} (fewer buyers).</li>
+  <li><b>How the post is doing, up to ${W.organic}.</b> The analytics score from the first 72 hours (reach, engagement, high-value actions; 100 = a typical post). A post people already stop for will do more with money behind it. Not posted yet: ${S.organic_no_data} until it has data.</li>
+  <li><b>Paid track record, up to ${W.paid}.</b> Expected cost per result, starting from industry averages (${usd(S.prior_cost.link_click,2)} a link click, ${usd(S.prior_cost.lead)} a lead) and moving toward our own as results come in: ${Lc.results} link clicks for ${usd(Lc.spend,2)} and ${Ll.results} lead${Ll.results===1?'':'s'} for ${usd(Ll.spend,2)} so far, in-area ads only. It takes about ${S.prior_weight.link_click} clicks or ${S.prior_weight.lead} leads of our own to outweigh the average. Average cost = 10 points; half the cost = 20.</li>
+  <li><b>Freshness, up to ${W.fresh}.</b> Full for posts today or coming up, down to 0 at ${S.fresh_days} days old.</li>
+ </ul><ul class="bolist">
+  <li><b>Who gets money.</b> Posts scoring ${S.cutoff}+ in each budget (used, new), highest first, up to ${st.max_boosts} at once, until the money for the next ${F} days runs out. Each gets a share by score, between ${usd(st.min_daily)} and ${usd(st.max_daily)} a day, so a few posts get enough to matter instead of many getting a little.</li>
+  <li><b>Never boosted:</b> a car that sold, or a posted price that's since changed (remake it first). Posts boosting now keep their budget and it comes off the top.</li>
+  <li><b>How long.</b> Each boost runs ${F} days. Meta needs a few days to find the right people, and a full week covers weekend shoppers. Meta spends the daily budget evenly, so a ${F}-day boost at ${usd(st.min_daily*2)}/day costs ${usd(st.min_daily*2*F)}.</li>
+  <li><b>During a boost:</b> on day 3, a boost costing over ${S.triggers.cpr_multiple}× the expected cost per result (after ${usd(S.triggers.cpr_after_spend)} spent) is paused and its money goes back in. On day ${F}, boosts that beat the expected cost can run another ${F} days from the ${st.reserve_pct}% held back.</li>
+  <li><b>It learns.</b> The paid track record updates every hour from Meta, and the reach score from analytics, so the ranking shifts as real results come in.</li>
+ </ul></div>`;
+ $('boTrig').innerHTML=[`Car sold (single-car boost): pause. Group boost: pause when 2+ of its cars sell (waiting on management)`,`Price changed: flag only (waiting on management)`,`Shown outside the target area: pause`,`Cost per result over ${S.triggers.cpr_multiple}× what's expected, after ${usd(S.triggers.cpr_after_spend)} spent: pause`,`Monthly budget used up for that pool: pause its boosts until the next month`,`Boost reached its end date: nothing to do (Meta stops it)`].map(x=>`<li>${esc(x)}</li>`).join('');
+ LEDGER=BO.ledger.slice();
+ ['used','new'].forEach(k=>R[k].pick.forEach(r=>LEDGER.push({ref:'SIM-'+(r.p.code||r.p.post_id),status:'simulated',date:BO.today,what:r.p.title,account:BO.config.ad_account,created_by:'System (simulation)',budget:k,amount:r.total,note:`${usd(r.daily)}/day × ${F} days, ${r.p.goal.objective}`})));
+ $('boLedger').innerHTML=LEDGER.map((l,i)=>`<tr><td><span class="bomini">${esc(l.ref)}</span></td><td>${boDate(l.date)}</td><td>${esc(l.what)}<div class="bomini">${esc(l.note)}</div></td><td>${l.budget==='new'?'New':'Used'}</td><td><span class="bomini">${esc(l.account)}</span></td><td class="n">${usd(l.amount,2)}${l.status==='simulated'?'<div class="bomini">simulated</div>':''}</td><td><button class="btn" type="button" data-rc="${i}" style="min-height:30px;padding:4px 10px">Receipt</button></td></tr>`).join('')
+  +`<tr><td></td><td></td><td><b>Total actual so far</b></td><td></td><td></td><td class="n"><b>${usd(LEDGER.filter(l=>l.status==='actual').reduce((a,l)=>a+l.amount,0),2)}</b></td><td></td></tr><tr><td></td><td></td><td><b>Total with the recommended boosts</b></td><td></td><td></td><td class="n"><b>${usd(LEDGER.reduce((a,l)=>a+l.amount,0),2)}</b></td><td></td></tr>`;
  const C=BO.config;
- $('boRules').innerHTML=[`Area: ${C.geo.map(g=>`${g.name} ${g.radius_mi} mi (${g.why})`).join('; ')}. Not: ${C.geo_excluded}`,`Ages ${C.age.default[0]}+ (${C.age.budget_cars[0]}+ for cars under $20K, ${C.age.luxury[0]}+ for luxury)`,C.income,C.placements,`Each boost: ${usd(C.per_boost.min_daily)}–${usd(C.per_boost.max_daily)} a day for ${C.per_boost.days} days; single cars weighted ahead of group posts, price posts ahead of payment posts`,'Posts that show a monthly payment or lease must run as Meta\'s Financial products and services category, which removes age and interest targeting. Price-only posts keep full targeting.','Billing: run every boost from one ad account on one card so charges come as Meta\'s billing-threshold charges, not one charge per post; the receipts here split them back out per boost.'].map(x=>`<li>${esc(x)}</li>`).join('');
+ $('boRules').innerHTML=[`Area: ${C.geo.map(g=>`${g.name} ${g.radius_mi} mi (${g.why})`).join('; ')}. Not: ${C.geo_excluded}`,`Ages ${C.age.default[0]}+ (${C.age.budget_cars[0]}+ for cars under $20K, ${C.age.luxury[0]}+ for luxury)`,C.income,C.placements,'Posts that show a monthly payment or lease must run as Meta\'s Financial products and services category, which removes age and interest targeting. Price-only posts keep full targeting.','Billing: run every boost from one ad account on one card so charges come as Meta\'s billing-threshold charges, not one charge per post; the receipts here split them back out per boost.'].map(x=>`<li>${esc(x)}</li>`).join('');
  $('boTodo').innerHTML=BO.todo.map(t=>`<li>${esc(t.item)} <span class="bomini">(${esc(t.who)})</span></li>`).join('');
 }
+['boInUsed','boInNew','boInFlight','boInReserve','boInMaxN','boInMin','boInMax'].forEach(id=>$(id).addEventListener('input',()=>{if(!BO)return;const st=boSettings(),v=x=>Math.max(0,+$(x).value||0);
+ st.used=v('boInUsed');st.new=v('boInNew');st.flight_days=+$('boInFlight').value||7;st.reserve_pct=Math.min(50,v('boInReserve'));st.min_daily=Math.max(1,v('boInMin'));st.max_daily=Math.max(st.min_daily,v('boInMax'));st.max_boosts=Math.max(1,Math.min(20,v('boInMaxN')||6));boSave(BOS_KEY,st);renderBoosts()}));
+$('boReset').addEventListener('click',()=>{if(!BO)return;boSet=Object.assign({},BO.scoring.defaults);boSave(BOS_KEY,boSet);boSetInputs();renderBoosts()});
+document.getElementById('v-boosts').addEventListener('click',e=>{const b=e.target.closest('[data-simpost],[data-simad],#boSimClear');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.id==='boSimClear'){boSim={posts:{},ads:{},log:[]};boSave(BOSIM_KEY,boSim);renderBoosts();return}
+ if(b.dataset.simpost)boSimAct('post',b.dataset.simpost,b.dataset.act,b.dataset.lab);else boSimAct('ad',b.dataset.simad,b.dataset.act,b.dataset.lab)});
 document.getElementById('v-boosts').addEventListener('click',e=>{const im=e.target.closest('[data-open]');if(!im||!im.dataset.open)return;e.preventDefault();e.stopPropagation();if(data.posts.find(x=>x.id===im.dataset.open))openPost(im.dataset.open)},true);
 $('boKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;boKind=b.dataset.k;renderBoosts()});
-$('boLedger').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const l=BO.ledger[+b.dataset.rc],w=window.open('','_blank');if(!w)return;
+$('boLedger').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const l=LEDGER[+b.dataset.rc],w=window.open('','_blank');if(!w)return;
  w.document.write(`<!doctype html><meta charset="utf-8"><title>Receipt ${esc(l.ref)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;color:#13202B}h1{font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:7px 0;border-bottom:1px solid #ddd;vertical-align:top}td:first-child{color:#555;width:38%}.amt{font-size:28px;font-weight:700}.sim{background:#F7EBD3;padding:8px 12px;border-radius:6px}@media print{button{display:none}}</style>
  <h1>Kalidy Kia · Facebook / Instagram ad spend</h1><p>14205 Broadway Extension, Edmond, OK 73013 · Marketing</p>${l.status==='simulated'?'<p class="sim"><b>SIMULATION</b> - planned spend, not a real charge.</p>':''}
  <table><tr><td>Receipt</td><td>${esc(l.ref)}</td></tr><tr><td>Date</td><td>${esc(l.date)}</td></tr><tr><td>What</td><td>${esc(l.what)}</td></tr><tr><td>Details</td><td>${esc(l.note)}</td></tr><tr><td>Budget</td><td>${l.budget==='new'?'New vehicles':'Used vehicles'}</td></tr><tr><td>Ad account</td><td>${esc(l.account)}</td></tr><tr><td>Made by</td><td>${esc(l.created_by||'')}</td></tr><tr><td>Billing cycle</td><td>${esc(BO.cycle.start)} to ${esc(BO.cycle.end)}</td></tr><tr><td>Amount</td><td class="amt">${usd(l.amount,2)}</td></tr></table>
- <p style="font-size:13px;color:#555">Match to the Meta charge on the card statement for this cycle. Meta bills an ad account when it reaches its billing threshold or on its monthly billing date, so one AmEx line can cover several boosts.</p><button onclick="print()">Print</button>`);w.document.close()});
+ <p style="font-size:13px;color:#555">Match to the Meta charge on the card statement for this cycle. Meta bills an ad account when it reaches its billing threshold or on its monthly billing date, so one card charge can cover several boosts.</p><button onclick="print()">Print</button>`);w.document.close()});
 $('boCsv').addEventListener('click',()=>{if(!BO)return;const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
- const csv=[['ref','status','date','boost','budget','account','made_by','amount','note'].join(',')].concat(BO.ledger.map(l=>[l.ref,l.status,l.date,l.what,l.budget,l.account,l.created_by,l.amount,l.note].map(q).join(','))).join('\n');
+ const csv=[['ref','status','date','boost','budget','account','made_by','amount','note'].join(',')].concat(LEDGER.map(l=>[l.ref,l.status,l.date,l.what,l.budget,l.account,l.created_by,l.amount,l.note].map(q).join(','))).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`kalidy-ad-ledger-${BO.cycle.start}.csv`;a.click()});
 let postLinkDone=false;
 function view(){if(!postLinkDone&&data.posts.length){postLinkDone=true;const ph=location.hash.match(/^#post-(.+)$/);   /* #post-<id> links open that post (2026-12-29) */
