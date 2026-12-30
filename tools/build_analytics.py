@@ -145,9 +145,10 @@ try:
         g[side + "_spend"] = round(g[side + "_spend"] + float(r.get("spend") or 0), 2)
         g[side + "_leads"] += acts.get("onsite_conversion.lead_grouped", acts.get("lead", 0))
         if acts.get("onsite_conversion.lead_grouped"): g["top_regions"][r.get("region")] = g["top_regions"].get(r.get("region"), 0) + acts["onsite_conversion.lead_grouped"]
-    al = call("METAADS_LIST_ADS", {"ad_account_id": AD_ACCOUNT, "limit": 100, "fields": "id,name,effective_status,creative{effective_object_story_id,effective_instagram_media_id}"})
+    al = call("METAADS_LIST_ADS", {"ad_account_id": AD_ACCOUNT, "limit": 100, "fields": "id,name,effective_status,created_time,creative{effective_object_story_id,effective_instagram_media_id,body,title,object_story_spec}"})
     ads["ad_posts"] = {a["id"]: {"status": a.get("effective_status"), "fb_post": (a.get("creative") or {}).get("effective_object_story_id"),
-                                 "ig_media": (a.get("creative") or {}).get("effective_instagram_media_id")}
+                                 "ig_media": (a.get("creative") or {}).get("effective_instagram_media_id"), "created": (a.get("created_time") or "")[:10],
+                                 "text": " ".join(str((a.get("creative") or {}).get(k) or "") for k in ("title", "body")) + " " + json.dumps((a.get("creative") or {}).get("object_story_spec") or {})}
                        for a in ((al.get("data") if isinstance(al, dict) else al) or [])}
 except Exception as e:
     errors.append({"ads": str(e)[:200]})
@@ -514,6 +515,15 @@ try:
             if i: _byid[i] = c; _byid[i.split("_")[-1]] = c
     for ad_id, ap in (ads.get("ad_posts") or {}).items():
         c = _byid.get(str(ap.get("fb_post") or "")) or _byid.get(str(ap.get("fb_post") or "").split("_")[-1]) or _byid.get(str(ap.get("ig_media") or ""))
+        if not c:   # an ad made as a new ad (not "boost this post"): match it to the post with the same cars, posted up to 14 days before
+            best = None
+            for code_, r in post_links.items():
+                pdate = r.get("posted_on") or ""
+                if not pdate or not ap.get("created") or not (iso(dt.date.fromisoformat(ap["created"]) - dt.timedelta(days=14)) <= pdate <= ap["created"]): continue
+                vs_ = (capsby.get(code_) or (None, []))[1]
+                v = _vsim(vs_, ap.get("text")) if vs_ else None
+                if v is not None and v >= 0.8 and (best is None or pdate > best[1]): best = (code_, pdate)
+            c = best[0] if best else None
         if not c: continue
         rows_ = [x for x in ads["ads"] if x["ad_id"] == ad_id]
         g = (ads.get("by_region") or {}).get(ad_id, {})
