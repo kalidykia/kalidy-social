@@ -115,7 +115,7 @@ search = {"site": "kalidykia.com",
           "pages": [{"page": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"]} for r in gsc(["page"], end - dt.timedelta(days=27), end, 10)]}
 
 # ---- Paid: Kalidy Kia ad account (read-only Meta Ads connection; reports only, never creates or changes ads) ----
-AD_ACCOUNT = "act_228763914490881"
+AD_ACCOUNT = "act_1756628482698408"   # 2026-12-30: the Kalidy Kia account that actually spends (act_228763914490881 is empty)
 ads = {"account": AD_ACCOUNT, "name": "Kalidy Kia", "monthly": [], "ads": [], "lifetime_spent": None}
 try:
     acct = call("METAADS_GET_OBJECT", {"object_id": AD_ACCOUNT, "fields": ["amount_spent", "currency", "account_status"]})
@@ -153,20 +153,71 @@ def _anchor(title, code, text):
 def _full(a, b):
     a, b = " ".join(_norm(a)), " ".join(_norm(b))
     return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0
-def _pick(live, kind, caps, day, title="", taken=()):
-    """Best live post for a draft: caption match first (any version), then the full text (delivery and review
-    captions open the same way every time), then the closest day on or after the planned day."""
-    best, key, score = None, None, 0
+# ---- Matching a draft to a live post (2026-12-30): caption AND cars AND picture, not the caption alone.
+# A 3-Row SUVs post was taken for "Under $300 a Month" on caption wording; the cars and the cover were different.
+_VRE = _re.compile(r"\b((?:19|20)\d\d)\s+([A-Z][A-Za-z-]+)\s+([A-Z0-9][A-Za-z0-9-]+)")
+_SRE = _re.compile(r"Stock\s*#?\s*([A-Z]{1,4}\d{3,6}[A-Z]{0,3})")
+def _ymm(t): return {f"{y} {mk.lower()} {md.lower()}" for y, mk, md in _VRE.findall(t or "")}
+def _vsim(caps, text):
+    """Share of cars in common: by stock number when both sides name stock numbers, else by year make model.
+    None = the draft names no cars (reviews, deliveries)."""
+    ds = set().union(*[set(_SRE.findall(c or "")) for c in caps]) if caps else set()
+    ls = set(_SRE.findall(text or ""))
+    if ds and ls: return len(ds & ls) / len(ds | ls)
+    d = set().union(*[_ymm(c) for c in caps]) if caps else set(); l = _ymm(text)
+    if not d: return None
+    return len(d & l) / len(d | l) if l else 0.0
+_HC = {}
+def _dhash(url):
+    if not url: return None
+    if url not in _HC:
+        try:
+            import io
+            from PIL import Image
+            b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
+            im = Image.open(io.BytesIO(b)).convert("L").resize((17, 16)); px = list(im.getdata()); h = 0   # 256-bit difference hash
+            for r in range(16):
+                for c in range(16): h = (h << 1) | (px[r * 17 + c] > px[r * 17 + c + 1])
+            _HC[url] = h
+        except Exception:
+            _HC[url] = None
+    return _HC[url]
+def _imsim(urls, url):
+    hb = _dhash(url)
+    if hb is None: return None
+    sims = [1 - bin(ha ^ hb).count("1") / 256 for ha in (_dhash(u) for u in urls) if ha is not None]
+    return max(sims) if sims else None
+DASH = "https://kalidykia.github.io/kalidy-social/"
+def _pick(live, kind, caps, day, title="", taken=(), cars_caps=None, covers=()):
+    """Best live post for a draft. Scores caption wording, the cars named (must be the same cars) and the cover
+    picture; returns (post, combined score, parts)."""
+    best, key, score, parts = None, None, 0, {}
     for lp in live:
         if lp.get("id") in taken: continue
         try: gap = (dt.date.fromisoformat(lp["date"]) - dt.date.fromisoformat(day)).days
         except Exception: continue
         if not -1 <= gap <= 7: continue
-        sc = max([_sim(c, lp.get("_text")) for c in caps if c] + [0])
-        if sc < 0.45 and _anchor(title, "", lp.get("_text")): sc = 0.9
-        k = (round(sc, 1), max([_full(c, lp.get("_text")) for c in caps if c] + [0]), -abs(gap))
-        if sc >= 0.45 and (key is None or k > key): best, key, score = lp, k, sc
-    return (best, round(score, 2)) if best else (None, 0)
+        cap = max([_sim(c, lp.get("_text")) for c in caps if c] + [0])
+        veh = _vsim(cars_caps or caps, lp.get("_text"))
+        if veh is not None and veh < 0.5 and cap < 0.9: continue          # different cars = a different post
+        if cap < 0.45 and _anchor(title, "", lp.get("_text")) and (veh is None or veh >= 0.8): cap = 0.9
+        if cap < 0.3 and (veh or 0) < 0.8: continue
+        img = _imsim(covers, lp.get("thumb")) if covers else None
+        # pictures of our own template look alike (~0.75-0.85); the same cover is 0.95+. Scale so only a real match counts.
+        imgn = None if img is None else max(0.0, min(1.0, (img - 0.8) / 0.15))
+        w = [(cap, 0.4)] + ([(veh, 0.4)] if veh is not None else []) + ([(imgn, 0.3)] if imgn is not None else [])
+        sc = sum(a * b for a, b in w) / sum(b for _, b in w)
+        k = (round(sc, 2), max([_full(c, lp.get("_text")) for c in caps if c] + [0]), -abs(gap))
+        if sc >= 0.45 and (key is None or k > key):
+            best, key, score, parts = lp, k, sc, {"caption": round(cap, 2), "cars": None if veh is None else round(veh, 2), "picture": None if img is None else round(img, 2)}
+    return (best, round(score, 2), parts) if best else (None, 0, {})
+def _bad_auto(cur, lst, vs):
+    """2026-12-30: an earlier automatic match whose cars don't match the draft's newest caption is dropped and re-picked."""
+    lp = next((x for x in lst if x.get("id") == cur.get("id")), None)
+    if not lp: return False
+    lc = (vs[-1].get("caption") or {})
+    v = _vsim([lc.get("fb"), lc.get("ig")], lp.get("_text"))
+    return v is not None and v < 0.5
 def _metrics(lp, kind):
     if kind == "facebook": return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "viewers", "reactions", "comments", "shares", "interactions")}
     return {k: lp.get(k) for k in ("id", "permalink", "date", "ts", "type", "views", "reach", "likes", "comments", "saved", "shares", "interactions")}
@@ -213,14 +264,17 @@ try:
             if m:
                 lp = _by_url(live[kind], m)
                 rec[kind] = (_metrics(lp, kind) if lp else {**{k: cur.get(k) for k in cur if cur.get("permalink") == m}, "permalink": m}) | {"method": "manual"}
-            elif cur.get("id"):  # already matched: refresh numbers while the post is still in the 30-day window
+            elif cur.get("id") and not (cur.get("method", "auto") == "auto" and _bad_auto(cur, live[kind], vs)):
+                # already matched: refresh numbers while the post is still in the 30-day window
                 lp = next((x for x in live[kind] if x.get("id") == cur["id"]), None)
-                if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score")}
+                if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score"), **({"match": cur["match"]} if cur.get("match") else {})}
             elif st.get("status") != "denied" and planned <= iso(today):
                 taken = {r.get(kind, {}).get("id") for c2, r in post_links.items() if c2 != code}
                 caps = [c.get(x) for c in allcaps for x in (ck, "fb" if ck == "ig" else "ig")]
-                lp, sc = _pick(live[kind], kind, caps, planned, p.get("title"), taken)
-                if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc}
+                lcap = vs[-1].get("caption") or {}
+                covers = [DASH + v["slides"][0] for v in reversed(vs) if v.get("slides")][:3]
+                lp, sc, parts = _pick(live[kind], kind, caps, planned, p.get("title"), taken, [lcap.get("fb"), lcap.get("ig")], covers)
+                if lp: rec[kind] = _metrics(lp, kind) | {"method": "auto", "score": sc, "match": parts}
         # the day it really went out = earliest matched platform post (Central time), not the day it was marked Posted
         days = sorted(rec[k]["date"] for k in ("facebook", "instagram") if (rec.get(k) or {}).get("date"))
         tss = sorted(t for t in (_ct((rec.get(k) or {}).get("ts")) for k in ("facebook", "instagram")) if t)
@@ -240,7 +294,14 @@ try:
         # a weaker one is only flagged for a person.
         if days and st.get("status") not in ("posted", "denied"):
             sc = max((rec[k].get("score") or 0) for k in ("facebook", "instagram") if rec.get(k))
-            strong = any((rec.get(k) or {}).get("method") == "manual" for k in ("facebook", "instagram")) or sc >= 0.6
+            # strong = a person linked it, or wording, cars and picture agree (the same cars when the post has cars,
+            # and the cover picture when it could be compared)
+            def _ok(m):
+                m = m or {}
+                return ((m.get("cars") is None or m["cars"] >= 0.8) and (m.get("picture") is None or m["picture"] >= 0.92)
+                        and (m.get("caption") or 0) >= 0.45)
+            strong = any((rec.get(k) or {}).get("method") == "manual" for k in ("facebook", "instagram")) or \
+                     (sc >= 0.6 and any(_ok((rec.get(k) or {}).get("match")) for k in ("facebook", "instagram") if rec.get(k)))
             # which version went out: the one whose caption is closest to the live text
             txt = next((lp.get("_text") for k in ("facebook", "instagram") if rec.get(k) for lp in live[k] if lp.get("id") == rec[k].get("id")), "")
             pv = max(reversed(vs), key=lambda v: max(_full((v.get("caption") or {}).get(x), txt) for x in ("fb", "ig"))).get("v") if txt else st.get("v")
@@ -262,7 +323,7 @@ try:
                     errors.append({"auto_posted": f"{code}: {str(e)[:120]}"})
             else:
                 flags.append({"code": code, "post": p["id"], "title": p.get("title"), "kind": "maybe_posted",
-                              "text": f"Possibly already posted on {where} ({when}); the caption only partly matches. Check it and mark Posted if it is."})
+                              "text": f"Possibly already posted on {where} ({when}); the caption, cars or picture only partly match. Check it and mark Posted if it is."})
         elif st.get("status") == "posted" and not days and (st.get("posted_on") or (st.get("at") or "")[:10]) < iso(D(1)):
             flags.append({"code": code, "post": p["id"], "title": p.get("title"), "kind": "posted_not_found",
                           "text": "Marked Posted but not found on Facebook or Instagram. Paste the post link on its card if it went out."})
@@ -373,7 +434,7 @@ try:
     # ---- What's working: average score by post feature, over every ranked post (Marketing 2026-12-24).
     # "Leads" are approximated by comments + shares + saves until posts carry tracking links.
     byc = {p.get("code"): p for p in (dash.get("posts", []) if "dash" in globals() else [])}
-    TYPES = {1: "Inventory slideshow", 2: "Vehicle highlight", 3: "Deliveries", 4: "Reviews"}
+    TYPES = {1: "Inventory slideshow", 2: "Vehicle highlight", 3: "Deliveries", 4: "Reviews", 5: "New car $0 down lease"}
     def feats(it):
         f = {}
         if it["kind"] == "manual":
@@ -383,7 +444,7 @@ try:
             f["Post type"] = TYPES.get(it.get("type"), "Other")
             f["Format"] = "Carousel" if (p.get("slides_n") or 1) > 1 else "Image"
             if a.get("price_mode"): f["Price shown as"] = {"monthly": "Monthly payment", "price": "Sale price"}.get(a["price_mode"], a["price_mode"])
-            if a.get("banner"): f["Cover banner"] = {"owners": "Sabih & Corey", "bigfoot": "Bigfoot"}[a["banner"]]
+            if a.get("banner"): f["Cover banner"] = "Bigfoot" if "bigfoot" in a["banner"] else "Sabih & Corey" if "owners" in a["banner"] else a["banner"].replace("_", " ").title()
             f["Theme"] = "Holiday" if a.get("motif") in ("christmas", "winter") else "Regular"
             if a.get("background"): f["Background"] = a["background"]
         hh = int((it.get("sort") or "0:0").split(":")[0] or 0)
