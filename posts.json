@@ -4395,17 +4395,17 @@
    "code": "KK-261230-T1-01",
    "detail": "BG07 Electric Blue · bigfoot banner · 6 vehicles, prices",
    "slides": [
-    "img/d1230-1v3-1.jpg",
-    "img/d1230-1v3-2.jpg",
-    "img/d1230-1v3-3.jpg",
-    "img/d1230-1v3-4.jpg",
-    "img/d1230-1v3-5.jpg",
-    "img/d1230-1v3-6.jpg",
-    "img/d1230-1v3-7.jpg"
+    "img/d1230-1v5-1.jpg",
+    "img/d1230-1v5-2.jpg",
+    "img/d1230-1v5-3.jpg",
+    "img/d1230-1v5-4.jpg",
+    "img/d1230-1v5-5.jpg",
+    "img/d1230-1v5-6.jpg",
+    "img/d1230-1v5-7.jpg"
    ],
    "caption": {
-    "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $26,500\n• 2026 Kia K4 GT-Line – $27,750\n• 2026 Kia Sportage EX – $30,000\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
-    "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $26,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,750 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,000 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+    "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,500\n• 2026 Kia Sportage EX – $30,000\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+    "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,500 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,000 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -4511,6 +4511,43 @@
      ],
      "at": "2026-12-29T11:51:13-06:00",
      "note": "Remade for price change: .",
+     "attrs": {
+      "background": "BG07 Electric Blue",
+      "price_mode": "price",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 5,
+     "folder": "KK-261230-T1-01_Certified-Pre-Owned_v5",
+     "slides": [
+      "img/d1230-1v5-1.jpg",
+      "img/d1230-1v5-2.jpg",
+      "img/d1230-1v5-3.jpg",
+      "img/d1230-1v5-4.jpg",
+      "img/d1230-1v5-5.jpg",
+      "img/d1230-1v5-6.jpg",
+      "img/d1230-1v5-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Certified pre-owned means peace of mind. ✅ Six certified Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000\n• 2023 Kia Sportage SX-Prestige – $22,750\n• 2023 Kia Sorento S – $27,500\n• 2026 Kia K4 GT-Line – $27,500\n• 2026 Kia Sportage EX – $30,000\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000\n\nSee one you like? DM us the stock number or call 405-233-9202 and we'll have it ready for a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #kia #certifiedpreowned",
+      "fb": "Six certified pre-owned Kias on our lot in Edmond:\n\n• 2025 Kia Seltos S – $21,000 (Stock #PC2686A)\n• 2023 Kia Sportage SX-Prestige – $22,750 (Stock #K11485A)\n• 2023 Kia Sorento S – $27,500 (Stock #PC2767)\n• 2026 Kia K4 GT-Line – $27,500 (Stock #K11541AA)\n• 2026 Kia Sportage EX – $30,000 (Stock #PC2834)\n• 2023 Kia Sorento X-Line SX Prestige AWD – $31,000 (Stock #PC2837)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/01.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/02.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/03.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/04.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/05.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/06.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/07.jpg",
+      "dl/KK-261230-T1-01_Certified-Pre-Owned_v5/caption.txt"
+     ],
+     "at": "2026-12-30T08:30:28.748466-06:00",
+     "note": "Remade by the post check: price change (2026 Kia K4 (K11541AA) $27,750 → $27,500).",
      "attrs": {
       "background": "BG07 Electric Blue",
       "price_mode": "price",
