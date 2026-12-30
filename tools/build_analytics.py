@@ -280,6 +280,11 @@ try:
         # the day it really went out = earliest matched platform post (Central time), not the day it was marked Posted
         days = sorted(rec[k]["date"] for k in ("facebook", "instagram") if (rec.get(k) or {}).get("date"))
         tss = sorted(t for t in (_ct((rec.get(k) or {}).get("ts")) for k in ("facebook", "instagram")) if t)
+        if not days:   # 2026-12-30: a dropped wrong match must not leave a "posted" date behind
+            for k in ("posted_on", "posted_time", "posted_sort"): rec.pop(k, None)
+            if st.get("posted_on") and st.get("status") != "posted":
+                try: _put("posts", p["id"], {k: v for k, v in st.items() if k != "posted_on"}); statuses[p["id"]] = {k: v for k, v in st.items() if k != "posted_on"}
+                except Exception as e: errors.append({"posted_on": f"{code}: {str(e)[:120]}"})
         if tss:
             rec["posted_time"] = tss[0].strftime("%-I:%M %p"); rec["posted_sort"] = tss[0].strftime("%H:%M")
         if days:
