@@ -484,12 +484,23 @@ try:
 except Exception as e:
     errors.append({"rankings": str(e)[:200]})
 
+# ---- Cars in recent live posts (2026-12-30): the morning check warns when a draft's cars already went out
+recent_cars = []
+_idcode = {str((r.get(k) or {}).get("id")): c for c, r in post_links.items() for k in ("facebook", "instagram") if (r.get(k) or {}).get("id")}
+for kind, lst in (("facebook", fposts), ("instagram", posts)):
+    for lp in lst:
+        if not lp.get("date") or lp["date"] < iso(D(21)): continue
+        t = lp.get("_text") or ""
+        st_, ym = sorted(set(_SRE.findall(t))), sorted(_ymm(t))
+        if st_ or ym:
+            recent_cars.append({"kind": kind, "id": lp.get("id"), "date": lp["date"], "permalink": lp.get("permalink"), "code": _idcode.get(str(lp.get("id"))),
+                                "caption": (t.split("\n")[0])[:80], "stocks": st_, "cars": ym})
 for lst in (posts, fposts):
     for lp in lst: lp.pop("_text", None)
 
 doc = {"updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "as_of": iso(today),
        "sources": {"instagram": "ok" if info else "error", "search_console": "ok" if gd else "error", "facebook": "ok" if fdaily else "error", "google_business": "csv_pending"},
-       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "unplanned": unplanned, "rankings": rankings, "ads": ads, "errors": errors,
+       "instagram": instagram, "facebook": facebook, "search": search, "post_links": post_links, "recent_cars": recent_cars, "unplanned": unplanned, "rankings": rankings, "ads": ads, "errors": errors,
        "postcheck": {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "auto_posted": autoposted, "flags": flags}}
 
 req = urllib.request.Request(SUPA, method="POST", data=json.dumps({"id": "latest", "data": doc}).encode(),
