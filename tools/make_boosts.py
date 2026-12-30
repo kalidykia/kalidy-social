@@ -35,6 +35,36 @@ CONFIG = {
     "weights": {"single_price": 1.3, "single_payment": 1.15, "group_price": 1.0, "group_payment": 0.9},
 }
 
+# How the page scores posts (0-100). Priors are industry numbers; each is blended with our own boost
+# results as they come in, so the plan shifts toward what actually works here.
+SCORING = {
+    "parts": {"conversion": 40, "organic": 30, "paid": 20, "fresh": 10},
+    "format": {"single_price": 1.0, "single_payment": 0.85, "lease": 0.8, "group_price": 0.75, "group_payment": 0.65},
+    "price_over_30k": 0.9,
+    "organic_no_data": 15,
+    "fresh_days": 14,
+    "holiday_after": "2026-12-26", "holiday_factor": 0.5,
+    "prior_cost": {"link_click": 0.90, "lead": 39.0},     # $ per result before we have our own
+    "prior_weight": {"link_click": 30, "lead": 5},         # how many of our own results it takes to outweigh the prior
+    "cutoff": 35,
+    "defaults": {"used": 4000, "new": 3000, "flight_days": 7, "reserve_pct": 10, "min_daily": 5, "max_daily": 40, "max_boosts": 6, "pace_cap": 1.5},
+    "triggers": {"cpr_multiple": 3, "cpr_after_spend": 25},
+}
+
+
+def learn(ads):
+    """Our own in-area results by result type (link clicks for single cars, leads for groups). Ads shown to the whole US are left out."""
+    out = {"link_click": {"spend": 0.0, "results": 0, "ads": 0}, "lead": {"spend": 0.0, "results": 0, "ads": 0}}
+    for a in ads:
+        if (a.get("targeting") or {}).get("location") == "Entire United States": continue
+        lab = (a.get("result_label") or "").lower()
+        k = "lead" if "lead" in lab else "link_click" if "click" in lab else None
+        if not k or not a.get("spend"): continue
+        out[k]["spend"] += a["spend"]; out[k]["results"] += a.get("results") or 0; out[k]["ads"] += 1
+    for v in out.values(): v["spend"] = round(v["spend"], 2)
+    return out
+
+
 ESTIMATES, POSTS_BY_ID = {}, {}
 
 
@@ -192,6 +222,33 @@ def lead_form(post_title, vs, kind):
             "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"}
 
 
+def from_caption(p, inv_list):
+    """Older posts made before specs were saved: find the cars from stock numbers or 'YEAR MAKE MODEL - $PRICE' lines in the caption, else the title."""
+    cap = p.get("caption") or (p["versions"][-1].get("caption") if p.get("versions") else "") or ""
+    if isinstance(cap, dict): cap = " ".join(str(x) for x in cap.values())
+    found = []
+    stocks = {v["stock_number"]: v for v in inv_list}
+    for st in re.findall(r"\b([A-Z]{1,3}\d{3,6}[A-Z]?)\b", cap):
+        if st in stocks and stocks[st] not in found: found.append(stocks[st])
+    if not found:
+        for y, mk, rest, pr in LINE.findall(cap):
+            for v in inv_list:
+                if str(v["year"]) == y and v["make"].lower() == mk.lower() and rest.lower().startswith(v["model"].lower()) and v not in found:
+                    found.append(v); break
+    if not found and p.get("type") == 2:
+        t = (p.get("title") or "")
+        mm = re.match(r"(\d{4})\s+(\S+)\s+(.+)", t)
+        if mm:
+            for v in inv_list:
+                if str(v["year"]) == mm[1] and v["make"].lower() == mm[2].lower() and mm[3].lower().startswith(v["model"].lower()):
+                    found.append(v); break
+    vs = [{"stock_number": v["stock_number"], "year": v["year"], "make": v["make"], "model": v["model"], "trim": v.get("trim"),
+           "price": v.get("price"), "mileage": v.get("mileage"), "url": v.get("url"), "condition": v.get("condition")} for v in found]
+    pm = "monthly" if re.search(r"/mo\b", cap) else "price"
+    return {"vehicles": vs, "price_mode": pm, "from_caption": True,
+            "missing": None if vs else (f"{p.get('title')} isn't on the website any more" if p.get("type") == 2 else "None of this post's cars are on the website any more")}
+
+
 def build(today, inv_doc):
     global ESTIMATES, POSTS_BY_ID
     posts = json.loads((REPO / "posts.json").read_text(encoding="utf-8"))["posts"]
@@ -206,30 +263,38 @@ def build(today, inv_doc):
     days_left = (ce - today).days + 1
     cycle_days = (ce - cs).days + 1
 
-    # ---- candidates: real vehicle posts from today through the next 7 days ----
+    # ---- candidates: real vehicle posts from 14 days back through the next 7 days ----
+    # (posts already out can still be boosted; the page scores them with live analytics)
+    running = {}
+    for a in live["ads"]:
+        if a.get("post_id") and a.get("status") != "paused": running.setdefault(a["post_id"], []).append(a["id"])
     cands = []
     for p in posts:
         if not p.get("real") or p.get("type") not in (1, 2, 5): continue
-        if not (today.isoformat() <= p["date"] <= (today + dt.timedelta(days=7)).isoformat()): continue
-        folder = p["versions"][-1]["folder"]
-        mf = meta_dir / f"{folder}.json"
-        if not mf.exists(): continue
-        m = json.loads(mf.read_text(encoding="utf-8"))
+        if not ((today - dt.timedelta(days=14)).isoformat() <= p["date"] <= (today + dt.timedelta(days=7)).isoformat()): continue
+        m = None
+        for ver in reversed(p["versions"]):           # newest version that has a spec
+            mf = meta_dir / f"{ver['folder']}.json"
+            if mf.exists(): m = json.loads(mf.read_text(encoding="utf-8")); break
+        if m is None: m = from_caption(p, inv_list)
         vs = []
         for v in m["vehicles"]:
             cur = inv.get(v["stock_number"]) or {}
             vs.append(dict(v, body=cur.get("body"), condition=cur.get("condition") or v.get("condition")))
-        kind = "new" if vs and all((v.get("condition") or "") == "new" for v in vs) else "used"
-        single = len(vs) == 1
+        kind = "new" if (vs and all((v.get("condition") or "") == "new" for v in vs)) or (not vs and p["type"] == 5) else "used"
+        single = len(vs) == 1 or (not vs and p["type"] in (2, 5))
         pm = m.get("price_mode") or "price"
         payment = pm in ("monthly", "lease")
-        issues = check_cars(vs, inv)
-        holiday = m.get("motif") in ("christmas",)
+        issues = check_cars(vs, inv) if vs else [{"issue": "sold", "text": m.get("missing") or "The cars in this post aren't on the website any more"}]
+        holiday = m.get("motif") in ("christmas",) or "holiday" in (p.get("title") or "").lower()
         w = CONFIG["weights"][("single_" if single else "group_") + ("payment" if payment else "price")]
         if holiday: w *= 0.5
+        prices = [v.get("price") for v in vs if v.get("price")]
         cands.append({"post_id": p["id"], "code": p.get("code"), "title": p.get("title") or p.get("theme"), "date": p["date"], "time": p.get("time"),
                       "type": p["type"], "kind": kind, "single": single, "price_mode": pm, "payment": payment, "weight": w,
-                      "vehicles": vs, "issues": issues, "lease": m.get("lease")})
+                      "holiday": holiday, "min_price": min(prices) if prices else None, "running": running.get(p["id"], []),
+                      "sold": any(i["issue"] == "sold" for i in issues), "price_changed": any(i["issue"] == "price" for i in issues),
+                      "vehicles": vs, "issues": issues, "lease": m.get("lease"), "from_caption": m.get("from_caption", False)})
 
     # ---- pace each budget: what's left of the cycle, spread over the days left, then this week's share ----
     actual = {"used": 0.0, "new": 0.0}
@@ -263,7 +328,8 @@ def build(today, inv_doc):
         vs = c["vehicles"]
         if c["single"]:
             goal = {"objective": "Traffic", "optimize": "Landing page views", "button": "Shop now",
-                    "url": vs[0].get("url"), "why": "Single car: send people straight to its listing."}
+                    "url": vs[0].get("url") if vs else None, "why": "Single car: send people straight to its listing."}
+            if not vs: goal["why"] = "The car in this post sold, so there is no listing to send people to."
         else:
             goal = {"objective": "Leads", "optimize": "Leads (instant form)", "button": "Get offer",
                     "lead_form": lead_form(c["title"], vs, c["kind"]), "why": "Group post: an instant form asks which car they want."}
@@ -307,7 +373,7 @@ def build(today, inv_doc):
                            "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
                            "Never run outside the target area"]
         c["urls"] = [{"label": f"{v['year']} {v['make']} {v['model']} {v.get('trim') or ''}".strip(), "stock": v["stock_number"], "url": v.get("url"), "price": v.get("price")} for v in vs]
-        c["copy_note"] = "Ad text = the post caption; for the boost, add the listing link on its own line" + (": " + (vs[0].get("url") or "") if c["single"] else " for each car in the lead form's thank-you screen")
+        c["copy_note"] = "Ad text = the post caption; for the boost, add the listing link on its own line" + (": " + ((vs[0].get("url") if vs else "") or "") if c["single"] else " for each car in the lead form's thank-you screen")
 
     # ---- ads already running: what to stop ----
     alerts, live_rows = [], []
@@ -334,7 +400,7 @@ def build(today, inv_doc):
         ledger.append({"ref": "ACT-" + a["id"], "status": "actual", "date": a["start"], "what": a["title"], "account": a["account"],
                        "created_by": a.get("created_by"), "budget": a.get("condition", "used"), "amount": a["spend"],
                        "note": "Spend so far (read " + live["read_at"][:16].replace("T", " ") + ")"})
-    for c in plan_rows:
+    for c in []:   # simulated lines are now worked out on the page from the budget entered there
         if c.get("boost"):
             ledger.append({"ref": "SIM-" + (c["code"] or c["post_id"]), "status": "simulated", "date": c["date"], "what": c["title"],
                            "account": CONFIG["ad_account"], "created_by": "System (simulation)", "budget": c["kind"], "amount": c["total"],
@@ -345,11 +411,13 @@ def build(today, inv_doc):
             "cycle": {"start": cs.isoformat(), "end": ce.isoformat(), "days": cycle_days, "days_left": days_left, "close_day": CONFIG["amex_close_day"], "close_day_confirmed": False},
             "config": {k: v for k, v in CONFIG.items() if not k.startswith("_")}, "pace": CONFIG["_pace"],
             "alerts": alerts, "live": live_rows, "other_active_ads": live.get("other_active_ads"), "live_read_at": live["read_at"],
-            "plan": plan_rows, "ledger": ledger,
+            "plan": plan_rows, "ledger": ledger, "scoring": SCORING, "learn": learn(live["ads"]),
             "todo": [
                 {"item": "Confirm with management: pause a GROUP boost when 2+ of its cars sell (current setting), or at 1, or never (just flag)?", "who": "Kaden + GM"},
                 {"item": "Confirm with management: should a price change pause a boost (price up only / any change) or only be flagged (current setting)?", "who": "Kaden + GM"},
-                {"item": "Make a Meta System User key (ads_read + ads_management, Kalidy Kia ad account) and run install_stopper.ps1 on vid1.", "who": "Kaden"},
+                {"item": "Make a Meta System User key (ads_read, ads_management, pages_manage_ads, pages_read_engagement, pages_show_list, leads_retrieval; Kalidy Kia ad account + Page with Create ads and Leads access) and run install_stopper.ps1 on vid1.", "who": "Kaden"},
+                {"item": "Manager sign-in on the dashboard, so the Boost and Pause buttons can go live (button press -> private queue -> vid1 does it with the key).", "who": "Claude, after the key"},
+                {"item": "Run this planner on vid1 after each data pull, so sold cars and new posts drop in and out on their own (today it's run by hand).", "who": "Claude"},
                 {"item": "After a few days of dry runs look right: set Configuration/boost_stopper.json mode to \"live\".", "who": "Kaden"},
                 {"item": "Get access to the ad account Corey's boosts run from (Business Suite > Ads shows 'Created by Corey Suter' but not the account).", "who": "Corey / Kaden"},
                 {"item": "Ask Allan (DriveAuto) which ad account runs the 'Why shop anywhere else?', K4 and Lincoln ads, and to share it read-only.", "who": "Kaden"},
