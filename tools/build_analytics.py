@@ -259,12 +259,14 @@ try:
         for kind, ck in (("facebook", "fb"), ("instagram", "ig")):
             m = manual.get(code, {}).get(kind)
             cur = rec.get(kind) or {}
+            if not m and cur.get("id") and cur.get("method", "auto") == "auto" and _bad_auto(cur, live[kind], vs):
+                rec.pop(kind, None); cur = {}   # 2026-12-30: an old automatic match with different cars is dropped, then re-picked
             if m == "":  # manually cleared
                 rec.pop(kind, None); continue
             if m:
                 lp = _by_url(live[kind], m)
                 rec[kind] = (_metrics(lp, kind) if lp else {**{k: cur.get(k) for k in cur if cur.get("permalink") == m}, "permalink": m}) | {"method": "manual"}
-            elif cur.get("id") and not (cur.get("method", "auto") == "auto" and _bad_auto(cur, live[kind], vs)):
+            elif cur.get("id"):
                 # already matched: refresh numbers while the post is still in the 30-day window
                 lp = next((x for x in live[kind] if x.get("id") == cur["id"]), None)
                 if lp: rec[kind] = _metrics(lp, kind) | {"method": cur.get("method", "auto"), "score": cur.get("score"), **({"match": cur["match"]} if cur.get("match") else {})}
