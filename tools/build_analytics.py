@@ -132,7 +132,23 @@ try:
         ads["ads"].append({"ad_id": r.get("ad_id"), "ad": r.get("ad_name"), "campaign": r.get("campaign_name"), "objective": r.get("objective"),
                            "platform": r.get("publisher_platform"), "spend": float(r.get("spend") or 0), "reach": int(r.get("reach") or 0),
                            "clicks": int(r.get("clicks") or 0), "link_clicks": acts.get("link_click", 0), "messages": acts.get("onsite_conversion.messaging_conversation_started_7d", 0),
+                           "leads": acts.get("lead", 0),
                            "engagement": acts.get("post_engagement", 0), "from": r.get("date_start"), "to": r.get("date_stop")})
+    # 2026-12-30: where each ad's leads and spend came from (Oklahoma vs elsewhere), and which post it boosts
+    reg = call("METAADS_GET_INSIGHTS", {"object_id": AD_ACCOUNT, "level": "ad", "time_range": {"since": iso(D(90)), "until": iso(today)},
+                                        "fields": ["ad_id", "spend", "actions"], "breakdowns": ["region"], "limit": 1000})
+    ads["by_region"] = {}
+    for r in (reg.get("data") if isinstance(reg, dict) else reg) or []:
+        acts = {a.get("action_type"): int(float(a.get("value") or 0)) for a in r.get("actions") or []}
+        g = ads["by_region"].setdefault(r.get("ad_id"), {"ok_spend": 0.0, "ok_leads": 0, "other_spend": 0.0, "other_leads": 0, "top_regions": {}})
+        side = "ok" if r.get("region") == "Oklahoma" else "other"
+        g[side + "_spend"] = round(g[side + "_spend"] + float(r.get("spend") or 0), 2)
+        g[side + "_leads"] += acts.get("onsite_conversion.lead_grouped", acts.get("lead", 0))
+        if acts.get("onsite_conversion.lead_grouped"): g["top_regions"][r.get("region")] = g["top_regions"].get(r.get("region"), 0) + acts["onsite_conversion.lead_grouped"]
+    al = call("METAADS_LIST_ADS", {"ad_account_id": AD_ACCOUNT, "limit": 100, "fields": "id,name,effective_status,creative{effective_object_story_id,effective_instagram_media_id}"})
+    ads["ad_posts"] = {a["id"]: {"status": a.get("effective_status"), "fb_post": (a.get("creative") or {}).get("effective_object_story_id"),
+                                 "ig_media": (a.get("creative") or {}).get("effective_instagram_media_id")}
+                       for a in ((al.get("data") if isinstance(al, dict) else al) or [])}
 except Exception as e:
     errors.append({"ads": str(e)[:200]})
 
@@ -488,6 +504,24 @@ try:
     rankings.update(weights=RANK_W, generated=stamp, items=sorted([i for i in items if i["date"] >= iso(D(21))], key=lambda i: (i["date"], i.get("sort") or "")))
 except Exception as e:
     errors.append({"rankings": str(e)[:200]})
+
+# ---- Ad results per post (2026-12-30): spend, clicks and leads of every ad that boosts one of our posts
+try:
+    _byid = {}
+    for c, r in post_links.items():
+        for k in ("facebook", "instagram"):
+            i = str((r.get(k) or {}).get("id") or "")
+            if i: _byid[i] = c; _byid[i.split("_")[-1]] = c
+    for ad_id, ap in (ads.get("ad_posts") or {}).items():
+        c = _byid.get(str(ap.get("fb_post") or "")) or _byid.get(str(ap.get("fb_post") or "").split("_")[-1]) or _byid.get(str(ap.get("ig_media") or ""))
+        if not c: continue
+        rows_ = [x for x in ads["ads"] if x["ad_id"] == ad_id]
+        g = (ads.get("by_region") or {}).get(ad_id, {})
+        post_links[c].setdefault("ads", {})[ad_id] = {"status": ap.get("status"), "spend": round(sum(x["spend"] for x in rows_), 2),
+            "link_clicks": sum(x["link_clicks"] for x in rows_), "leads": sum(x.get("leads", 0) for x in rows_),
+            "ok_leads": g.get("ok_leads"), "ok_spend": g.get("ok_spend"), "other_leads": g.get("other_leads")}
+except Exception as e:
+    errors.append({"ad_posts": str(e)[:200]})
 
 # ---- Cars in recent live posts (2026-12-30): the morning check warns when a draft's cars already went out
 recent_cars = []
