@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T17:07:35-06:00",
- "today": "2026-12-29",
- "inventory_at": "2026-12-29T15:30:02.076694-06:00",
+ "generated_at": "2026-12-30T10:37:50-06:00",
+ "today": "2026-12-30",
+ "inventory_at": "2026-12-30T06:00:02.329493-06:00",
  "phase": "simulation",
  "cycle": {
   "start": "2026-12-01",
   "end": "2026-12-31",
   "days": 31,
-  "days_left": 3,
+  "days_left": 2,
   "close_day": 1,
   "close_day_confirmed": false
  },
@@ -75,11 +75,11 @@
  "pace": {
   "used": {
    "budget": 4000,
-   "actual": 93.34,
-   "left": 3906.66,
+   "actual": 106.82,
+   "left": 3893.18,
    "week_cap": 903.23,
    "planned_week": 903,
-   "boosts": 11,
+   "boosts": 6,
    "unused_week": 0.23
   },
   "new": {
@@ -87,9 +87,9 @@
    "actual": 0.0,
    "left": 3000.0,
    "week_cap": 677.42,
-   "planned_week": 175,
-   "boosts": 1,
-   "unused_week": 502.42
+   "planned_week": 0,
+   "boosts": 0,
+   "unused_week": 677.42
   }
  },
  "alerts": [
@@ -109,7 +109,8 @@
    "action": "Stop or edit",
    "issues": [
     "2024 Kia Sorento LX is no longer on the website",
-    "2023 Ford Explorer XLT: ad says $25,750, website now $29,500, $24,500",
+    "2023 Ford Explorer XLT: ad says $25,750, website now $29,500",
+    "2023 Chevrolet Traverse Premier is no longer on the website",
     "2025 Kia Carnival SX Prestige: ad says $37,000, website now $42,000",
     "2023 Chevrolet Tahoe High Country 4X4: ad says $44,000, website now $43,500"
    ],
@@ -138,10 +139,10 @@
    "end": null,
    "goal": "Link clicks (Shop Now to the listing)",
    "daily_budget": 5.0,
-   "spend": 4.64,
-   "views": 593,
-   "viewers": 525,
-   "results": 28,
+   "spend": 7.8,
+   "views": 976,
+   "viewers": 798,
+   "results": 41,
    "result_label": "link clicks",
    "condition": "used",
    "caption_list": [
@@ -154,7 +155,7 @@
    "thumb": "img/f150v7-1.jpg",
    "issues": [],
    "action": "OK",
-   "cpr": 0.17
+   "cpr": 0.19
   },
   {
    "id": "corey-under20k",
@@ -167,9 +168,9 @@
    "end": "2027-01-11",
    "goal": "Calls (Call now)",
    "daily_budget": 5.0,
-   "spend": 8.57,
-   "views": 317,
-   "viewers": 246,
+   "spend": 10.31,
+   "views": 395,
+   "viewers": 293,
    "results": 6,
    "result_label": "link clicks",
    "condition": "used",
@@ -203,7 +204,7 @@
     }
    ],
    "action": "Stop or edit",
-   "cpr": 1.43
+   "cpr": 1.72
   },
   {
    "id": "corey-3row",
@@ -216,9 +217,9 @@
    "end": null,
    "goal": "Leads (Learn more)",
    "daily_budget": 5.0,
-   "spend": 7.91,
-   "views": 275,
-   "viewers": 211,
+   "spend": 11.61,
+   "views": 450,
+   "viewers": 303,
    "results": 1,
    "result_label": "Meta leads",
    "condition": "used",
@@ -240,7 +241,11 @@
     },
     {
      "issue": "price",
-     "text": "2023 Ford Explorer XLT: ad says $25,750, website now $29,500, $24,500"
+     "text": "2023 Ford Explorer XLT: ad says $25,750, website now $29,500"
+    },
+    {
+     "issue": "sold",
+     "text": "2023 Chevrolet Traverse Premier is no longer on the website"
     },
     {
      "issue": "price",
@@ -252,7 +257,7 @@
     }
    ],
    "action": "Stop or edit",
-   "cpr": 7.91
+   "cpr": 11.61
   },
   {
    "id": "lead-forester",
@@ -265,10 +270,10 @@
    "end": null,
    "goal": "Leads (instant form)",
    "daily_budget": 10.0,
-   "spend": 72.22,
-   "views": 3665,
-   "viewers": 2137,
-   "results": 52,
+   "spend": 77.1,
+   "views": 3997,
+   "viewers": 2312,
+   "results": 58,
    "result_label": "leads",
    "condition": "used",
    "caption_list": [
@@ -294,1262 +299,12 @@
     }
    ],
    "action": "Stop now",
-   "cpr": 1.39
+   "cpr": 1.33
   }
  ],
  "other_active_ads": "About 10 more active ads on the Page (Ad Library) that aren't in any account Kaden can see: used-car 'Why shop anywhere else?' ads (since Jun 2026, one since Aug 2025), three 'Kia K4 Shop Now' ads (Dec 2), a 2022 Lincoln Nautilus $30,000 offer (Dec 10) and two service ads. They look like a vendor's (DriveAuto?) and aren't counted here.",
- "live_read_at": "2026-12-29T16:55:00-06:00",
+ "live_read_at": "2026-12-30T10:40:00-06:00",
  "plan": [
-  {
-   "post_id": "2026-12-29-1",
-   "code": "KK-261229-T1-01",
-   "title": "Trucks Ready to Work",
-   "date": "2026-12-29",
-   "time": "9:00 AM",
-   "type": 1,
-   "kind": "used",
-   "single": false,
-   "price_mode": "price",
-   "payment": false,
-   "weight": 1.0,
-   "vehicles": [
-    {
-     "stock_number": "PC2736",
-     "year": 2021,
-     "make": "GMC",
-     "model": "Canyon",
-     "trim": "Elevation Standard",
-     "price": 25500,
-     "mileage": 43842,
-     "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-elevation-standard-edmond-ok/2021-gmc-canyon-4wd-elevation-standard-1gth6ben9m1212090",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    },
-    {
-     "stock_number": "PC2801A",
-     "year": 2021,
-     "make": "Ram",
-     "model": "1500",
-     "trim": "Limited",
-     "price": 36000,
-     "mileage": 74129,
-     "url": "https://kalidykia.com/for-sale/used-ram-1500-limited-edmond-ok/2021-ram-1500-limited-1c6srfht8mn602922",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    },
-    {
-     "stock_number": "PC2790",
-     "year": 2023,
-     "make": "Ford",
-     "model": "F-150",
-     "trim": "XLT",
-     "price": 38750,
-     "mileage": 35505,
-     "url": "https://kalidykia.com/for-sale/used-ford-f150-xlt-edmond-ok/2023-ford-f150-xlt-1ftfw1e85pfc72774",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    },
-    {
-     "stock_number": "PC2846",
-     "year": 2023,
-     "make": "Ram",
-     "model": "1500",
-     "trim": "Rebel",
-     "price": 44250,
-     "mileage": 29040,
-     "url": "https://kalidykia.com/for-sale/used-ram-1500-rebel-edmond-ok/2023-ram-1500-rebel-1c6srflt9pn671145",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    },
-    {
-     "stock_number": "K11797A",
-     "year": 2026,
-     "make": "GMC",
-     "model": "Canyon",
-     "trim": "Denali",
-     "price": 47750,
-     "mileage": 6970,
-     "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-denali-edmond-ok/2026-gmc-canyon-4wd-denali-1gtp2fek4t1141660",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    },
-    {
-     "stock_number": "PC2531A",
-     "year": 2024,
-     "make": "Chevrolet",
-     "model": "Silverado 1500",
-     "trim": "ZR2",
-     "price": 48750,
-     "mileage": 44341,
-     "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-zr2-edmond-ok/2024-chevrolet-silverado-1500-zr2-3gcudhe88rg407446",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    }
-   ],
-   "issues": [],
-   "lease": null,
-   "boost": true,
-   "daily": 11,
-   "days": 7,
-   "total": 77,
-   "goal": {
-    "objective": "Leads",
-    "optimize": "Leads (instant form)",
-    "button": "Get offer",
-    "lead_form": {
-     "headline": "Trucks Ready to Work: get prices and availability",
-     "description": "Tell us which of these 6 vehicles you'd like to see. Kalidy Kia in Edmond will text or call with the price, availability and a test drive time. No obligation.",
-     "questions": [
-      "Full name",
-      "Phone number",
-      "Email",
-      "Which vehicle? (multiple choice: one per car in the post)",
-      "When would you like to come in? (this week / next week / just looking)"
-     ],
-     "thank_you": "Thanks! A Kalidy Kia team member will reach out shortly. Call 405-233-9202 any time.",
-     "privacy": "https://kalidykia.com/privacy-policy",
-     "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
-    },
-    "why": "Group post: an instant form asks which car they want.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t1-01&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": "Higher intent (adds a review screen before sending)"
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · Used Trucks $25k-$49k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "None",
-    "ages": "25-65+",
-    "interests": [
-     {
-      "id": "6003498508425",
-      "name": "Ram Trucks",
-      "us_size": 15360705
-     },
-     {
-      "id": "6002920759555",
-      "name": "Ford F-Series",
-      "us_size": 22288282
-     },
-     {
-      "id": "6003235417011",
-      "name": "Chevrolet Silverado",
-      "us_size": 17512278
-     },
-     {
-      "id": "6003025566093",
-      "name": "Pickup truck",
-      "us_size": 111747227
-     },
-     {
-      "id": "6003287139876",
-      "name": "Off-roading",
-      "us_size": 65987134
-     },
-     {
-      "id": "6002971963174",
-      "name": "Overlanding",
-      "us_size": 1733979
-     },
-     {
-      "id": "6003348662930",
-      "name": "Camping",
-      "us_size": 240108356
-     },
-     {
-      "id": "6003177417161",
-      "name": "Cars.com",
-      "us_size": 10963035
-     },
-     {
-      "id": "6003398235135",
-      "name": "AutoTrader.com",
-      "us_size": 2765306
-     },
-     {
-      "id": "6003171081761",
-      "name": "Kelley Blue Book",
-      "us_size": 5527517
-     }
-    ],
-    "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
-    "estimate": {
-     "lower": 567000,
-     "upper": 667100,
-     "share_pct": 39,
-     "note": "About 39% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ],
-    "age_min": 25,
-    "age_max": 65,
-    "flexible_spec": [
-     {
-      "interests": [
-       {
-        "id": "6003498508425",
-        "name": "Ram Trucks"
-       },
-       {
-        "id": "6002920759555",
-        "name": "Ford F-Series"
-       },
-       {
-        "id": "6003235417011",
-        "name": "Chevrolet Silverado"
-       },
-       {
-        "id": "6003025566093",
-        "name": "Pickup truck"
-       },
-       {
-        "id": "6003287139876",
-        "name": "Off-roading"
-       },
-       {
-        "id": "6002971963174",
-        "name": "Overlanding"
-       },
-       {
-        "id": "6003348662930",
-        "name": "Camping"
-       },
-       {
-        "id": "6003177417161",
-        "name": "Cars.com"
-       },
-       {
-        "id": "6003398235135",
-        "name": "AutoTrader.com"
-       },
-       {
-        "id": "6003171081761",
-        "name": "Kelley Blue Book"
-       }
-      ]
-     }
-    ]
-   },
-   "thumb": "img/d1229-1v5-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2021 GMC Canyon Elevation Standard",
-     "stock": "PC2736",
-     "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-elevation-standard-edmond-ok/2021-gmc-canyon-4wd-elevation-standard-1gth6ben9m1212090",
-     "price": 25500
-    },
-    {
-     "label": "2021 Ram 1500 Limited",
-     "stock": "PC2801A",
-     "url": "https://kalidykia.com/for-sale/used-ram-1500-limited-edmond-ok/2021-ram-1500-limited-1c6srfht8mn602922",
-     "price": 36000
-    },
-    {
-     "label": "2023 Ford F-150 XLT",
-     "stock": "PC2790",
-     "url": "https://kalidykia.com/for-sale/used-ford-f150-xlt-edmond-ok/2023-ford-f150-xlt-1ftfw1e85pfc72774",
-     "price": 38750
-    },
-    {
-     "label": "2023 Ram 1500 Rebel",
-     "stock": "PC2846",
-     "url": "https://kalidykia.com/for-sale/used-ram-1500-rebel-edmond-ok/2023-ram-1500-rebel-1c6srflt9pn671145",
-     "price": 44250
-    },
-    {
-     "label": "2026 GMC Canyon Denali",
-     "stock": "K11797A",
-     "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-denali-edmond-ok/2026-gmc-canyon-4wd-denali-1gtp2fek4t1141660",
-     "price": 47750
-    },
-    {
-     "label": "2024 Chevrolet Silverado 1500 ZR2",
-     "stock": "PC2531A",
-     "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-zr2-edmond-ok/2024-chevrolet-silverado-1500-zr2-3gcudhe88rg407446",
-     "price": 48750
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line for each car in the lead form's thank-you screen"
-  },
-  {
-   "post_id": "2026-12-29-2",
-   "code": "KK-261229-T2-02",
-   "title": "2022 Toyota Tacoma TRD Pro",
-   "date": "2026-12-29",
-   "time": "11:30 AM",
-   "type": 2,
-   "kind": "used",
-   "single": true,
-   "price_mode": "price",
-   "payment": false,
-   "weight": 1.3,
-   "vehicles": [
-    {
-     "stock_number": "PC2812",
-     "year": 2022,
-     "make": "Toyota",
-     "model": "Tacoma",
-     "trim": "TRD Pro",
-     "price": 48000,
-     "mileage": 21294,
-     "url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786",
-     "monthly": null,
-     "condition": "used",
-     "body": "Truck"
-    }
-   ],
-   "issues": [],
-   "lease": null,
-   "boost": true,
-   "daily": 14,
-   "days": 7,
-   "total": 98,
-   "goal": {
-    "objective": "Traffic",
-    "optimize": "Landing page views",
-    "button": "Shop now",
-    "url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786",
-    "why": "Single car: send people straight to its listing.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
-    "tracked_url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-02&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": null
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · Used Trucks ~$48k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "None",
-    "ages": "25-65+",
-    "interests": [
-     {
-      "id": "6002969721292",
-      "name": "Toyota Tacoma",
-      "us_size": 4929957
-     },
-     {
-      "id": "6003481743064",
-      "name": "Toyota",
-      "us_size": 242240076
-     },
-     {
-      "id": "6003025566093",
-      "name": "Pickup truck",
-      "us_size": 111747227
-     },
-     {
-      "id": "6002920759555",
-      "name": "Ford F-Series",
-      "us_size": 22288282
-     },
-     {
-      "id": "6003498508425",
-      "name": "Ram Trucks",
-      "us_size": 15360705
-     },
-     {
-      "id": "6003287139876",
-      "name": "Off-roading",
-      "us_size": 65987134
-     },
-     {
-      "id": "6002971963174",
-      "name": "Overlanding",
-      "us_size": 1733979
-     },
-     {
-      "id": "6003348662930",
-      "name": "Camping",
-      "us_size": 240108356
-     },
-     {
-      "id": "6003177417161",
-      "name": "Cars.com",
-      "us_size": 10963035
-     },
-     {
-      "id": "6003398235135",
-      "name": "AutoTrader.com",
-      "us_size": 2765306
-     },
-     {
-      "id": "6003171081761",
-      "name": "Kelley Blue Book",
-      "us_size": 5527517
-     }
-    ],
-    "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
-    "estimate": {
-     "lower": 597500,
-     "upper": 703000,
-     "share_pct": 41,
-     "note": "About 41% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ],
-    "age_min": 25,
-    "age_max": 65,
-    "flexible_spec": [
-     {
-      "interests": [
-       {
-        "id": "6002969721292",
-        "name": "Toyota Tacoma"
-       },
-       {
-        "id": "6003481743064",
-        "name": "Toyota"
-       },
-       {
-        "id": "6003025566093",
-        "name": "Pickup truck"
-       },
-       {
-        "id": "6002920759555",
-        "name": "Ford F-Series"
-       },
-       {
-        "id": "6003498508425",
-        "name": "Ram Trucks"
-       },
-       {
-        "id": "6003287139876",
-        "name": "Off-roading"
-       },
-       {
-        "id": "6002971963174",
-        "name": "Overlanding"
-       },
-       {
-        "id": "6003348662930",
-        "name": "Camping"
-       },
-       {
-        "id": "6003177417161",
-        "name": "Cars.com"
-       },
-       {
-        "id": "6003398235135",
-        "name": "AutoTrader.com"
-       },
-       {
-        "id": "6003171081761",
-        "name": "Kelley Blue Book"
-       }
-      ]
-     }
-    ]
-   },
-   "thumb": "img/d1229-2v4-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2022 Toyota Tacoma TRD Pro",
-     "stock": "PC2812",
-     "url": "https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786",
-     "price": 48000
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line: https://kalidykia.com/for-sale/used-toyota-tacoma-trd-pro-edmond-ok/2022-toyota-tacoma-trd-pro-3tycz5anxnt063786"
-  },
-  {
-   "post_id": "2026-12-29-4",
-   "code": "KK-261229-T2-04",
-   "title": "2025 Kia Carnival Hybrid SX",
-   "date": "2026-12-29",
-   "time": "4:00 PM",
-   "type": 2,
-   "kind": "used",
-   "single": true,
-   "price_mode": "monthly",
-   "payment": true,
-   "weight": 1.15,
-   "vehicles": [
-    {
-     "stock_number": "PC2860",
-     "year": 2025,
-     "make": "Kia",
-     "model": "Carnival Hybrid",
-     "trim": "SX",
-     "price": 42250,
-     "mileage": 17429,
-     "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996",
-     "monthly": null,
-     "condition": "certified",
-     "body": "Van"
-    }
-   ],
-   "issues": [
-    {
-     "stock": "PC2860",
-     "issue": "price",
-     "text": "2025 Kia Carnival Hybrid (PC2860): post says $42,250, website now $42,000"
-    }
-   ],
-   "lease": null,
-   "why": "Boost the remade version: 2025 Kia Carnival Hybrid (PC2860): post says $42,250, website now $42,000. The post check remakes it with the new price before it goes out.",
-   "boost": true,
-   "daily": 12,
-   "days": 7,
-   "total": 84,
-   "goal": {
-    "objective": "Traffic",
-    "optimize": "Landing page views",
-    "button": "Shop now",
-    "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996",
-    "why": "Single car: send people straight to its listing.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
-    "tracked_url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t2-04&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": null
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · Used Family SUVs ~$42k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "Financial products and services",
-    "ages": "18-65+ (set by Meta)",
-    "interests": [],
-    "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
-    "estimate": {
-     "lower": 1400000,
-     "upper": 1700000,
-     "share_pct": 100,
-     "note": "The whole area: no age or interest limits (Financial category)",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ]
-   },
-   "thumb": "img/d1229-4v4-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2025 Kia Carnival Hybrid SX",
-     "stock": "PC2860",
-     "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996",
-     "price": 42250
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line: https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996"
-  },
-  {
-   "post_id": "2026-12-29-6",
-   "code": "KK-261229-T1-06",
-   "title": "3-Row SUVs",
-   "date": "2026-12-29",
-   "time": "6:30 PM",
-   "type": 1,
-   "kind": "used",
-   "single": false,
-   "price_mode": "monthly",
-   "payment": true,
-   "weight": 0.9,
-   "vehicles": [
-    {
-     "stock_number": "PC2670",
-     "year": 2019,
-     "make": "GMC",
-     "model": "Acadia",
-     "trim": "SLT",
-     "price": 15500,
-     "mileage": 86290,
-     "url": "https://kalidykia.com/for-sale/used-gmc-acadia-slt-edmond-ok/2019-gmc-acadia-slt-1gkknmls6kz191246",
-     "monthly": null,
-     "condition": "used",
-     "body": "4 Door"
-    },
-    {
-     "stock_number": "PC2715",
-     "year": 2023,
-     "make": "Ford",
-     "model": "Explorer",
-     "trim": "XLT",
-     "price": 24500,
-     "mileage": 39858,
-     "url": "https://kalidykia.com/for-sale/used-ford-explorer-xlt-edmond-ok/2023-ford-explorer-xlt-1fmsk7dh2pga83231",
-     "monthly": null,
-     "condition": "used",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "PC2746",
-     "year": 2024,
-     "make": "Buick",
-     "model": "Enclave",
-     "trim": "Premium",
-     "price": 24750,
-     "mileage": 74584,
-     "url": "https://kalidykia.com/for-sale/used-buick-enclave-premium-edmond-ok/2024-buick-enclave-premium-5gaevbkw1rj124047",
-     "monthly": null,
-     "condition": "used",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "PC2753",
-     "year": 2022,
-     "make": "Cadillac",
-     "model": "XT6",
-     "trim": "Luxury",
-     "price": 26000,
-     "mileage": 52801,
-     "url": "https://kalidykia.com/for-sale/used-cadillac-xt6-luxury-edmond-ok/2022-cadillac-xt6-luxury-1gykpar49nz147527",
-     "monthly": null,
-     "condition": "used",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "K11640A",
-     "year": 2023,
-     "make": "Chevrolet",
-     "model": "Traverse",
-     "trim": "Premier",
-     "price": 27000,
-     "mileage": 72378,
-     "url": "https://kalidykia.com/for-sale/used-chevrolet-traverse-premier-edmond-ok/2023-chevrolet-traverse-premier-1gnerkkw0pj310153",
-     "monthly": null,
-     "condition": "used",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "PC2822",
-     "year": 2023,
-     "make": "Volkswagen",
-     "model": "Atlas",
-     "trim": "3.6L V6 SEL",
-     "price": 27250,
-     "mileage": 49463,
-     "url": "https://kalidykia.com/for-sale/used-volkswagen-atlas-36l-v6-sel-edmond-ok/2023-volkswagen-atlas-36l-v6-sel-1v2br2ca9pc517822",
-     "monthly": null,
-     "condition": "used",
-     "body": "SUV"
-    }
-   ],
-   "issues": [
-    {
-     "stock": "PC2753",
-     "issue": "price",
-     "text": "2022 Cadillac XT6 (PC2753): post says $26,000, website now $25,000"
-    }
-   ],
-   "lease": null,
-   "why": "Boost the remade version: 2022 Cadillac XT6 (PC2753): post says $26,000, website now $25,000. The post check remakes it with the new price before it goes out.",
-   "boost": true,
-   "daily": 10,
-   "days": 7,
-   "total": 70,
-   "goal": {
-    "objective": "Leads",
-    "optimize": "Leads (instant form)",
-    "button": "Get offer",
-    "lead_form": {
-     "headline": "3-Row SUVs: get prices and availability",
-     "description": "Tell us which of these 6 vehicles you'd like to see. Kalidy Kia in Edmond will text or call with the price, availability and a test drive time. No obligation.",
-     "questions": [
-      "Full name",
-      "Phone number",
-      "Email",
-      "Which vehicle? (multiple choice: one per car in the post)",
-      "When would you like to come in? (this week / next week / just looking)"
-     ],
-     "thank_you": "Thanks! A Kalidy Kia team member will reach out shortly. Call 405-233-9202 any time.",
-     "privacy": "https://kalidykia.com/privacy-policy",
-     "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
-    },
-    "why": "Group post: an instant form asks which car they want.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t1-06&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": "Higher intent (adds a review screen before sending)"
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · Used Luxury $15k-$28k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "Financial products and services",
-    "ages": "18-65+ (set by Meta)",
-    "interests": [],
-    "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
-    "estimate": {
-     "lower": 1400000,
-     "upper": 1700000,
-     "share_pct": 100,
-     "note": "The whole area: no age or interest limits (Financial category)",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ]
-   },
-   "thumb": "img/d1229-6v2-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2019 GMC Acadia SLT",
-     "stock": "PC2670",
-     "url": "https://kalidykia.com/for-sale/used-gmc-acadia-slt-edmond-ok/2019-gmc-acadia-slt-1gkknmls6kz191246",
-     "price": 15500
-    },
-    {
-     "label": "2023 Ford Explorer XLT",
-     "stock": "PC2715",
-     "url": "https://kalidykia.com/for-sale/used-ford-explorer-xlt-edmond-ok/2023-ford-explorer-xlt-1fmsk7dh2pga83231",
-     "price": 24500
-    },
-    {
-     "label": "2024 Buick Enclave Premium",
-     "stock": "PC2746",
-     "url": "https://kalidykia.com/for-sale/used-buick-enclave-premium-edmond-ok/2024-buick-enclave-premium-5gaevbkw1rj124047",
-     "price": 24750
-    },
-    {
-     "label": "2022 Cadillac XT6 Luxury",
-     "stock": "PC2753",
-     "url": "https://kalidykia.com/for-sale/used-cadillac-xt6-luxury-edmond-ok/2022-cadillac-xt6-luxury-1gykpar49nz147527",
-     "price": 26000
-    },
-    {
-     "label": "2023 Chevrolet Traverse Premier",
-     "stock": "K11640A",
-     "url": "https://kalidykia.com/for-sale/used-chevrolet-traverse-premier-edmond-ok/2023-chevrolet-traverse-premier-1gnerkkw0pj310153",
-     "price": 27000
-    },
-    {
-     "label": "2023 Volkswagen Atlas 3.6L V6 SEL",
-     "stock": "PC2822",
-     "url": "https://kalidykia.com/for-sale/used-volkswagen-atlas-36l-v6-sel-edmond-ok/2023-volkswagen-atlas-36l-v6-sel-1v2br2ca9pc517822",
-     "price": 27250
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line for each car in the lead form's thank-you screen"
-  },
-  {
-   "post_id": "2026-12-30-1",
-   "code": "KK-261230-T1-01",
-   "title": "Certified Pre-Owned Kias",
-   "date": "2026-12-30",
-   "time": "9:00 AM",
-   "type": 1,
-   "kind": "used",
-   "single": false,
-   "price_mode": "price",
-   "payment": false,
-   "weight": 1.0,
-   "vehicles": [
-    {
-     "stock_number": "PC2686A",
-     "year": 2025,
-     "make": "Kia",
-     "model": "Seltos",
-     "trim": "S",
-     "price": 21000,
-     "mileage": 36511,
-     "url": "https://kalidykia.com/for-sale/certified-kia-seltos-s-edmond-ok/2025-kia-seltos-s-kndeu2aa4s7715435",
-     "monthly": null,
-     "condition": "certified",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "K11485A",
-     "year": 2023,
-     "make": "Kia",
-     "model": "Sportage",
-     "trim": "SX-Prestige",
-     "price": 22750,
-     "mileage": 70999,
-     "url": "https://kalidykia.com/for-sale/certified-kia-sportage-sx-prestige-edmond-ok/2023-kia-sportage-sx-prestige-5xyk53af0pg104040",
-     "monthly": null,
-     "condition": "certified",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "PC2767",
-     "year": 2023,
-     "make": "Kia",
-     "model": "Sorento",
-     "trim": "S",
-     "price": 26500,
-     "mileage": 72,
-     "url": "https://kalidykia.com/for-sale/certified-kia-sorento-s-edmond-ok/2023-kia-sorento-s-5xyrl4lcxpg211450",
-     "monthly": null,
-     "condition": "certified",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "K11541AA",
-     "year": 2026,
-     "make": "Kia",
-     "model": "K4",
-     "trim": "GT-Line",
-     "price": 27750,
-     "mileage": 9052,
-     "url": "https://kalidykia.com/for-sale/certified-kia-k4-gt-line-edmond-ok/2026-kia-k4-gt-line-3kpfw4de4te349891",
-     "monthly": null,
-     "condition": "certified",
-     "body": "Sedan"
-    },
-    {
-     "stock_number": "PC2834",
-     "year": 2026,
-     "make": "Kia",
-     "model": "Sportage",
-     "trim": "EX",
-     "price": 30000,
-     "mileage": 3299,
-     "url": "https://kalidykia.com/for-sale/certified-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df4tg378367",
-     "monthly": null,
-     "condition": "certified",
-     "body": "SUV"
-    },
-    {
-     "stock_number": "PC2837",
-     "year": 2023,
-     "make": "Kia",
-     "model": "Sorento",
-     "trim": "X-Line SX Prestige",
-     "price": 31000,
-     "mileage": 28394,
-     "url": "https://kalidykia.com/for-sale/certified-kia-sorento-x-line-sx-prestige-edmond-ok/2023-kia-sorento-x-line-sx-prestige-5xyrkdlf6pg225293",
-     "monthly": null,
-     "condition": "certified",
-     "body": "SUV"
-    }
-   ],
-   "issues": [
-    {
-     "stock": "K11541AA",
-     "issue": "price",
-     "text": "2026 Kia K4 (K11541AA): post says $27,750, website now $27,500"
-    }
-   ],
-   "lease": null,
-   "why": "Boost the remade version: 2026 Kia K4 (K11541AA): post says $27,750, website now $27,500. The post check remakes it with the new price before it goes out.",
-   "boost": true,
-   "daily": 11,
-   "days": 7,
-   "total": 77,
-   "goal": {
-    "objective": "Leads",
-    "optimize": "Leads (instant form)",
-    "button": "Get offer",
-    "lead_form": {
-     "headline": "Certified Pre-Owned Kias: get prices and availability",
-     "description": "Tell us which of these 6 vehicles you'd like to see. Kalidy Kia in Edmond will text or call with the price, availability and a test drive time. No obligation.",
-     "questions": [
-      "Full name",
-      "Phone number",
-      "Email",
-      "Which vehicle? (multiple choice: one per car in the post)",
-      "When would you like to come in? (this week / next week / just looking)"
-     ],
-     "thank_you": "Thanks! A Kalidy Kia team member will reach out shortly. Call 405-233-9202 any time.",
-     "privacy": "https://kalidykia.com/privacy-policy",
-     "leads_to": "TO DECIDE: CRM / DriveAuto (ask Allan) - right now nobody knows where the existing form's leads go"
-    },
-    "why": "Group post: an instant form asks which car they want.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261230-t1-01&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": "Higher intent (adds a review screen before sending)"
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · Used Family SUVs $21k-$31k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "None",
-    "ages": "25-65+",
-    "interests": [
-     {
-      "id": "6003331450777",
-      "name": "Kia Sportage",
-      "us_size": 14902159
-     },
-     {
-      "id": "6003166714830",
-      "name": "Kia Motors",
-      "us_size": 83433520
-     },
-     {
-      "id": "6003304473660",
-      "name": "SUVs",
-      "us_size": 232294159
-     },
-     {
-      "id": "6003232518610",
-      "name": "Parenting",
-      "us_size": 284294627
-     },
-     {
-      "id": "6003462704144",
-      "name": "Hyundai",
-      "us_size": 90555493
-     },
-     {
-      "id": "6003177417161",
-      "name": "Cars.com",
-      "us_size": 10963035
-     },
-     {
-      "id": "6003398235135",
-      "name": "AutoTrader.com",
-      "us_size": 2765306
-     },
-     {
-      "id": "6003171081761",
-      "name": "Kelley Blue Book",
-      "us_size": 5527517
-     }
-    ],
-    "income": "Household income: top 50% of ZIP codes at most - never top 10% only (keeps the audience from getting too small and too narrow).",
-    "note": "Advantage+ audience OFF (it widened the Forester ad to the whole US).",
-    "estimate": {
-     "lower": 641100,
-     "upper": 754300,
-     "share_pct": 44,
-     "note": "About 44% of everyone in the area. Broad interests (Camping, Parenting) do most of that; Meta treats interests as suggestions anyway",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ],
-    "age_min": 25,
-    "age_max": 65,
-    "flexible_spec": [
-     {
-      "interests": [
-       {
-        "id": "6003331450777",
-        "name": "Kia Sportage"
-       },
-       {
-        "id": "6003166714830",
-        "name": "Kia Motors"
-       },
-       {
-        "id": "6003304473660",
-        "name": "SUVs"
-       },
-       {
-        "id": "6003232518610",
-        "name": "Parenting"
-       },
-       {
-        "id": "6003462704144",
-        "name": "Hyundai"
-       },
-       {
-        "id": "6003177417161",
-        "name": "Cars.com"
-       },
-       {
-        "id": "6003398235135",
-        "name": "AutoTrader.com"
-       },
-       {
-        "id": "6003171081761",
-        "name": "Kelley Blue Book"
-       }
-      ]
-     }
-    ]
-   },
-   "thumb": "img/d1230-1v3-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2025 Kia Seltos S",
-     "stock": "PC2686A",
-     "url": "https://kalidykia.com/for-sale/certified-kia-seltos-s-edmond-ok/2025-kia-seltos-s-kndeu2aa4s7715435",
-     "price": 21000
-    },
-    {
-     "label": "2023 Kia Sportage SX-Prestige",
-     "stock": "K11485A",
-     "url": "https://kalidykia.com/for-sale/certified-kia-sportage-sx-prestige-edmond-ok/2023-kia-sportage-sx-prestige-5xyk53af0pg104040",
-     "price": 22750
-    },
-    {
-     "label": "2023 Kia Sorento S",
-     "stock": "PC2767",
-     "url": "https://kalidykia.com/for-sale/certified-kia-sorento-s-edmond-ok/2023-kia-sorento-s-5xyrl4lcxpg211450",
-     "price": 26500
-    },
-    {
-     "label": "2026 Kia K4 GT-Line",
-     "stock": "K11541AA",
-     "url": "https://kalidykia.com/for-sale/certified-kia-k4-gt-line-edmond-ok/2026-kia-k4-gt-line-3kpfw4de4te349891",
-     "price": 27750
-    },
-    {
-     "label": "2026 Kia Sportage EX",
-     "stock": "PC2834",
-     "url": "https://kalidykia.com/for-sale/certified-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df4tg378367",
-     "price": 30000
-    },
-    {
-     "label": "2023 Kia Sorento X-Line SX Prestige",
-     "stock": "PC2837",
-     "url": "https://kalidykia.com/for-sale/certified-kia-sorento-x-line-sx-prestige-edmond-ok/2023-kia-sorento-x-line-sx-prestige-5xyrkdlf6pg225293",
-     "price": 31000
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line for each car in the lead form's thank-you screen"
-  },
   {
    "post_id": "2026-12-30-2",
    "code": "KK-261230-T2-02",
@@ -1580,9 +335,9 @@
    "issues": [],
    "lease": null,
    "boost": true,
-   "daily": 14,
+   "daily": 25,
    "days": 7,
-   "total": 98,
+   "total": 175,
    "goal": {
     "objective": "Traffic",
     "optimize": "Landing page views",
@@ -1850,9 +605,9 @@
    "issues": [],
    "lease": null,
    "boost": true,
-   "daily": 10,
+   "daily": 18,
    "days": 7,
-   "total": 70,
+   "total": 126,
    "goal": {
     "objective": "Leads",
     "optimize": "Leads (instant form)",
@@ -2088,9 +843,9 @@
    "lease": null,
    "why": "Boost the remade version: 2026 Jeep Compass (PC2758): post says $24,000, website now $23,000. The post check remakes it with the new price before it goes out.",
    "boost": true,
-   "daily": 10,
+   "daily": 18,
    "days": 7,
-   "total": 70,
+   "total": 126,
    "goal": {
     "objective": "Leads",
     "optimize": "Leads (instant form)",
@@ -2254,9 +1009,9 @@
    "issues": [],
    "lease": null,
    "boost": true,
-   "daily": 14,
+   "daily": 25,
    "days": 7,
-   "total": 98,
+   "total": 175,
    "goal": {
     "objective": "Traffic",
     "optimize": "Landing page views",
@@ -2466,9 +1221,9 @@
    "lease": null,
    "why": "Boost the remade version: 2023 BMW 4 Series (PC2850): post says $35,250, website now $35,000. The post check remakes it with the new price before it goes out.",
    "boost": true,
-   "daily": 12,
+   "daily": 23,
    "days": 7,
-   "total": 84,
+   "total": 161,
    "goal": {
     "objective": "Traffic",
     "optimize": "Landing page views",
@@ -2662,9 +1417,9 @@
    "lease": null,
    "why": "Boost the remade version: 2023 Jeep Grand Cherokee (PC2842): post says $27,250, website now $26,750. The post check remakes it with the new price before it goes out.",
    "boost": true,
-   "daily": 11,
+   "daily": 20,
    "days": 7,
-   "total": 77,
+   "total": 140,
    "goal": {
     "objective": "Leads",
     "optimize": "Leads (instant form)",
@@ -2905,135 +1660,6 @@
     }
    ],
    "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line for each car in the lead form's thank-you screen"
-  },
-  {
-   "post_id": "2026-12-29-7",
-   "code": "KK-261229-T5-07",
-   "title": "2027 Kia K4 LXS · $329/mo lease",
-   "date": "2026-12-29",
-   "time": "5:15 PM",
-   "type": 5,
-   "kind": "new",
-   "single": true,
-   "price_mode": "lease",
-   "payment": true,
-   "weight": 1.15,
-   "vehicles": [
-    {
-     "stock_number": "K11944",
-     "year": 2027,
-     "make": "Kia",
-     "model": "K4",
-     "trim": "LXS",
-     "price": 23971,
-     "mileage": 12,
-     "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842",
-     "monthly": null,
-     "condition": "new",
-     "body": "Sedan"
-    }
-   ],
-   "issues": [],
-   "lease": {
-    "monthly": 329,
-    "tag": "$0 Down",
-    "disclaimer": "Lease for 36 months at 10,000 miles per year. Tax, title, license, first payment and acquisition fee due at signing. With approved credit. See dealer for details.",
-    "source": "Marketing (Kaden Wittig) 2026-12-29: $329/mo, $0 down, 36 mo / 10k mi/yr; disclaimer as written (first letter capitalized, approved); 2026-12-29 10:21: disclaimer reworded for grammar with abbreviations written out (approved)"
-   },
-   "boost": true,
-   "daily": 25,
-   "days": 7,
-   "total": 175,
-   "goal": {
-    "objective": "Traffic",
-    "optimize": "Landing page views",
-    "button": "Shop now",
-    "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842",
-    "why": "Single car: send people straight to its listing.",
-    "url_parameters": "utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t5-07&utm_content={{ad.id}}&utm_term={{placement}}",
-    "tracked_url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842?utm_source=facebook&utm_medium=paid_social&utm_campaign=kk-261229-t5-07&utm_content={{ad.id}}&utm_term={{placement}}",
-    "form_type": null
-   },
-   "audience": {
-    "name": "OKC 50mi + Stillwater · New Kia ~$24k",
-    "geo": [
-     {
-      "name": "Edmond / OKC metro",
-      "center": "Kalidy Kia, 14205 Broadway Extension, Edmond OK",
-      "radius_mi": 50,
-      "point": {
-       "latitude": 35.6539,
-       "longitude": -97.4789
-      },
-      "why": "One 50-mile circle covers OKC, Norman, Moore, Yukon, Mustang, Guthrie and Shawnee."
-     },
-     {
-      "name": "Stillwater",
-      "center": "Stillwater, OK",
-      "radius_mi": 25,
-      "point": {
-       "latitude": 36.1156,
-       "longitude": -97.0584
-      },
-      "why": "Tested before; about 60 miles out, no Kia store closer."
-     }
-    ],
-    "location_types": "People living in or recently in these areas",
-    "special_ad_category": "Financial products and services",
-    "ages": "18-65+ (set by Meta)",
-    "interests": [],
-    "income": "Not allowed",
-    "note": "This post shows monthly payments or a lease, so Meta requires the Financial products and services category: no age, gender, ZIP or most detailed targeting, radius at least 15 miles, and the lead form can't ask age or location. Boost a price-only version instead if you want full targeting.",
-    "estimate": {
-     "lower": 1400000,
-     "upper": 1700000,
-     "share_pct": 100,
-     "note": "The whole area: no age or interest limits (Financial category)",
-     "at": "2026-12-29T17:05:00-06:00"
-    }
-   },
-   "targeting_spec": {
-    "geo_locations": {
-     "custom_locations": [
-      {
-       "latitude": 35.6539,
-       "longitude": -97.4789,
-       "radius": 50,
-       "distance_unit": "mile"
-      },
-      {
-       "latitude": 36.1156,
-       "longitude": -97.0584,
-       "radius": 25,
-       "distance_unit": "mile"
-      }
-     ],
-     "location_types": [
-      "home",
-      "recent"
-     ]
-    },
-    "publisher_platforms": [
-     "facebook",
-     "instagram"
-    ]
-   },
-   "thumb": "img/d1229-7v8-1.jpg",
-   "placements": "Facebook + Instagram feeds, Stories and Reels. Leave out Audience Network and WhatsApp.",
-   "stop_rules": [
-    "Stop the day any car in it sells or changes price (checked every 30 minutes with the post check)",
-    "Stop after 7 days, or sooner if cost per result is over 3x the account average after $25 spent",
-    "Never run outside the target area"
-   ],
-   "urls": [
-    {
-     "label": "2027 Kia K4 LXS",
-     "stock": "K11944",
-     "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842",
-     "price": 23971
-    }
-   ],
-   "copy_note": "Ad text = the post caption; for the boost, add the listing link on its own line: https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842"
   }
  ],
  "ledger": [
@@ -3045,8 +1671,8 @@
    "account": "Not visible to Kaden (Corey's ad account)",
    "created_by": "Corey Suter",
    "budget": "used",
-   "amount": 4.64,
-   "note": "Spend so far (read 2026-12-29 16:55)"
+   "amount": 7.8,
+   "note": "Spend so far (read 2026-12-30 10:40)"
   },
   {
    "ref": "ACT-corey-under20k",
@@ -3056,8 +1682,8 @@
    "account": "Not visible to Kaden (Corey's ad account)",
    "created_by": "Corey Suter",
    "budget": "used",
-   "amount": 8.57,
-   "note": "Spend so far (read 2026-12-29 16:55)"
+   "amount": 10.31,
+   "note": "Spend so far (read 2026-12-30 10:40)"
   },
   {
    "ref": "ACT-corey-3row",
@@ -3067,8 +1693,8 @@
    "account": "Not visible to Kaden (Corey's ad account)",
    "created_by": "Corey Suter",
    "budget": "used",
-   "amount": 7.91,
-   "note": "Spend so far (read 2026-12-29 16:55)"
+   "amount": 11.61,
+   "note": "Spend so far (read 2026-12-30 10:40)"
   },
   {
    "ref": "ACT-lead-forester",
@@ -3078,63 +1704,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "unknown",
    "budget": "used",
-   "amount": 72.22,
-   "note": "Spend so far (read 2026-12-29 16:55)"
-  },
-  {
-   "ref": "SIM-KK-261229-T1-01",
-   "status": "simulated",
-   "date": "2026-12-29",
-   "what": "Trucks Ready to Work",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "used",
-   "amount": 77,
-   "note": "$11/day x 7 days, Leads"
-  },
-  {
-   "ref": "SIM-KK-261229-T2-02",
-   "status": "simulated",
-   "date": "2026-12-29",
-   "what": "2022 Toyota Tacoma TRD Pro",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "used",
-   "amount": 98,
-   "note": "$14/day x 7 days, Traffic"
-  },
-  {
-   "ref": "SIM-KK-261229-T2-04",
-   "status": "simulated",
-   "date": "2026-12-29",
-   "what": "2025 Kia Carnival Hybrid SX",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "used",
-   "amount": 84,
-   "note": "$12/day x 7 days, Traffic"
-  },
-  {
-   "ref": "SIM-KK-261229-T1-06",
-   "status": "simulated",
-   "date": "2026-12-29",
-   "what": "3-Row SUVs",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "used",
-   "amount": 70,
-   "note": "$10/day x 7 days, Leads"
-  },
-  {
-   "ref": "SIM-KK-261230-T1-01",
-   "status": "simulated",
-   "date": "2026-12-30",
-   "what": "Certified Pre-Owned Kias",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "used",
-   "amount": 77,
-   "note": "$11/day x 7 days, Leads"
+   "amount": 77.1,
+   "note": "Spend so far (read 2026-12-30 10:40)"
   },
   {
    "ref": "SIM-KK-261230-T2-02",
@@ -3144,8 +1715,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 98,
-   "note": "$14/day x 7 days, Traffic"
+   "amount": 175,
+   "note": "$25/day x 7 days, Traffic"
   },
   {
    "ref": "SIM-KK-261230-T1-04",
@@ -3155,8 +1726,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 70,
-   "note": "$10/day x 7 days, Leads"
+   "amount": 126,
+   "note": "$18/day x 7 days, Leads"
   },
   {
    "ref": "SIM-KK-261231-T1-01",
@@ -3166,8 +1737,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 70,
-   "note": "$10/day x 7 days, Leads"
+   "amount": 126,
+   "note": "$18/day x 7 days, Leads"
   },
   {
    "ref": "SIM-KK-261231-T2-02",
@@ -3177,8 +1748,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 98,
-   "note": "$14/day x 7 days, Traffic"
+   "amount": 175,
+   "note": "$25/day x 7 days, Traffic"
   },
   {
    "ref": "SIM-KK-261231-T2-04",
@@ -3188,8 +1759,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 84,
-   "note": "$12/day x 7 days, Traffic"
+   "amount": 161,
+   "note": "$23/day x 7 days, Traffic"
   },
   {
    "ref": "SIM-KK-261231-T1-06",
@@ -3199,19 +1770,8 @@
    "account": "Kalidy Kia (act_1756628482698408)",
    "created_by": "System (simulation)",
    "budget": "used",
-   "amount": 77,
-   "note": "$11/day x 7 days, Leads"
-  },
-  {
-   "ref": "SIM-KK-261229-T5-07",
-   "status": "simulated",
-   "date": "2026-12-29",
-   "what": "2027 Kia K4 LXS · $329/mo lease",
-   "account": "Kalidy Kia (act_1756628482698408)",
-   "created_by": "System (simulation)",
-   "budget": "new",
-   "amount": 175,
-   "note": "$25/day x 7 days, Traffic"
+   "amount": 140,
+   "note": "$20/day x 7 days, Leads"
   }
  ],
  "todo": [
