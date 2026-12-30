@@ -111,8 +111,10 @@
     "ages": "18-65+",
     "advantage_audience": true
    },
-   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+.",
-   "post_id": "2026-12-21-2"
+   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+. Paused by Kaden Dec 30, 10:42 AM (car sold).",
+   "post_id": "2026-12-21-2",
+   "status": "paused",
+   "paused_at": "2026-12-30T10:42:00-06:00"
   }
  ],
  "other_active_ads": "About 10 more active ads on the Page (Ad Library) that aren't in any account Kaden can see: used-car 'Why shop anywhere else?' ads (since Jun 2026, one since Aug 2025), three 'Kia K4 Shop Now' ads (Dec 2), a 2022 Lincoln Nautilus $30,000 offer (Dec 10) and two service ads. They look like a vendor's (DriveAuto?) and aren't counted here."

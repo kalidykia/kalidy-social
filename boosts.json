@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:37:50-06:00",
+ "generated_at": "2026-12-30T10:42:21-06:00",
  "today": "2026-12-30",
  "inventory_at": "2026-12-30T06:00:02.329493-06:00",
  "phase": "simulation",
@@ -115,15 +115,6 @@
     "2023 Chevrolet Tahoe High Country 4X4: ad says $44,000, website now $43,500"
    ],
    "who": "Corey Suter"
-  },
-  {
-   "ad": "New Leads Campaign: 2020 Subaru Forester Limited (our post, $311/mo version)",
-   "action": "Stop now",
-   "issues": [
-    "Shown to the whole United States: only $1.42 of the spend and 1 of 52 leads were in Oklahoma",
-    "No 2020 Subaru Forester on the website any more"
-   ],
-   "who": "unknown"
   }
  ],
  "live": [
@@ -284,21 +275,14 @@
     "ages": "18-65+",
     "advantage_audience": true
    },
-   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+.",
+   "notes": "Only $1.42 of the spend and 1 of the 52 leads were in Oklahoma (Dec 22-29). Most leads: CA, IL, NJ, FL, NY; mostly ages 55+. Paused by Kaden Dec 30, 10:42 AM (car sold).",
    "post_id": "2026-12-21-2",
+   "status": "paused",
+   "paused_at": "2026-12-30T10:42:00-06:00",
    "thumb": "img/mon-t2v14-1.jpg",
    "post_code": "KK-261221-T2-02",
-   "issues": [
-    {
-     "issue": "geo",
-     "text": "Shown to the whole United States: only $1.42 of the spend and 1 of 52 leads were in Oklahoma"
-    },
-    {
-     "issue": "sold",
-     "text": "No 2020 Subaru Forester on the website any more"
-    }
-   ],
-   "action": "Stop now",
+   "issues": [],
+   "action": "Paused",
    "cpr": 1.33
   }
  ],

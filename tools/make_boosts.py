@@ -321,11 +321,12 @@ def build(today, inv_doc):
         if tg.get("location") == "Entire United States":
             iss.insert(0, {"issue": "geo", "text": "Shown to the whole United States: only $1.42 of the spend and 1 of 52 leads were in Oklahoma"})
         sold = sum(1 for i in iss if i["issue"] == "sold")
-        act = ("Stop now" if any(i["issue"] == "geo" for i in iss) or sold and a.get("single", len(a.get("caption_list") or []) <= 1)
+        if a.get("status") == "paused": iss = []   # already stopped
+        act = "Paused" if a.get("status") == "paused" else ("Stop now" if any(i["issue"] == "geo" for i in iss) or sold and a.get("single", len(a.get("caption_list") or []) <= 1)
                else "Stop or edit" if sold else "Edit prices" if iss else "OK")
         lp = POSTS_BY_ID.get(a.get("post_id")) or {}
         live_rows.append(dict(a, thumb=(lp.get("slides") or [None])[0], post_code=lp.get("code"), issues=iss, action=act, cpr=round(a["spend"] / a["results"], 2) if a.get("results") else None))
-        if act != "OK": alerts.append({"ad": a["title"], "action": act, "issues": [i["text"] for i in iss], "who": a.get("created_by")})
+        if act not in ("OK", "Paused"): alerts.append({"ad": a["title"], "action": act, "issues": [i["text"] for i in iss], "who": a.get("created_by")})
 
     # ---- ledger: one receipt line per boost in this AmEx cycle (actual so far + simulated plan) ----
     ledger = []
