@@ -542,8 +542,8 @@ function supa(){const subs={};
    fetch(`${KS.url}/rest/v1/${t}`,{method:'POST',headers:{...KH,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,data:d})}).catch(()=>{});pull(t).catch(()=>{})}}},
   collection(t){return{onSnapshot(cb,err){(subs[t]=subs[t]||[]).push(cb);const go=()=>pull(t).catch(e=>err&&err(e));go();setInterval(go,8000)}}}}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={pending:'Pending Review',approved:'Approved',posted:'Posted',revisions:'Needs Changes',denied:'Denied / Not Posted'};
-const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisions:'var(--warn)',denied:'var(--bad)'};
+const ST={pending:'Pending Review',approved:'Approved',posted:'Posted',revisions:'Needs Changes',denied:'Denied / Not Posted',retired:'Retired (content reused)'};
+const SC={pending:'var(--muted)',approved:'var(--good)',posted:'#14532d',revisions:'var(--warn)',denied:'var(--bad)',retired:'#6b7280'};
 const OLD={gm:'pending',saved:'pending',scheduled:'approved',published:'posted',missed:'denied'}; // statuses saved by the first version
 const TYPES={1:'Inventory slideshow',2:'Vehicle highlight',3:'Sold / deliveries',4:'Five-star review',5:'New car $0 down lease'};
 const BTN=[['Approve','approved','primary'],['Mark posted','posted',''],['Needs changes','revisions',''],['Deny / not posted','denied','danger'],['Back to pending','pending','']];
@@ -552,6 +552,7 @@ let ver=1,data={days:[],posts:[]},log=null,status={},comments=[],db=null,user=nu
 const latest=p=>p.versions?.length?p.versions[p.versions.length-1].v:1;
 const vObj=(p,v)=>{const vs=p.versions;if(!vs?.length)return p;return vs.find(x=>x.v===v)||vs[vs.length-1]};
 const stOf=p=>{if(!p.real&&!status[p.id])return 'waiting';if(p.waiting&&!status[p.id])return 'waiting';const r=status[p.id];let s=OLD[r?.status]||r?.status||'pending';
+ if(p.retired&&s!=='posted')return 'retired';   /* Marketing 2026-12-31: an old draft whose content (car, reviews) was reused in a new post is retired so it can never go out twice */
  if(r&&(r.v||1)<latest(p)&&(s==='revisions'||s==='approved'))s='pending';return s};
 const chip=s=>{s=OLD[s]||s;return `<span class="chip s-${s}">${s==='waiting'?'Not generated yet':ST[s]}</span>`};
 const fbOpen=p=>comments.filter(c=>c.post===p.id&&c.kind==='feedback'&&!c.resolved).length;
@@ -571,14 +572,14 @@ function setNav(){if(!data.days.length)return;const m=curWeek();if(!wkMon)wkMon=
 function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data.days;
  const td=D.find(d=>d.date===t)||(t>D[D.length-1].date?D[D.length-1]:D[0]);todayKey=td.key;
  data.posts.forEach(p=>{if(!p.real)return;p.orig_day??=p.day;p.orig_date??=p.date;
-  const st=stOf(p),hol=['christmas','newyear'].includes(((p.versions||[]).at(-1)?.attrs||{}).motif)&&p.orig_date<td.date,stay=st==='posted'||st==='denied'||hol;   /* a holiday post that didn't go out stays on its own day: it isn't carried into the next week */
+  const st=stOf(p),hol=['christmas','newyear'].includes(((p.versions||[]).at(-1)?.attrs||{}).motif)&&p.orig_date<td.date,stay=st==='posted'||st==='denied'||st==='retired'||hol;   /* a holiday post that didn't go out stays on its own day: it isn't carried into the next week */
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
-  const when=hol&&st!=='posted'?p.orig_date:stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
+  const when=(hol&&st!=='posted')||st==='retired'?p.orig_date:stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
   const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
   /* moved by hand: stays on the chosen day */
   const d=mv?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(D.find(x=>x.key===p.orig_day)||pick(p.orig_date));
   /* Marketing 2026-12-31: nothing is carried over on its own any more. A post that didn't go out stays on its planned day (marked "Didn't go out"); move it to a day by hand to post it */
-  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date;p.missed=!['posted','denied'].includes(st)&&d.date<td.date;p.holidayMissed=hol&&st!=='posted'});
+  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date;p.missed=!['posted','denied','retired'].includes(st)&&d.date<td.date;p.holidayMissed=hol&&st!=='posted'});
  /* placeholders fill the rest of the day: each real post replaces the placeholder in its time slot (else one of its type, else the latest), and a day never shows more than 5 */
  data.posts.forEach(p=>{if(!p.real){const dd=dayOf(p.day)||{};p.hidden=!!dd.closed||dd.date<td.date}});   /* past days show only what really happened */
  D.forEach(d=>{const real=data.posts.filter(p=>p.real&&p.day===d.key),ph=data.posts.filter(p=>!p.real&&p.day===d.key).sort((a,b)=>tmin(a.time)-tmin(b.time));
@@ -637,7 +638,7 @@ const chkTime=c=>new Date(c.at).toLocaleTimeString([],{hour:'numeric',minute:'2-
 /* Checklist (Marketing 2026-12-29): every check the post check ran on this version, with when it last ran */
 const CHK_STALE_MIN=120;
 const chkAge=c=>c?Math.round((Date.now()-new Date(c.at))/60000):null;
-const checklist=p=>{const c=chkOf(p),raw=status[p.id]?.check;if(['posted','denied'].includes(stOf(p))||!p.real)return'';
+const checklist=p=>{const c=chkOf(p),raw=status[p.id]?.check;if(['posted','denied','retired'].includes(stOf(p))||!p.real)return'';
  if(!c)return`<div class="cklist"><div class="ckh">Checks</div><div class="ckrow"><span class="ck q">–</span>${raw?`Last checked V${raw.v}; V${latest(p)} hasn't been checked yet. The next post check (or the one 30 minutes before it goes out) covers it.`:"Not checked yet. The post check runs at 6 AM, 12 PM and 30 minutes before each post."}</div></div>`;
  const age=chkAge(c),stale=age>CHK_STALE_MIN,its=c.items||[];
  return`<div class="cklist"><div class="ckh">Checks on V${c.v} · ${esc(chkTime(c))}${c.kind==='pre-post'?' (before posting)':''}${stale?` · <b class="ckstale">${Math.round(age/60)}h old</b>`:''}</div>`+
@@ -653,14 +654,15 @@ const flagsOf=p=>(AN?.postcheck?.flags||[]).filter(f=>f.post===p.id||(p.code&&f.
 /* what the morning check knows about a post: carried over from an earlier day, marked Posted by the check, or flagged */
 const autoLine=(p,full)=>{const st=status[p.id]||{},ap=st.auto_posted,out=[];
  if(ap&&stOf(p)==='posted')out.push(full?`<div class="note chk"><b>Marked Posted by the morning check.</b> ${esc(ap.note)}</div>`:`<span class="chkm" style="color:var(--muted)">✓ Marked Posted by the morning check${ap.was==='revisions'?' (went out while marked Needs changes)':''}</span>`);
- else if(p.moved&&status[p.id]?.on&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Pushed from ${esc(fmtD(p.orig_date))}.</b> ${esc(status[p.id].push_note||'Moved to this day on purpose.')}</div>`:`<span class="chkm" style="color:var(--muted)">→ Pushed from ${esc(fmtD(p.orig_date))}</span>`);
+ else if(p.moved&&status[p.id]?.on&&!['posted','denied','retired'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Pushed from ${esc(fmtD(p.orig_date))}.</b> ${esc(status[p.id].push_note||'Moved to this day on purpose.')}</div>`:`<span class="chkm" style="color:var(--muted)">→ Pushed from ${esc(fmtD(p.orig_date))}</span>`);
+ if(stOf(p)==='retired'){const rt=p.retired||{};out.push(full?`<div class="note chk"><b>Retired: do not post this version.</b> ${esc(rt.note||'Its content was reused in a newer post.')}${rt.by?` Reused in ${esc(rt.by)}${rt.on?' ('+esc(fmtD(rt.on))+')':''}.`:''}</div>`:`<span class="chkm" style="color:#6b7280">⊘ Retired${rt.by?' · reused in '+esc(rt.by):''}</span>`)}
  if(p.missed&&!p.holidayMissed)out.push(full?`<div class="note chk"><b>Didn't go out on ${esc(fmtD(p.date))}.</b> It wasn't found on Facebook or Instagram. It isn't carried over on its own: to post it, move it to a day. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">✕ Didn't go out (not carried over)</span>`);
  flagsOf(p).forEach(f=>out.push(full?`<div class="note chk"><b>Flagged by the morning check:</b> ${esc(f.text)}</div>`:`<span class="chkm bad">! ${esc(f.text)}</span>`));
  return out.join('')};
 const msrpLine=(p,full)=>{const c=chkOf(p);if(!c?.msrp?.length)return'';const ack=c.msrp_ack;
  if(ack)return full?`<div class="note msrp ack"><b>Price at or above MSRP: approved anyway</b> by ${esc(ack.by||'someone')} (${esc(chkTime(ack))}).<ul>${c.msrp.map(i=>`<li>${esc(i.replace(/^PRICE AT OR ABOVE MSRP: /,''))}</li>`).join('')}</ul></div>`:`<span class="chkm msrpm">⚠ Price ≥ MSRP (approved anyway)</span>`;
  return full?`<div class="note msrp"><b>⚠ ON HOLD: PRICE AT OR ABOVE MSRP</b><ul>${c.msrp.map(i=>`<li>${esc(i.replace(/^PRICE AT OR ABOVE MSRP: /,''))}</li>`).join('')}</ul>Check with sales before this goes out. Approving it now marks the price as known and lets it move forward.</div>`:`<span class="msrpbadge">⚠ ON HOLD: PRICE ≥ MSRP</span>`};
-const chkLine=(p,full)=>{if(['posted','denied'].includes(stOf(p)))return'';
+const chkLine=(p,full)=>{if(['posted','denied','retired'].includes(stOf(p)))return'';
  const mz=msrpLine(p,full);if(mz&&!chkOf(p).msrp_ack)return mz+(full?'':'');
  const rm=status[p.id]?.remade||null;
  if(rm&&rm.version>=latest(p)){const known=(p.versions||[]).some(x=>x.v===rm.version);
@@ -1111,10 +1113,10 @@ function renderVerify(){const el=$('vfList');if(!el||!data.days.length)return;co
  const wk=isoLocal(new Date(Date.now()-7*864e5)),carried=real.filter(p=>p.missed&&!p.holidayMissed&&p.date>=wk);
  li(carried.length?'info':'ok',carried.length?`${carried.length} post${carried.length===1?'':'s'} from the last week didn't go out (not carried over: move one to a day to post it)`:'Every post from the last week went out or was marked not posted',carried.map(p=>`${go(p)} (${esc(fmtD(p.date))})`).join(' · '));
  /* 4. price check of today's posts */
- const tp=real.filter(p=>p.date===today&&!['posted','denied'].includes(stOf(p))),unchk=tp.filter(p=>!(status[p.id]?.check?.at||status[p.id]?.remade?.at)||isoLocal(new Date(status[p.id].check?.at||status[p.id].remade.at))!==today);
+ const tp=real.filter(p=>p.date===today&&!['posted','denied','retired'].includes(stOf(p))),unchk=tp.filter(p=>!(status[p.id]?.check?.at||status[p.id]?.remade?.at)||isoLocal(new Date(status[p.id].check?.at||status[p.id].remade.at))!==today);
  if(tp.length)li(unchk.length&&hm>='06:30'?'warn':unchk.length?'info':'ok',unchk.length?`${unchk.length} of today’s ${tp.length} posts not price-checked yet`:`All ${tp.length} of today’s open posts price-checked against this morning’s inventory`,unchk.length?unchk.map(go).join(' · ')+(hm<'06:30'?' (the check runs at 6:00 AM)':''):'');
  /* 5. dashboard behind the server (a remake on vid1 that isn't on this page yet) */
- const behind=real.filter(p=>(status[p.id]?.v||0)>latest(p)&&!['posted','denied'].includes(stOf(p)));
+ const behind=real.filter(p=>(status[p.id]?.v||0)>latest(p)&&!['posted','denied','retired'].includes(stOf(p)));
  li(behind.length?'warn':'ok',behind.length?`${behind.length} newer version${behind.length>1?'s are':' is'} in Pending Review on the server but not on this page yet`:'This page shows the newest version of every post',behind.map(p=>`${go(p)} V${status[p.id].v}`).join(' · '));
  /* 6. automatic tasks */
  const bad=TASKS.filter(t=>['miss','fail'].includes(taskState(t)));

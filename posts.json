@@ -5048,7 +5048,12 @@
       "vehicles": null
      }
     }
-   ]
+   ],
+   "retired": {
+    "by": "KK-270106-T4-03",
+    "on": "2027-01-06",
+    "note": "These three reviews (Arman, Deena S., Mike M.) never went out, so they were reused in a new review post on Wed Jan 6."
+   }
   },
   {
    "id": "2026-12-31-1",
