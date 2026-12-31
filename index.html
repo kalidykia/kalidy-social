@@ -537,9 +537,10 @@ function place(){if(!data.days.length)return;const t=isoLocal(new Date()),D=data
   /* a posted or denied post stays on the day it was marked (not its original planned day); everything else rides on today */
   const when=hol&&st!=='posted'?p.orig_date:stay?(status[p.id]?.posted_on||(status[p.id]?.at?isoLocal(new Date(status[p.id].at)):null)):null;   /* posted_on = the day it really went out, from the matched Facebook/Instagram post */
   const mv=status[p.id]?.on,pick=x=>D.find(y=>y.date===x)||(x<D[0].date?D[0]:D[D.length-1]);
-  /* moved by hand: stays on the chosen day (a pending post moved to a day that has passed rides on today again) */
-  const d=mv&&(stay||mv>=td.date)?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(p.orig_date>=td.date?D.find(x=>x.key===p.orig_day):td);
-  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date;p.holidayMissed=hol&&st!=='posted'});
+  /* moved by hand: stays on the chosen day */
+  const d=mv?pick(mv):stay?(D.find(x=>x.date===when)||(when&&when<D[0].date?D[0]:td)):(D.find(x=>x.key===p.orig_day)||pick(p.orig_date));
+  /* Marketing 2026-12-31: nothing is carried over on its own any more. A post that didn't go out stays on its planned day (marked "Didn't go out"); move it to a day by hand to post it */
+  p.day=d.key;p.date=d.date;p.moved=p.orig_date<d.date;p.missed=!['posted','denied'].includes(st)&&d.date<td.date;p.holidayMissed=hol&&st!=='posted'});
  /* placeholders fill the rest of the day: each real post replaces the placeholder in its time slot (else one of its type, else the latest), and a day never shows more than 5 */
  data.posts.forEach(p=>{if(!p.real){const dd=dayOf(p.day)||{};p.hidden=!!dd.closed||dd.date<td.date}});   /* past days show only what really happened */
  D.forEach(d=>{const real=data.posts.filter(p=>p.real&&p.day===d.key),ph=data.posts.filter(p=>!p.real&&p.day===d.key).sort((a,b)=>tmin(a.time)-tmin(b.time));
@@ -615,7 +616,7 @@ const flagsOf=p=>(AN?.postcheck?.flags||[]).filter(f=>f.post===p.id||(p.code&&f.
 const autoLine=(p,full)=>{const st=status[p.id]||{},ap=st.auto_posted,out=[];
  if(ap&&stOf(p)==='posted')out.push(full?`<div class="note chk"><b>Marked Posted by the morning check.</b> ${esc(ap.note)}</div>`:`<span class="chkm" style="color:var(--muted)">✓ Marked Posted by the morning check${ap.was==='revisions'?' (went out while marked Needs changes)':''}</span>`);
  else if(p.moved&&status[p.id]?.on&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Pushed from ${esc(fmtD(p.orig_date))}.</b> ${esc(status[p.id].push_note||'Moved to this day on purpose.')}</div>`:`<span class="chkm" style="color:var(--muted)">→ Pushed from ${esc(fmtD(p.orig_date))}</span>`);
- else if(p.moved&&!['posted','denied'].includes(stOf(p)))out.push(full?`<div class="note chk"><b>Carried over from ${esc(fmtD(p.orig_date))}.</b> It wasn't found on Facebook or Instagram, so it rides on today. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">↪ Carried over from ${esc(fmtD(p.orig_date))}</span>`);
+ if(p.missed&&!p.holidayMissed)out.push(full?`<div class="note chk"><b>Didn't go out on ${esc(fmtD(p.date))}.</b> It wasn't found on Facebook or Instagram. It isn't carried over on its own: to post it, move it to a day. If it did go out, paste its link below and it will be marked Posted.</div>`:`<span class="chkm" style="color:#7a5200">✕ Didn't go out (not carried over)</span>`);
  flagsOf(p).forEach(f=>out.push(full?`<div class="note chk"><b>Flagged by the morning check:</b> ${esc(f.text)}</div>`:`<span class="chkm bad">! ${esc(f.text)}</span>`));
  return out.join('')};
 const msrpLine=(p,full)=>{const c=chkOf(p);if(!c?.msrp?.length)return'';const ack=c.msrp_ack;
@@ -660,7 +661,7 @@ function renderDay(k){
  const d=dayOf(k)||data.days[0];if(!d)return;
  const dp=shown().filter(p=>p.day===d.key),c=counts(dp);
  $('dayTitle').textContent=fmtDate(d.date);
- $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} carried from an earlier day`:'')+(!dp.length&&!humanOf(d.date).length&&d.date<isoLocal(new Date())?' · nothing went out this day':'');
+ $('daySub').textContent=d.closed&&!dp.length?d.closed:(d.note?d.note+' · ':'')+`${dp.length} posts · ${(c.approved||0)+(c.posted||0)} approved or posted · ${c.pending||0} pending review · ${c.revisions||0} need changes`+(c.waiting?` · ${c.waiting} not generated yet`:'')+(dp.some(p=>p.moved)?` · ${dp.filter(p=>p.moved).length} moved from an earlier day`:'')+(dp.some(p=>p.missed&&!p.holidayMissed)?` · ${dp.filter(p=>p.missed&&!p.holidayMissed).length} didn't go out`:'')+(!dp.length&&!humanOf(d.date).length&&d.date<isoLocal(new Date())?' · nothing went out this day':'');
  {const ms=[...new Set(data.days.map(x=>monOf(x.date)))].sort(),wm=monOf(d.date),wi=ms.indexOf(wm),wd=weekDays(wm),idx=wd.findIndex(x=>x.key===d.key);
   const jump=m=>{if(!m)return'';const w=weekDays(m);return(w[idx]||w[0]).key};
   const wlab=wm===curWeek()?'This week':(wm<curWeek()?'Last week':'Next week');
@@ -1068,9 +1069,9 @@ function renderVerify(){const el=$('vfList');if(!el||!data.days.length)return;co
  /* 2. anything the check flagged */
  (pc?.flags||[]).forEach(f=>li('warn',`${byId[f.post]?go(byId[f.post]):esc(f.title||f.code)}: ${esc(f.text)}`));
  const reps=(AN?.unplanned||[]).filter(u=>u.repeat_of&&u.date>=isoLocal(new Date(Date.now()-7*864e5)));
- /* 3. earlier posts that never went out (carried to today) */
- const carried=real.filter(p=>p.moved&&!status[p.id]?.on&&p.date===today&&!['posted','denied'].includes(stOf(p)));
- li(carried.length?'info':'ok',carried.length?`${carried.length} carried over to today (not found on Facebook or Instagram)`:'No posts carried over from earlier days',carried.map(p=>`${go(p)} (from ${esc(fmtD(p.orig_date))})`).join(' · '));
+ /* 3. earlier posts that never went out (they stay on their own day) */
+ const wk=isoLocal(new Date(Date.now()-7*864e5)),carried=real.filter(p=>p.missed&&!p.holidayMissed&&p.date>=wk);
+ li(carried.length?'info':'ok',carried.length?`${carried.length} post${carried.length===1?'':'s'} from the last week didn't go out (not carried over: move one to a day to post it)`:'Every post from the last week went out or was marked not posted',carried.map(p=>`${go(p)} (${esc(fmtD(p.date))})`).join(' · '));
  /* 4. price check of today's posts */
  const tp=real.filter(p=>p.date===today&&!['posted','denied'].includes(stOf(p))),unchk=tp.filter(p=>!(status[p.id]?.check?.at||status[p.id]?.remade?.at)||isoLocal(new Date(status[p.id].check?.at||status[p.id].remade.at))!==today);
  if(tp.length)li(unchk.length&&hm>='06:30'?'warn':unchk.length?'info':'ok',unchk.length?`${unchk.length} of today’s ${tp.length} posts not price-checked yet`:`All ${tp.length} of today’s open posts price-checked against this morning’s inventory`,unchk.length?unchk.map(go).join(' · ')+(hm<'06:30'?' (the check runs at 6:00 AM)':''):'');
