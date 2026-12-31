@@ -4962,7 +4962,12 @@
       "vehicles": 6
      }
     }
-   ]
+   ],
+   "retired": {
+    "by": "KK-270107-T1-01",
+    "on": "2027-01-07",
+    "note": "Under $300 a Month never went out, and one of its cars (PC2501A) has sold. Its other five cars were reused in a new Under $300 post on Thu Jan 7."
+   }
   },
   {
    "id": "2026-12-30-5",
@@ -6532,6 +6537,267 @@
       "price_mode": "price",
       "motif": null,
       "banner": "owners_sides",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-06-1",
+   "day": "wed3",
+   "date": "2027-01-06",
+   "time": "9:00 AM",
+   "type": 1,
+   "theme": "Inventory Slideshow",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "All-Wheel Drive for Winter",
+   "code": "KK-270106-T1-01",
+   "detail": "BG20 Clear Sky · bigfoot banner",
+   "slides": [
+    "img/d0106-1v1-1.jpg",
+    "img/d0106-1v1-2.jpg",
+    "img/d0106-1v1-3.jpg",
+    "img/d0106-1v1-4.jpg",
+    "img/d0106-1v1-5.jpg",
+    "img/d0106-1v1-6.jpg",
+    "img/d0106-1v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Winter weather in Oklahoma can turn fast. ❄️ All-wheel drive on all six of these, on our lot in Edmond:\n\n• 2022 Audi A3 Premium Plus AWD – $23,250 (Stock PC2779)\n• 2024 Buick Enclave Premium AWD – $24,750 (Stock PC2746)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock K11819A)\n• 2023 Volkswagen Atlas SEL AWD – $27,250 (Stock PC2822)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock PC2819)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #awd #usedcars",
+    "fb": "Winter weather in Oklahoma can turn fast. ❄️ All-wheel drive on all six of these, on our lot in Edmond:\n\n• 2022 Audi A3 Premium Plus AWD – $23,250 (Stock #PC2779)\n• 2024 Buick Enclave Premium AWD – $24,750 (Stock #PC2746)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2023 Volkswagen Atlas SEL AWD – $27,250 (Stock #PC2822)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270106-T1-01_All-Wheel-Drive",
+     "slides": [
+      "img/d0106-1v1-1.jpg",
+      "img/d0106-1v1-2.jpg",
+      "img/d0106-1v1-3.jpg",
+      "img/d0106-1v1-4.jpg",
+      "img/d0106-1v1-5.jpg",
+      "img/d0106-1v1-6.jpg",
+      "img/d0106-1v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Winter weather in Oklahoma can turn fast. ❄️ All-wheel drive on all six of these, on our lot in Edmond:\n\n• 2022 Audi A3 Premium Plus AWD – $23,250 (Stock PC2779)\n• 2024 Buick Enclave Premium AWD – $24,750 (Stock PC2746)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock K11819A)\n• 2023 Volkswagen Atlas SEL AWD – $27,250 (Stock PC2822)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock PC2819)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #awd #usedcars",
+      "fb": "Winter weather in Oklahoma can turn fast. ❄️ All-wheel drive on all six of these, on our lot in Edmond:\n\n• 2022 Audi A3 Premium Plus AWD – $23,250 (Stock #PC2779)\n• 2024 Buick Enclave Premium AWD – $24,750 (Stock #PC2746)\n• 2023 Volvo XC40 Ultimate Dark Theme AWD – $26,000 (Stock #K11819A)\n• 2023 Volkswagen Atlas SEL AWD – $27,250 (Stock #PC2822)\n• 2022 Lincoln Nautilus Reserve AWD – $29,000 (Stock #PC2412)\n• 2023 Lexus NX 350 AWD – $31,000 (Stock #PC2819)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270106-T1-01_All-Wheel-Drive/01.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/02.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/03.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/04.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/05.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/06.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/07.jpg",
+      "dl/KK-270106-T1-01_All-Wheel-Drive/caption.txt"
+     ],
+     "at": "2026-12-31T17:25:57.826947-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG20 Clear Sky",
+      "price_mode": "price",
+      "motif": "winter",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-06-2",
+   "day": "wed3",
+   "date": "2027-01-06",
+   "time": "11:30 AM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "2025 Ford F-150 XLT",
+   "code": "KK-270106-T2-02",
+   "detail": "BG14 Teal Lagoon · owners_right banner",
+   "slides": [
+    "img/d0106-2v1-1.jpg",
+    "img/d0106-2v1-2.jpg",
+    "img/d0106-2v1-3.jpg",
+    "img/d0106-2v1-4.jpg",
+    "img/d0106-2v1-5.jpg",
+    "img/d0106-2v1-6.jpg",
+    "img/d0106-2v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Ready for work, ready for the weekend. 🛻\n\nThis 2025 Ford F-150 XLT 4X4 has just 12,871 miles and stickered at $65,405 new with options ($51,815 base MSRP plus $13,590 in options). Rapid Red over black, the 5.0L V8, FX4 Off-Road Package, Black Appearance Package with 18-inch gloss black wheels, and Equipment Group 302A with a 360-degree camera and Pro Trailer Backup Assist. Swipe for the details and the original window sticker.\n\nStock PC2847 – $665/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$665/mo for 84 months at 5.99% APR with $2,000 down, based on $47,500 Internet Special Price ($45,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #usedtrucks",
+    "fb": "2025 Ford F-150 XLT 4X4, Rapid Red Metallic over black, 12,871 miles. Original window sticker: $65,405 with options, including the 5.0L V8, FX4 Off-Road Package, Black Appearance Package and Equipment Group 302A (360-degree camera, Pro Trailer Backup Assist, dual-zone climate).\n\nStock #PC2847 – $665/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$665/mo for 84 months at 5.99% APR with $2,000 down, based on $47,500 Internet Special Price ($45,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847",
+     "slides": [
+      "img/d0106-2v1-1.jpg",
+      "img/d0106-2v1-2.jpg",
+      "img/d0106-2v1-3.jpg",
+      "img/d0106-2v1-4.jpg",
+      "img/d0106-2v1-5.jpg",
+      "img/d0106-2v1-6.jpg",
+      "img/d0106-2v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Ready for work, ready for the weekend. 🛻\n\nThis 2025 Ford F-150 XLT 4X4 has just 12,871 miles and stickered at $65,405 new with options ($51,815 base MSRP plus $13,590 in options). Rapid Red over black, the 5.0L V8, FX4 Off-Road Package, Black Appearance Package with 18-inch gloss black wheels, and Equipment Group 302A with a 360-degree camera and Pro Trailer Backup Assist. Swipe for the details and the original window sticker.\n\nStock PC2847 – $665/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$665/mo for 84 months at 5.99% APR with $2,000 down, based on $47,500 Internet Special Price ($45,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #f150 #fordtrucks #edmondok #usedtrucks",
+      "fb": "2025 Ford F-150 XLT 4X4, Rapid Red Metallic over black, 12,871 miles. Original window sticker: $65,405 with options, including the 5.0L V8, FX4 Off-Road Package, Black Appearance Package and Equipment Group 302A (360-degree camera, Pro Trailer Backup Assist, dual-zone climate).\n\nStock #PC2847 – $665/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$665/mo for 84 months at 5.99% APR with $2,000 down, based on $47,500 Internet Special Price ($45,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/01.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/02.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/03.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/04.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/05.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/06.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/07.jpg",
+      "dl/KK-270106-T2-02_2025-Ford-F-150-XLT-PC2847/caption.txt"
+     ],
+     "at": "2026-12-31T17:30:56.034014-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG14 Teal Lagoon",
+      "price_mode": "monthly",
+      "motif": null,
+      "banner": "owners_right",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-06-3",
+   "day": "wed3",
+   "date": "2027-01-06",
+   "time": "1:30 PM",
+   "type": 4,
+   "theme": "Five-Star Review",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 3,
+   "real": true,
+   "title": "5-Star Reviews",
+   "code": "KK-270106-T4-03",
+   "detail": "Reused from KK-261230-T4-05 (never posted; that draft is now Retired)",
+   "slides": [
+    "img/d0106-3v1-1.jpg",
+    "img/d0106-3v1-2.jpg",
+    "img/d0106-3v1-3.jpg"
+   ],
+   "caption": {
+    "ig": "Our customers said it better than we could. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for taking the time to leave a review.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+    "fb": "Our customers said it better than we could. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for taking the time to leave a review.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270106-T4-03_5-Star-Reviews",
+     "slides": [
+      "img/d0106-3v1-1.jpg",
+      "img/d0106-3v1-2.jpg",
+      "img/d0106-3v1-3.jpg"
+     ],
+     "slides_n": 3,
+     "caption": {
+      "ig": "Our customers said it better than we could. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for taking the time to leave a review.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Our customers said it better than we could. ⭐⭐⭐⭐⭐\n\nThank you Arman, Deena S. and Mike M. for taking the time to leave a review.\n\nReady for your own 5-star experience? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "files": [
+      "dl/KK-270106-T4-03_5-Star-Reviews/01.jpg",
+      "dl/KK-270106-T4-03_5-Star-Reviews/02.jpg",
+      "dl/KK-270106-T4-03_5-Star-Reviews/03.jpg",
+      "dl/KK-270106-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "at": "2026-12-31T17:35:55.638437-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "RV05 Cream Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-06-4",
+   "day": "wed3",
+   "date": "2027-01-06",
+   "time": "4:00 PM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 6,
+   "real": true,
+   "title": "2025 Kia K5 GT-Line",
+   "code": "KK-270106-T2-04",
+   "detail": "BG17 Lime Pop · owners_heads banner",
+   "slides": [
+    "img/d0106-4v1-1.jpg",
+    "img/d0106-4v1-2.jpg",
+    "img/d0106-4v1-3.jpg",
+    "img/d0106-4v1-4.jpg",
+    "img/d0106-4v1-5.jpg",
+    "img/d0106-4v1-6.jpg"
+   ],
+   "caption": {
+    "ig": "Matte paint, Bose sound and a panoramic roof. 😎\n\nThis 2025 Kia K5 GT-Line has 23,740 miles and stickered at $30,685 new with options ($27,990 base MSRP plus $2,695 in options). Steel Matte Gray over black, the Premium Package with a panoramic sunroof and 12-speaker Bose audio, and up to 36 MPG highway. Swipe for the details and the original window sticker.\n\nStock K11976A – $28,250\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiak5 #kia #edmondok #usedcars",
+    "fb": "2025 Kia K5 GT-Line, Steel Matte Gray over black, 23,740 miles. Original window sticker: $30,685 with options, including the Premium Package (panoramic sunroof, 12-speaker Bose audio) and the Steel Matte Gray paint. Up to 36 MPG highway.\n\nStock #K11976A – $28,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A",
+     "slides": [
+      "img/d0106-4v1-1.jpg",
+      "img/d0106-4v1-2.jpg",
+      "img/d0106-4v1-3.jpg",
+      "img/d0106-4v1-4.jpg",
+      "img/d0106-4v1-5.jpg",
+      "img/d0106-4v1-6.jpg"
+     ],
+     "slides_n": 6,
+     "caption": {
+      "ig": "Matte paint, Bose sound and a panoramic roof. 😎\n\nThis 2025 Kia K5 GT-Line has 23,740 miles and stickered at $30,685 new with options ($27,990 base MSRP plus $2,695 in options). Steel Matte Gray over black, the Premium Package with a panoramic sunroof and 12-speaker Bose audio, and up to 36 MPG highway. Swipe for the details and the original window sticker.\n\nStock K11976A – $28,250\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiak5 #kia #edmondok #usedcars",
+      "fb": "2025 Kia K5 GT-Line, Steel Matte Gray over black, 23,740 miles. Original window sticker: $30,685 with options, including the Premium Package (panoramic sunroof, 12-speaker Bose audio) and the Steel Matte Gray paint. Up to 36 MPG highway.\n\nStock #K11976A – $28,250 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/01.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/02.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/03.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/04.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/05.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/06.jpg",
+      "dl/KK-270106-T2-04_2025-Kia-K5-GT-Line-K11976A/caption.txt"
+     ],
+     "at": "2026-12-31T17:36:43.426745-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG17 Lime Pop",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_heads",
       "vehicles": 1
      }
     }
