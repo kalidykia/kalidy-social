@@ -57,32 +57,31 @@
   {
    "key": "mon3",
    "name": "Monday",
-   "date": "2027-01-04",
-   "note": "Not planned yet · posts pushed from last week shown"
+   "date": "2027-01-04"
   },
   {
    "key": "tue3",
    "name": "Tuesday",
    "date": "2027-01-05",
-   "note": "Not planned yet · posts pushed from last week shown"
+   "note": "Being built"
   },
   {
    "key": "wed3",
    "name": "Wednesday",
    "date": "2027-01-06",
-   "note": "Not planned yet · posts pushed from last week shown"
+   "note": "Being built"
   },
   {
    "key": "thu3",
    "name": "Thursday",
    "date": "2027-01-07",
-   "note": "Not planned yet · posts pushed from last week shown"
+   "note": "Being built"
   },
   {
    "key": "fri3",
    "name": "Friday",
    "date": "2027-01-08",
-   "note": "Not planned yet · posts pushed from last week shown"
+   "note": "Being built"
   }
  ],
  "posts": [
@@ -6068,6 +6067,213 @@
    ],
    "slides_n": 4,
    "real": false
+  },
+  {
+   "id": "2027-01-04-1",
+   "day": "mon3",
+   "date": "2027-01-04",
+   "time": "9:00 AM",
+   "type": 1,
+   "theme": "Inventory Slideshow",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "Fuel Sippers: 35+ MPG",
+   "code": "KK-270104-T1-01",
+   "detail": "BG07 Electric Blue · bigfoot banner",
+   "slides": [
+    "img/d0104-1v1-1.jpg",
+    "img/d0104-1v1-2.jpg",
+    "img/d0104-1v1-3.jpg",
+    "img/d0104-1v1-4.jpg",
+    "img/d0104-1v1-5.jpg",
+    "img/d0104-1v1-6.jpg",
+    "img/d0104-1v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "New year, fewer trips to the pump. ⛽ Six fuel-sippers rated 35+ MPG on the highway, all on our lot in Edmond:\n\n• 2023 Kia Soul LX – $190/mo · 35 MPG hwy (Stock K11784A)\n• 2025 Nissan Sentra SR – $256/mo · 38 MPG hwy (Stock PC2782)\n• 2024 Chevrolet Malibu LT – $263/mo · 35 MPG hwy (Stock PC2385)\n• 2020 Toyota RAV4 Hybrid XLE AWD – $289/mo · 38 MPG hwy (Stock K11868A)\n• 2025 Hyundai Elantra SEL Sport – $293/mo · 39 MPG hwy (Stock PC2824)\n• 2025 Kia K5 GT-Line – $384/mo · 36 MPG hwy (Stock K11976A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale. MPG: EPA highway estimates; actual mileage will vary.\n\n#kalidykia #edmondok #okcars #fuelefficient #usedcars",
+    "fb": "New year, fewer trips to the pump. ⛽ Six fuel-sippers rated 35+ MPG on the highway, all on our lot in Edmond:\n\n• 2023 Kia Soul LX – $190/mo · 35 MPG hwy (Stock #K11784A)\n• 2025 Nissan Sentra SR – $256/mo · 38 MPG hwy (Stock #PC2782)\n• 2024 Chevrolet Malibu LT – $263/mo · 35 MPG hwy (Stock #PC2385)\n• 2020 Toyota RAV4 Hybrid XLE AWD – $289/mo · 38 MPG hwy (Stock #K11868A)\n• 2025 Hyundai Elantra SEL Sport – $293/mo · 39 MPG hwy (Stock #PC2824)\n• 2025 Kia K5 GT-Line – $384/mo · 36 MPG hwy (Stock #K11976A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale. MPG: EPA highway estimates; actual mileage will vary."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270104-T1-01_Fuel-Sippers-35-MPG",
+     "slides": [
+      "img/d0104-1v1-1.jpg",
+      "img/d0104-1v1-2.jpg",
+      "img/d0104-1v1-3.jpg",
+      "img/d0104-1v1-4.jpg",
+      "img/d0104-1v1-5.jpg",
+      "img/d0104-1v1-6.jpg",
+      "img/d0104-1v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New year, fewer trips to the pump. ⛽ Six fuel-sippers rated 35+ MPG on the highway, all on our lot in Edmond:\n\n• 2023 Kia Soul LX – $190/mo · 35 MPG hwy (Stock K11784A)\n• 2025 Nissan Sentra SR – $256/mo · 38 MPG hwy (Stock PC2782)\n• 2024 Chevrolet Malibu LT – $263/mo · 35 MPG hwy (Stock PC2385)\n• 2020 Toyota RAV4 Hybrid XLE AWD – $289/mo · 38 MPG hwy (Stock K11868A)\n• 2025 Hyundai Elantra SEL Sport – $293/mo · 39 MPG hwy (Stock PC2824)\n• 2025 Kia K5 GT-Line – $384/mo · 36 MPG hwy (Stock K11976A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale. MPG: EPA highway estimates; actual mileage will vary.\n\n#kalidykia #edmondok #okcars #fuelefficient #usedcars",
+      "fb": "New year, fewer trips to the pump. ⛽ Six fuel-sippers rated 35+ MPG on the highway, all on our lot in Edmond:\n\n• 2023 Kia Soul LX – $190/mo · 35 MPG hwy (Stock #K11784A)\n• 2025 Nissan Sentra SR – $256/mo · 38 MPG hwy (Stock #PC2782)\n• 2024 Chevrolet Malibu LT – $263/mo · 35 MPG hwy (Stock #PC2385)\n• 2020 Toyota RAV4 Hybrid XLE AWD – $289/mo · 38 MPG hwy (Stock #K11868A)\n• 2025 Hyundai Elantra SEL Sport – $293/mo · 39 MPG hwy (Stock #PC2824)\n• 2025 Kia K5 GT-Line – $384/mo · 36 MPG hwy (Stock #K11976A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale. MPG: EPA highway estimates; actual mileage will vary."
+     },
+     "files": [
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/01.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/02.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/03.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/04.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/05.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/06.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/07.jpg",
+      "dl/KK-270104-T1-01_Fuel-Sippers-35-MPG/caption.txt"
+     ],
+     "at": "2026-12-31T17:02:09.032308-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG07 Electric Blue",
+      "price_mode": "monthly",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-04-2",
+   "day": "mon3",
+   "date": "2027-01-04",
+   "time": "11:30 AM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "2027 Kia Telluride Hybrid X-Line SX",
+   "code": "KK-270104-T2-02",
+   "detail": "BG10 Gold Rings · owners_sides banner",
+   "slides": [
+    "img/d0104-2v1-1.jpg",
+    "img/d0104-2v1-2.jpg",
+    "img/d0104-2v1-3.jpg",
+    "img/d0104-2v1-4.jpg",
+    "img/d0104-2v1-5.jpg",
+    "img/d0104-2v1-6.jpg",
+    "img/d0104-2v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Three rows, hybrid power and X-Line attitude. 🌲\n\nThis certified pre-owned 2027 Kia Telluride Hybrid X-Line SX has 12,952 miles and stickered at $56,484 new with options ($54,490 base MSRP plus $1,994 in options). Black Jade Green over a black interior, second-row captain's chairs, panoramic dual screens, the Surround View Monitor and black side step bars. Swipe for the details and the original window sticker.\n\nStock PC2862 – $53,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiatelluride #kia #edmondok #certifiedpreowned",
+    "fb": "2027 Kia Telluride Hybrid X-Line SX, certified pre-owned, Black Jade Green over black, 12,952 miles. Original window sticker: $56,484 with options, including black side step bars and the Millstone interior color package. Second-row captain's chairs, panoramic dual screens and the Surround View Monitor.\n\nStock #PC2862 – $53,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862",
+     "slides": [
+      "img/d0104-2v1-1.jpg",
+      "img/d0104-2v1-2.jpg",
+      "img/d0104-2v1-3.jpg",
+      "img/d0104-2v1-4.jpg",
+      "img/d0104-2v1-5.jpg",
+      "img/d0104-2v1-6.jpg",
+      "img/d0104-2v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Three rows, hybrid power and X-Line attitude. 🌲\n\nThis certified pre-owned 2027 Kia Telluride Hybrid X-Line SX has 12,952 miles and stickered at $56,484 new with options ($54,490 base MSRP plus $1,994 in options). Black Jade Green over a black interior, second-row captain's chairs, panoramic dual screens, the Surround View Monitor and black side step bars. Swipe for the details and the original window sticker.\n\nStock PC2862 – $53,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiatelluride #kia #edmondok #certifiedpreowned",
+      "fb": "2027 Kia Telluride Hybrid X-Line SX, certified pre-owned, Black Jade Green over black, 12,952 miles. Original window sticker: $56,484 with options, including black side step bars and the Millstone interior color package. Second-row captain's chairs, panoramic dual screens and the Surround View Monitor.\n\nStock #PC2862 – $53,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/01.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/02.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/03.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/04.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/05.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/06.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/07.jpg",
+      "dl/KK-270104-T2-02_2027-Kia-Telluride-Hybrid-X-Line-SX-PC2862/caption.txt"
+     ],
+     "at": "2026-12-31T17:05:32.825189-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG10 Gold Rings",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_sides",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-04-3",
+   "day": "mon3",
+   "date": "2027-01-04",
+   "time": "4:00 PM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "2022 Jeep Wrangler 4xe Unlimited Sahara",
+   "code": "KK-270104-T2-03",
+   "detail": "BG26 Steel Blue · owners_right banner",
+   "slides": [
+    "img/d0104-3v1-1.jpg",
+    "img/d0104-3v1-2.jpg",
+    "img/d0104-3v1-3.jpg",
+    "img/d0104-3v1-4.jpg",
+    "img/d0104-3v1-5.jpg",
+    "img/d0104-3v1-6.jpg",
+    "img/d0104-3v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Plug-in hybrid power with the classic Wrangler shape. ⚡\n\nThis 2022 Jeep Wrangler 4xe Unlimited Sahara has 68,938 miles and stickered at $55,510 new with options ($52,530 base MSRP plus $2,980 in options). Limited Edition Gobi over black, the black 3-piece hard top, built-in navigation and remote start. It also wears black wheels with all-terrain tires. Swipe for the details and the original window sticker.\n\nStock K11813A – $318/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$318/mo for 84 months at 5.99% APR with $2,000 down, based on $23,750 Internet Special Price ($21,750 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #jeepwrangler #wrangler4xe #edmondok #pluginhybrid",
+    "fb": "2022 Jeep Wrangler 4xe Unlimited Sahara, Limited Edition Gobi over black, 68,938 miles. Original window sticker: $55,510 with options, including the black 3-piece hard top, remote start and Corning Gorilla Glass windshield. Plug-in hybrid 4x4 with built-in navigation.\n\nStock #K11813A – $318/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$318/mo for 84 months at 5.99% APR with $2,000 down, based on $23,750 Internet Special Price ($21,750 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A",
+     "slides": [
+      "img/d0104-3v1-1.jpg",
+      "img/d0104-3v1-2.jpg",
+      "img/d0104-3v1-3.jpg",
+      "img/d0104-3v1-4.jpg",
+      "img/d0104-3v1-5.jpg",
+      "img/d0104-3v1-6.jpg",
+      "img/d0104-3v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Plug-in hybrid power with the classic Wrangler shape. ⚡\n\nThis 2022 Jeep Wrangler 4xe Unlimited Sahara has 68,938 miles and stickered at $55,510 new with options ($52,530 base MSRP plus $2,980 in options). Limited Edition Gobi over black, the black 3-piece hard top, built-in navigation and remote start. It also wears black wheels with all-terrain tires. Swipe for the details and the original window sticker.\n\nStock K11813A – $318/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$318/mo for 84 months at 5.99% APR with $2,000 down, based on $23,750 Internet Special Price ($21,750 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #jeepwrangler #wrangler4xe #edmondok #pluginhybrid",
+      "fb": "2022 Jeep Wrangler 4xe Unlimited Sahara, Limited Edition Gobi over black, 68,938 miles. Original window sticker: $55,510 with options, including the black 3-piece hard top, remote start and Corning Gorilla Glass windshield. Plug-in hybrid 4x4 with built-in navigation.\n\nStock #K11813A – $318/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$318/mo for 84 months at 5.99% APR with $2,000 down, based on $23,750 Internet Special Price ($21,750 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/01.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/02.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/03.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/04.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/05.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/06.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/07.jpg",
+      "dl/KK-270104-T2-03_2022-Jeep-Wrangler-4xe-Sahara-K11813A/caption.txt"
+     ],
+     "at": "2026-12-31T17:09:02.484401-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG26 Steel Blue",
+      "price_mode": "monthly",
+      "motif": null,
+      "banner": "owners_right",
+      "vehicles": 1
+     }
+    }
+   ]
   }
  ]
 }
