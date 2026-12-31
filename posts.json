@@ -5837,17 +5837,17 @@
    "code": "KK-261231-T1-06",
    "detail": "NY01 Sparkler Bokeh · 6 vehicles",
    "slides": [
-    "img/d1231-6v2-1.jpg",
-    "img/d1231-6v2-2.jpg",
-    "img/d1231-6v2-3.jpg",
-    "img/d1231-6v2-4.jpg",
-    "img/d1231-6v2-5.jpg",
-    "img/d1231-6v2-6.jpg",
-    "img/d1231-6v2-7.jpg"
+    "img/d1231-6v3-1.jpg",
+    "img/d1231-6v3-2.jpg",
+    "img/d1231-6v3-3.jpg",
+    "img/d1231-6v3-4.jpg",
+    "img/d1231-6v3-5.jpg",
+    "img/d1231-6v3-6.jpg",
+    "img/d1231-6v3-7.jpg"
    ],
    "caption": {
-    "ig": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $27,250\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #4x4 #happynewyear",
-    "fb": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $27,250\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+    "ig": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $26,750\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #4x4 #happynewyear",
+    "fb": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $26,750\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
    },
    "versions": [
     {
@@ -5915,6 +5915,43 @@
      ],
      "at": "2026-12-29T11:50:00-06:00",
      "note": "Remade for price change: .",
+     "attrs": {
+      "background": "NY01 Sparkler Bokeh",
+      "price_mode": "monthly",
+      "motif": "newyear",
+      "banner": "owners_heads",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 3,
+     "folder": "KK-261231-T1-06_4x4-Adventure_v3",
+     "slides": [
+      "img/d1231-6v3-1.jpg",
+      "img/d1231-6v3-2.jpg",
+      "img/d1231-6v3-3.jpg",
+      "img/d1231-6v3-4.jpg",
+      "img/d1231-6v3-5.jpg",
+      "img/d1231-6v3-6.jpg",
+      "img/d1231-6v3-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $26,750\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #4x4 #happynewyear",
+      "fb": "Start 2027 with a little adventure. 🏔️ Six 4x4s ready for wherever the new year takes you, all on our lot in Edmond:\n\n• 2020 Jeep Wrangler Sport S 4X4 – $22,750\n• 2023 Ford Bronco Sport Big Bend 4X4 – $21,750\n• 2023 Jeep Grand Cherokee Limited 4X4 – $26,750\n• 2022 Ford Explorer Timberline 4X4 – $29,000\n• 2023 Chevrolet Tahoe High Country 4X4 – $43,500\n• 2025 Ford Bronco Heritage Edition 4X4 – $49,000\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/01.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/02.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/03.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/04.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/05.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/06.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/07.jpg",
+      "dl/KK-261231-T1-06_4x4-Adventure_v3/caption.txt"
+     ],
+     "at": "2026-12-31T08:49:15.107101-06:00",
+     "note": "Remade by the post check: price change (2023 Jeep Grand Cherokee (PC2842) $27,250 → $26,750).",
      "attrs": {
       "background": "NY01 Sparkler Bokeh",
       "price_mode": "monthly",
