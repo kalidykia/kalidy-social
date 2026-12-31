@@ -5069,13 +5069,13 @@
    "code": "KK-261231-T1-01",
    "detail": "NY01 Sparkler Bokeh · owners_heads banner · 6 vehicles, monthly payments · New Year's theme",
    "slides": [
-    "img/d1231-1v4-1.jpg",
-    "img/d1231-1v4-2.jpg",
-    "img/d1231-1v4-3.jpg",
-    "img/d1231-1v4-4.jpg",
-    "img/d1231-1v4-5.jpg",
-    "img/d1231-1v4-6.jpg",
-    "img/d1231-1v4-7.jpg"
+    "img/d1231-1v5-1.jpg",
+    "img/d1231-1v5-2.jpg",
+    "img/d1231-1v5-3.jpg",
+    "img/d1231-1v5-4.jpg",
+    "img/d1231-1v5-5.jpg",
+    "img/d1231-1v5-6.jpg",
+    "img/d1231-1v5-7.jpg"
    ],
    "caption": {
     "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $307/mo\n• 2026 Kia Sportage EX – $387/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $482/mo\n• 2026 Toyota Camry XSE – $504/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
@@ -5221,6 +5221,43 @@
       "dl/KK-261231-T1-01_New-Year-New-Ride_v4/caption.txt"
      ],
      "at": "2026-12-31T08:47:38.236098-06:00",
+     "note": "Remade by the post check: price change (2026 Jeep Compass (PC2758) $24,000 → $23,000).",
+     "attrs": {
+      "background": "NY01 Sparkler Bokeh",
+      "price_mode": "monthly",
+      "motif": "newyear",
+      "banner": "owners_heads",
+      "vehicles": 6
+     }
+    },
+    {
+     "v": 5,
+     "folder": "KK-261231-T1-01_New-Year-New-Ride_v5",
+     "slides": [
+      "img/d1231-1v5-1.jpg",
+      "img/d1231-1v5-2.jpg",
+      "img/d1231-1v5-3.jpg",
+      "img/d1231-1v5-4.jpg",
+      "img/d1231-1v5-5.jpg",
+      "img/d1231-1v5-6.jpg",
+      "img/d1231-1v5-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "New year, new ride. 🥂 Start 2027 in one of these late-model picks, all on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $307/mo\n• 2026 Kia Sportage EX – $387/mo\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo\n• 2026 Kia Sorento SX – $482/mo\n• 2026 Toyota Camry XSE – $504/mo\n\nHappy New Year from all of us at Kalidy Kia! DM us the stock number or call 405-233-9202 to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #newyearnewride #happynewyear",
+      "fb": "Start 2027 in a new ride. Six late-model picks on our lot in Edmond:\n\n• 2026 Jeep Compass Latitude Altitude 4X4 – $307/mo (Stock #PC2758)\n• 2026 Kia Sportage EX – $387/mo (Stock #RL1175)\n• 2025 Ford Bronco Sport Big Bend 4X4 – $340/mo (Stock #PC2811A)\n• 2025 Toyota RAV4 Hybrid XLE AWD – $417/mo (Stock #PC2798)\n• 2026 Kia Sorento SX – $482/mo (Stock #PC2768)\n• 2026 Toyota Camry XSE – $504/mo (Stock #K11074B)\n\nHappy New Year from all of us at Kalidy Kia! Call 405-233-9202 or message us to set up a test drive.\n\nMonthly payments: 84 months at 5.99% APR with $2,000 down, based on each vehicle's Internet Special Price. With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/01.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/02.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/03.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/04.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/05.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/06.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/07.jpg",
+      "dl/KK-261231-T1-01_New-Year-New-Ride_v5/caption.txt"
+     ],
+     "at": "2026-12-31T08:47:38.294472-06:00",
      "note": "Remade by the post check: price change (2026 Jeep Compass (PC2758) $24,000 → $23,000).",
      "attrs": {
       "background": "NY01 Sparkler Bokeh",
