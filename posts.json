@@ -62,8 +62,7 @@
   {
    "key": "tue3",
    "name": "Tuesday",
-   "date": "2027-01-05",
-   "note": "Being built"
+   "date": "2027-01-05"
   },
   {
    "key": "wed3",
@@ -6270,6 +6269,264 @@
       "price_mode": "monthly",
       "motif": null,
       "banner": "owners_right",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-05-1",
+   "day": "tue3",
+   "date": "2027-01-05",
+   "time": "9:00 AM",
+   "type": 1,
+   "theme": "Inventory Slideshow",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "Luxury SUVs",
+   "code": "KK-270105-T1-01",
+   "detail": "BG11 Showroom · bigfoot banner",
+   "slides": [
+    "img/d0105-1v1-1.jpg",
+    "img/d0105-1v1-2.jpg",
+    "img/d0105-1v1-3.jpg",
+    "img/d0105-1v1-4.jpg",
+    "img/d0105-1v1-5.jpg",
+    "img/d0105-1v1-6.jpg",
+    "img/d0105-1v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Start the year in a little luxury. ✨ Six premium SUVs on our lot in Edmond:\n\n• 2019 Lexus RX 350L Premium AWD – $28,500 (Stock PC2852)\n• 2023 Audi Q7 Premium Plus AWD – $32,000 (Stock PC2858)\n• 2024 Ford Explorer King Ranch 4X4 – $38,250 (Stock PC2849)\n• 2021 Land Rover Range Rover Autobiography 4X4 – $41,250 (Stock PC2814)\n• 2023 GMC Yukon XL AT4 4X4 – $41,250 (Stock PC2783)\n• 2022 GMC Yukon Denali 4X4 – $46,500 (Stock PC2718A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurysuv #usedcars",
+    "fb": "Start the year in a little luxury. ✨ Six premium SUVs on our lot in Edmond:\n\n• 2019 Lexus RX 350L Premium AWD – $28,500 (Stock #PC2852)\n• 2023 Audi Q7 Premium Plus AWD – $32,000 (Stock #PC2858)\n• 2024 Ford Explorer King Ranch 4X4 – $38,250 (Stock #PC2849)\n• 2021 Land Rover Range Rover Autobiography 4X4 – $41,250 (Stock #PC2814)\n• 2023 GMC Yukon XL AT4 4X4 – $41,250 (Stock #PC2783)\n• 2022 GMC Yukon Denali 4X4 – $46,500 (Stock #PC2718A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270105-T1-01_Luxury-SUVs",
+     "slides": [
+      "img/d0105-1v1-1.jpg",
+      "img/d0105-1v1-2.jpg",
+      "img/d0105-1v1-3.jpg",
+      "img/d0105-1v1-4.jpg",
+      "img/d0105-1v1-5.jpg",
+      "img/d0105-1v1-6.jpg",
+      "img/d0105-1v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Start the year in a little luxury. ✨ Six premium SUVs on our lot in Edmond:\n\n• 2019 Lexus RX 350L Premium AWD – $28,500 (Stock PC2852)\n• 2023 Audi Q7 Premium Plus AWD – $32,000 (Stock PC2858)\n• 2024 Ford Explorer King Ranch 4X4 – $38,250 (Stock PC2849)\n• 2021 Land Rover Range Rover Autobiography 4X4 – $41,250 (Stock PC2814)\n• 2023 GMC Yukon XL AT4 4X4 – $41,250 (Stock PC2783)\n• 2022 GMC Yukon Denali 4X4 – $46,500 (Stock PC2718A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #luxurysuv #usedcars",
+      "fb": "Start the year in a little luxury. ✨ Six premium SUVs on our lot in Edmond:\n\n• 2019 Lexus RX 350L Premium AWD – $28,500 (Stock #PC2852)\n• 2023 Audi Q7 Premium Plus AWD – $32,000 (Stock #PC2858)\n• 2024 Ford Explorer King Ranch 4X4 – $38,250 (Stock #PC2849)\n• 2021 Land Rover Range Rover Autobiography 4X4 – $41,250 (Stock #PC2814)\n• 2023 GMC Yukon XL AT4 4X4 – $41,250 (Stock #PC2783)\n• 2022 GMC Yukon Denali 4X4 – $46,500 (Stock #PC2718A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nPrices are Internet Special Prices and exclude tax, title, license and dealer fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270105-T1-01_Luxury-SUVs/01.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/02.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/03.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/04.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/05.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/06.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/07.jpg",
+      "dl/KK-270105-T1-01_Luxury-SUVs/caption.txt"
+     ],
+     "at": "2026-12-31T17:14:03.930228-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG11 Showroom",
+      "price_mode": "price",
+      "motif": "default",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-05-2",
+   "day": "tue3",
+   "date": "2027-01-05",
+   "time": "11:30 AM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "2022 Toyota 4Runner Limited",
+   "code": "KK-270105-T2-02",
+   "detail": "BG09 Cyan Rings · owners_heads banner",
+   "slides": [
+    "img/d0105-2v1-1.jpg",
+    "img/d0105-2v1-2.jpg",
+    "img/d0105-2v1-3.jpg",
+    "img/d0105-2v1-4.jpg",
+    "img/d0105-2v1-5.jpg",
+    "img/d0105-2v1-6.jpg",
+    "img/d0105-2v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Room for seven and the 4Runner reputation. 🏔️\n\nThis 2022 Toyota 4Runner Limited has 80,578 miles and stickered at $50,008 new with options ($46,890 base MSRP plus $3,118 in options). Barcelona Red over Sand Beige leather, the optional leather third row, built-in navigation, aluminum running boards and roof rack cross bars. Swipe for the details and the original window sticker.\n\nStock PC2775 – $457/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$457/mo for 84 months at 5.99% APR with $2,000 down, based on $33,250 Internet Special Price ($31,250 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #toyota4runner #4runner #edmondok #usedsuv",
+    "fb": "2022 Toyota 4Runner Limited, Barcelona Red Metallic over Sand Beige leather, 80,578 miles. Original window sticker: $50,008 with options, including leather third-row seating, aluminum running boards and roof rack cross bars. Built-in navigation.\n\nStock #PC2775 – $457/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$457/mo for 84 months at 5.99% APR with $2,000 down, based on $33,250 Internet Special Price ($31,250 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775",
+     "slides": [
+      "img/d0105-2v1-1.jpg",
+      "img/d0105-2v1-2.jpg",
+      "img/d0105-2v1-3.jpg",
+      "img/d0105-2v1-4.jpg",
+      "img/d0105-2v1-5.jpg",
+      "img/d0105-2v1-6.jpg",
+      "img/d0105-2v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Room for seven and the 4Runner reputation. 🏔️\n\nThis 2022 Toyota 4Runner Limited has 80,578 miles and stickered at $50,008 new with options ($46,890 base MSRP plus $3,118 in options). Barcelona Red over Sand Beige leather, the optional leather third row, built-in navigation, aluminum running boards and roof rack cross bars. Swipe for the details and the original window sticker.\n\nStock PC2775 – $457/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$457/mo for 84 months at 5.99% APR with $2,000 down, based on $33,250 Internet Special Price ($31,250 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #toyota4runner #4runner #edmondok #usedsuv",
+      "fb": "2022 Toyota 4Runner Limited, Barcelona Red Metallic over Sand Beige leather, 80,578 miles. Original window sticker: $50,008 with options, including leather third-row seating, aluminum running boards and roof rack cross bars. Built-in navigation.\n\nStock #PC2775 – $457/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$457/mo for 84 months at 5.99% APR with $2,000 down, based on $33,250 Internet Special Price ($31,250 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/01.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/02.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/03.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/04.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/05.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/06.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/07.jpg",
+      "dl/KK-270105-T2-02_2022-Toyota-4Runner-Limited-PC2775/caption.txt"
+     ],
+     "at": "2026-12-31T17:16:18.398362-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG09 Cyan Rings",
+      "price_mode": "monthly",
+      "motif": null,
+      "banner": "owners_heads",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-05-3",
+   "day": "tue3",
+   "date": "2027-01-05",
+   "time": "1:30 PM",
+   "type": 3,
+   "theme": "Sold / Deliveries",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 1,
+   "real": true,
+   "title": "Customer Deliveries",
+   "code": "KK-270105-T3-04",
+   "detail": "BG18 Royal Stripes · Purple Gold · 5 photos",
+   "slides": [
+    "img/d0105-3v1-1.jpg"
+   ],
+   "caption": {
+    "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
+    "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270105-T3-04_Customer-Deliveries",
+     "slides": [
+      "img/d0105-3v1-1.jpg"
+     ],
+     "slides_n": 1,
+     "caption": {
+      "ig": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #FriendsForLife #EdmondOK #OklahomaCity #NewCarDay",
+      "fb": "Congratulations to our newest Kalidy Kia family members! 🎉\n\nThank you for trusting us with your next vehicle. We're proud to be your Friends for Life!\n\nReady for your own keys? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "files": [
+      "dl/KK-270105-T3-04_Customer-Deliveries/01.jpg",
+      "dl/KK-270105-T3-04_Customer-Deliveries/caption.txt"
+     ],
+     "at": null,
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG18 Royal Stripes",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-05-4",
+   "day": "tue3",
+   "date": "2027-01-05",
+   "time": "4:00 PM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "2021 Tesla Model Y Long Range",
+   "code": "KK-270105-T2-03",
+   "detail": "BG23 Copper · owners_sides banner",
+   "slides": [
+    "img/d0105-4v1-1.jpg",
+    "img/d0105-4v1-2.jpg",
+    "img/d0105-4v1-3.jpg",
+    "img/d0105-4v1-4.jpg",
+    "img/d0105-4v1-5.jpg",
+    "img/d0105-4v1-6.jpg",
+    "img/d0105-4v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "All-electric, all-wheel drive and room for the whole crew. ⚡\n\nThis 2021 Tesla Model Y Long Range has 46,896 miles. Deep Blue Metallic over a black interior, dual-motor all-wheel drive, the central touchscreen, a backup camera and an all-weather cargo mat. Swipe for the details.\n\nStock PC2829 – $32,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #teslamodely #tesla #edmondok #electricvehicle",
+    "fb": "2021 Tesla Model Y Long Range, Deep Blue Metallic over black, 46,896 miles. Dual-motor all-wheel drive, central touchscreen and backup camera.\n\nStock #PC2829 – $32,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829",
+     "slides": [
+      "img/d0105-4v1-1.jpg",
+      "img/d0105-4v1-2.jpg",
+      "img/d0105-4v1-3.jpg",
+      "img/d0105-4v1-4.jpg",
+      "img/d0105-4v1-5.jpg",
+      "img/d0105-4v1-6.jpg",
+      "img/d0105-4v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "All-electric, all-wheel drive and room for the whole crew. ⚡\n\nThis 2021 Tesla Model Y Long Range has 46,896 miles. Deep Blue Metallic over a black interior, dual-motor all-wheel drive, the central touchscreen, a backup camera and an all-weather cargo mat. Swipe for the details.\n\nStock PC2829 – $32,000 Internet Special Price\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #teslamodely #tesla #edmondok #electricvehicle",
+      "fb": "2021 Tesla Model Y Long Range, Deep Blue Metallic over black, 46,896 miles. Dual-motor all-wheel drive, central touchscreen and backup camera.\n\nStock #PC2829 – $32,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/01.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/02.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/03.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/04.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/05.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/06.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/07.jpg",
+      "dl/KK-270105-T2-03_2021-Tesla-Model-Y-Long-Range-PC2829/caption.txt"
+     ],
+     "at": "2026-12-31T17:18:04.686405-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG23 Copper",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_sides",
       "vehicles": 1
      }
     }
