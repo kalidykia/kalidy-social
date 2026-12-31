@@ -67,14 +67,12 @@
   {
    "key": "wed3",
    "name": "Wednesday",
-   "date": "2027-01-06",
-   "note": "Being built"
+   "date": "2027-01-06"
   },
   {
    "key": "thu3",
    "name": "Thursday",
-   "date": "2027-01-07",
-   "note": "Being built"
+   "date": "2027-01-07"
   },
   {
    "key": "fri3",
@@ -6798,6 +6796,258 @@
       "price_mode": "price",
       "motif": null,
       "banner": "owners_heads",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-07-1",
+   "day": "thu3",
+   "date": "2027-01-07",
+   "time": "9:00 AM",
+   "type": 1,
+   "theme": "Inventory Slideshow",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 7,
+   "real": true,
+   "title": "Under $300 a Month",
+   "code": "KK-270107-T1-01",
+   "detail": "Reused from KK-261230-T1-04 (never posted; that draft is now Retired). PC2501A sold, replaced by PC2670.",
+   "slides": [
+    "img/d0107-1v1-1.jpg",
+    "img/d0107-1v1-2.jpg",
+    "img/d0107-1v1-3.jpg",
+    "img/d0107-1v1-4.jpg",
+    "img/d0107-1v1-5.jpg",
+    "img/d0107-1v1-6.jpg",
+    "img/d0107-1v1-7.jpg"
+   ],
+   "caption": {
+    "ig": "Keep your budget on track in the new year. 💰 Six rides under $300 a month, on our lot in Edmond:\n\n• 2019 GMC Acadia SLT – $198/mo est. (Stock PC2670)\n• 2022 Jeep Compass Limited 4X4 – $241/mo est. (Stock PC2547)\n• 2023 Nissan Kicks SR – $241/mo est. (Stock PC2752)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo est. (Stock PC2706)\n• 2022 Chevrolet Equinox RS – $260/mo est. (Stock PC2560A)\n• 2025 Hyundai Elantra SEL Sport – $282/mo est. (Stock KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nEst. payments for 84 months at 5.99% APR with $2,000 down. 2019 GMC Acadia SLT: $198/mo based on $15,500 Internet Special Price ($13,500 financed). 2022 Jeep Compass Limited 4X4: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2023 Nissan Kicks SR: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2021 Jeep Grand Cherokee 80th Anniversary: $249/mo based on $19,000 Internet Special Price ($17,000 financed). 2022 Chevrolet Equinox RS: $260/mo based on $19,750 Internet Special Price ($17,750 financed). 2025 Hyundai Elantra SEL Sport: $282/mo based on $21,250 Internet Special Price ($19,250 financed). With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #carpayments #usedcars",
+    "fb": "Keep your budget on track in the new year. 💰 Six rides under $300 a month, on our lot in Edmond:\n\n• 2019 GMC Acadia SLT – $198/mo est. (Stock #PC2670)\n• 2022 Jeep Compass Limited 4X4 – $241/mo est. (Stock #PC2547)\n• 2023 Nissan Kicks SR – $241/mo est. (Stock #PC2752)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo est. (Stock #PC2706)\n• 2022 Chevrolet Equinox RS – $260/mo est. (Stock #PC2560A)\n• 2025 Hyundai Elantra SEL Sport – $282/mo est. (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nEst. payments for 84 months at 5.99% APR with $2,000 down. 2019 GMC Acadia SLT: $198/mo based on $15,500 Internet Special Price ($13,500 financed). 2022 Jeep Compass Limited 4X4: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2023 Nissan Kicks SR: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2021 Jeep Grand Cherokee 80th Anniversary: $249/mo based on $19,000 Internet Special Price ($17,000 financed). 2022 Chevrolet Equinox RS: $260/mo based on $19,750 Internet Special Price ($17,750 financed). 2025 Hyundai Elantra SEL Sport: $282/mo based on $21,250 Internet Special Price ($19,250 financed). With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270107-T1-01_Under-300-a-Month",
+     "slides": [
+      "img/d0107-1v1-1.jpg",
+      "img/d0107-1v1-2.jpg",
+      "img/d0107-1v1-3.jpg",
+      "img/d0107-1v1-4.jpg",
+      "img/d0107-1v1-5.jpg",
+      "img/d0107-1v1-6.jpg",
+      "img/d0107-1v1-7.jpg"
+     ],
+     "slides_n": 7,
+     "caption": {
+      "ig": "Keep your budget on track in the new year. 💰 Six rides under $300 a month, on our lot in Edmond:\n\n• 2019 GMC Acadia SLT – $198/mo est. (Stock PC2670)\n• 2022 Jeep Compass Limited 4X4 – $241/mo est. (Stock PC2547)\n• 2023 Nissan Kicks SR – $241/mo est. (Stock PC2752)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo est. (Stock PC2706)\n• 2022 Chevrolet Equinox RS – $260/mo est. (Stock PC2560A)\n• 2025 Hyundai Elantra SEL Sport – $282/mo est. (Stock KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nEst. payments for 84 months at 5.99% APR with $2,000 down. 2019 GMC Acadia SLT: $198/mo based on $15,500 Internet Special Price ($13,500 financed). 2022 Jeep Compass Limited 4X4: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2023 Nissan Kicks SR: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2021 Jeep Grand Cherokee 80th Anniversary: $249/mo based on $19,000 Internet Special Price ($17,000 financed). 2022 Chevrolet Equinox RS: $260/mo based on $19,750 Internet Special Price ($17,750 financed). 2025 Hyundai Elantra SEL Sport: $282/mo based on $21,250 Internet Special Price ($19,250 financed). With approved credit. Excludes taxes and fees. Vehicles subject to prior sale.\n\n#kalidykia #edmondok #okcars #carpayments #usedcars",
+      "fb": "Keep your budget on track in the new year. 💰 Six rides under $300 a month, on our lot in Edmond:\n\n• 2019 GMC Acadia SLT – $198/mo est. (Stock #PC2670)\n• 2022 Jeep Compass Limited 4X4 – $241/mo est. (Stock #PC2547)\n• 2023 Nissan Kicks SR – $241/mo est. (Stock #PC2752)\n• 2021 Jeep Grand Cherokee 80th Anniversary – $249/mo est. (Stock #PC2706)\n• 2022 Chevrolet Equinox RS – $260/mo est. (Stock #PC2560A)\n• 2025 Hyundai Elantra SEL Sport – $282/mo est. (Stock #KRL10557A)\n\nCall 405-233-9202 or message us to set up a test drive.\n\nEst. payments for 84 months at 5.99% APR with $2,000 down. 2019 GMC Acadia SLT: $198/mo based on $15,500 Internet Special Price ($13,500 financed). 2022 Jeep Compass Limited 4X4: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2023 Nissan Kicks SR: $241/mo based on $18,500 Internet Special Price ($16,500 financed). 2021 Jeep Grand Cherokee 80th Anniversary: $249/mo based on $19,000 Internet Special Price ($17,000 financed). 2022 Chevrolet Equinox RS: $260/mo based on $19,750 Internet Special Price ($17,750 financed). 2025 Hyundai Elantra SEL Sport: $282/mo based on $21,250 Internet Special Price ($19,250 financed). With approved credit. Excludes taxes and fees. Vehicles subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270107-T1-01_Under-300-a-Month/01.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/02.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/03.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/04.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/05.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/06.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/07.jpg",
+      "dl/KK-270107-T1-01_Under-300-a-Month/caption.txt"
+     ],
+     "at": "2026-12-31T17:40:40.179971-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG16 Purple Haze",
+      "price_mode": "monthly",
+      "motif": "savings",
+      "banner": "bigfoot",
+      "vehicles": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-07-2",
+   "day": "thu3",
+   "date": "2027-01-07",
+   "time": "11:30 AM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 6,
+   "real": true,
+   "title": "2025 Nissan Sentra SR",
+   "code": "KK-270107-T2-02",
+   "detail": "BG15 Orange Split · owners_sides banner",
+   "slides": [
+    "img/d0107-2v1-1.jpg",
+    "img/d0107-2v1-2.jpg",
+    "img/d0107-2v1-3.jpg",
+    "img/d0107-2v1-4.jpg",
+    "img/d0107-2v1-5.jpg",
+    "img/d0107-2v1-6.jpg"
+   ],
+   "caption": {
+    "ig": "Sporty looks, smart tech, easy payment. 🔥\n\nThis 2025 Nissan Sentra SR has 52,993 miles and stickered at $28,520 new with options ($24,590 base MSRP plus $3,930 in options). Two-tone paint with a black roof, and the SR Premium Package with an around view monitor, Bose audio, a power moonroof and a heated steering wheel. Up to 38 MPG highway. Swipe for the details and the original window sticker.\n\nStock PC2782 – $256/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$256/mo for 84 months at 5.99% APR with $2,000 down, based on $19,500 Internet Special Price ($17,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #nissansentra #sentra #edmondok #usedcars",
+    "fb": "2025 Nissan Sentra SR, Atlantic Gray with a Super Black roof, 52,993 miles. Original window sticker: $28,520 with options, including the SR Premium Package (around view monitor, Bose 8-speaker audio, power moonroof, heated steering wheel, power driver's seat) and two-tone paint. Up to 38 MPG highway.\n\nStock #PC2782 – $256/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$256/mo for 84 months at 5.99% APR with $2,000 down, based on $19,500 Internet Special Price ($17,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782",
+     "slides": [
+      "img/d0107-2v1-1.jpg",
+      "img/d0107-2v1-2.jpg",
+      "img/d0107-2v1-3.jpg",
+      "img/d0107-2v1-4.jpg",
+      "img/d0107-2v1-5.jpg",
+      "img/d0107-2v1-6.jpg"
+     ],
+     "slides_n": 6,
+     "caption": {
+      "ig": "Sporty looks, smart tech, easy payment. 🔥\n\nThis 2025 Nissan Sentra SR has 52,993 miles and stickered at $28,520 new with options ($24,590 base MSRP plus $3,930 in options). Two-tone paint with a black roof, and the SR Premium Package with an around view monitor, Bose audio, a power moonroof and a heated steering wheel. Up to 38 MPG highway. Swipe for the details and the original window sticker.\n\nStock PC2782 – $256/mo est. payment\n\nMessage us or call 405-233-9202 to set up a test drive.\n\n$256/mo for 84 months at 5.99% APR with $2,000 down, based on $19,500 Internet Special Price ($17,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale.\n\n#kalidykia #nissansentra #sentra #edmondok #usedcars",
+      "fb": "2025 Nissan Sentra SR, Atlantic Gray with a Super Black roof, 52,993 miles. Original window sticker: $28,520 with options, including the SR Premium Package (around view monitor, Bose 8-speaker audio, power moonroof, heated steering wheel, power driver's seat) and two-tone paint. Up to 38 MPG highway.\n\nStock #PC2782 – $256/mo est. payment. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\n$256/mo for 84 months at 5.99% APR with $2,000 down, based on $19,500 Internet Special Price ($17,500 financed). With approved credit. Excludes taxes and fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/01.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/02.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/03.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/04.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/05.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/06.jpg",
+      "dl/KK-270107-T2-02_2025-Nissan-Sentra-SR-PC2782/caption.txt"
+     ],
+     "at": "2026-12-31T17:42:36.666004-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG15 Orange Split",
+      "price_mode": "monthly",
+      "motif": null,
+      "banner": "owners_sides",
+      "vehicles": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-07-3",
+   "day": "thu3",
+   "date": "2027-01-07",
+   "time": "1:30 PM",
+   "type": 4,
+   "theme": "Five-Star Review",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 2,
+   "real": true,
+   "title": "5-Star Reviews",
+   "code": "KK-270107-T4-03",
+   "detail": "RV06 Midnight Gold",
+   "slides": [
+    "img/d0107-3v1-1.jpg",
+    "img/d0107-3v1-2.jpg"
+   ],
+   "caption": {
+    "ig": "Thank you Mike C. and Baylee M. for sharing your experience with us. ⭐⭐⭐⭐⭐\n\nLooking for a no-pressure way to find your next car? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+    "fb": "Thank you Mike C. and Baylee M. for sharing your experience with us. ⭐⭐⭐⭐⭐\n\nLooking for a no-pressure way to find your next car? Call 405-233-9202 or shop kalidykia.com"
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270107-T4-03_5-Star-Reviews",
+     "slides": [
+      "img/d0107-3v1-1.jpg",
+      "img/d0107-3v1-2.jpg"
+     ],
+     "slides_n": 2,
+     "caption": {
+      "ig": "Thank you Mike C. and Baylee M. for sharing your experience with us. ⭐⭐⭐⭐⭐\n\nLooking for a no-pressure way to find your next car? Call 405-233-9202 or shop kalidykia.com\n\n#KalidyKia #EdmondOK #CustomerReview #5StarReview #OKCars",
+      "fb": "Thank you Mike C. and Baylee M. for sharing your experience with us. ⭐⭐⭐⭐⭐\n\nLooking for a no-pressure way to find your next car? Call 405-233-9202 or shop kalidykia.com"
+     },
+     "files": [
+      "dl/KK-270107-T4-03_5-Star-Reviews/01.jpg",
+      "dl/KK-270107-T4-03_5-Star-Reviews/02.jpg",
+      "dl/KK-270107-T4-03_5-Star-Reviews/caption.txt"
+     ],
+     "at": "2026-12-31T17:43:29.540226-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "RV06 Midnight Gold",
+      "price_mode": null,
+      "motif": null,
+      "banner": null,
+      "vehicles": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2027-01-07-4",
+   "day": "thu3",
+   "date": "2027-01-07",
+   "time": "4:00 PM",
+   "type": 2,
+   "theme": "Vehicle Highlight",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ],
+   "slides_n": 5,
+   "real": true,
+   "title": "2023 Kia Soul LX",
+   "code": "KK-270107-T2-04",
+   "detail": "BG22 Mint · owners_right banner",
+   "slides": [
+    "img/d0107-4v1-1.jpg",
+    "img/d0107-4v1-2.jpg",
+    "img/d0107-4v1-3.jpg",
+    "img/d0107-4v1-4.jpg",
+    "img/d0107-4v1-5.jpg"
+   ],
+   "caption": {
+    "ig": "Fun to drive, easy on the budget. 🚗\n\nThis 2023 Kia Soul LX has 66,094 miles and stickered at $20,290 new with options ($19,790 base MSRP plus $500 in options). Gravity Gray over black, the Technology Package with blind-spot collision-avoidance assist, rear cross-traffic collision-avoidance assist and 16-inch alloy wheels, and up to 35 MPG highway. Swipe for the details and the original window sticker.\n\nStock K11784A – $15,000\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiasoul #kia #edmondok #usedcars",
+    "fb": "2023 Kia Soul LX, Gravity Gray over black, 66,094 miles. Original window sticker: $20,290 with options, including the Technology Package (blind-spot collision-avoidance assist, rear cross-traffic collision-avoidance assist, lane change assist, 16-inch alloy wheels). Up to 35 MPG highway.\n\nStock #K11784A – $15,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+   },
+   "versions": [
+    {
+     "v": 1,
+     "folder": "KK-270107-T2-04_2023-Kia-Soul-LX-K11784A",
+     "slides": [
+      "img/d0107-4v1-1.jpg",
+      "img/d0107-4v1-2.jpg",
+      "img/d0107-4v1-3.jpg",
+      "img/d0107-4v1-4.jpg",
+      "img/d0107-4v1-5.jpg"
+     ],
+     "slides_n": 5,
+     "caption": {
+      "ig": "Fun to drive, easy on the budget. 🚗\n\nThis 2023 Kia Soul LX has 66,094 miles and stickered at $20,290 new with options ($19,790 base MSRP plus $500 in options). Gravity Gray over black, the Technology Package with blind-spot collision-avoidance assist, rear cross-traffic collision-avoidance assist and 16-inch alloy wheels, and up to 35 MPG highway. Swipe for the details and the original window sticker.\n\nStock K11784A – $15,000\n\nMessage us or call 405-233-9202 to set up a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale.\n\n#kalidykia #kiasoul #kia #edmondok #usedcars",
+      "fb": "2023 Kia Soul LX, Gravity Gray over black, 66,094 miles. Original window sticker: $20,290 with options, including the Technology Package (blind-spot collision-avoidance assist, rear cross-traffic collision-avoidance assist, lane change assist, 16-inch alloy wheels). Up to 35 MPG highway.\n\nStock #K11784A – $15,000 Internet Special Price. Call 405-233-9202 or visit kalidykia.com to schedule a test drive.\n\nPrice is the Internet Special Price and excludes tax, title, license and dealer fees. Vehicle subject to prior sale."
+     },
+     "files": [
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/01.jpg",
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/02.jpg",
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/03.jpg",
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/04.jpg",
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/05.jpg",
+      "dl/KK-270107-T2-04_2023-Kia-Soul-LX-K11784A/caption.txt"
+     ],
+     "at": "2026-12-31T17:46:01.880268-06:00",
+     "note": "New draft.",
+     "attrs": {
+      "background": "BG22 Mint",
+      "price_mode": "price",
+      "motif": null,
+      "banner": "owners_right",
       "vehicles": 1
      }
     }
