@@ -184,25 +184,41 @@ def _vsim(caps, text):
     d = set().union(*[_ymm(c) for c in caps]) if caps else set(); l = _ymm(text)
     if not d: return None
     return len(d & l) / len(d | l) if l else 0.0
-_HC = {}
-def _dhash(url):
+_HC, _IM = {}, {}
+def _img(url):
     if not url: return None
-    if url not in _HC:
+    if url not in _IM:
         try:
             import io
             from PIL import Image
             b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
-            im = Image.open(io.BytesIO(b)).convert("L").resize((17, 16)); px = list(im.getdata()); h = 0   # 256-bit difference hash
-            for r in range(16):
-                for c in range(16): h = (h << 1) | (px[r * 17 + c] > px[r * 17 + c + 1])
-            _HC[url] = h
+            _IM[url] = Image.open(io.BytesIO(b)).convert("L")
         except Exception:
-            _HC[url] = None
-    return _HC[url]
+            _IM[url] = None
+    return _IM[url]
+def _hash(im):
+    im = im.resize((17, 16)); px = list(im.getdata()); h = 0   # 256-bit difference hash
+    for r in range(16):
+        for c in range(16): h = (h << 1) | (px[r * 17 + c] > px[r * 17 + c + 1])
+    return h
+def _fit(im, ar):
+    """2026-12-31: Facebook/Instagram sometimes show a post's picture cropped to 3:4 (the Lincoln on Dec 30 was missed because
+    of it: 0.89 uncropped, 0.96-0.98 cropped). Crop the draft's cover to the live picture's shape, centred, before comparing."""
+    w, h = im.size
+    if abs(w / h - ar) < 0.01: return im
+    if w / h > ar: nw = int(h * ar); return im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    nh = int(w / ar); return im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+def _dhash(url, ar=None):
+    key = (url, round(ar, 3) if ar else None)
+    if key not in _HC:
+        im = _img(url)
+        _HC[key] = None if im is None else _hash(_fit(im, ar) if ar else im)
+    return _HC[key]
 def _imsim(urls, url):
-    hb = _dhash(url)
-    if hb is None: return None
-    sims = [1 - bin(ha ^ hb).count("1") / 256 for ha in (_dhash(u) for u in urls) if ha is not None]
+    t = _img(url)
+    if t is None: return None
+    hb, ar = _dhash(url), t.size[0] / t.size[1]
+    sims = [1 - bin(ha ^ hb).count("1") / 256 for ha in (_dhash(u, ar) for u in urls) if ha is not None]
     return max(sims) if sims else None
 DASH = "https://kalidykia.github.io/kalidy-social/"
 def _pick(live, kind, caps, day, title="", taken=(), cars_caps=None, covers=()):
