@@ -1,0 +1,104 @@
+{
+ "post": "KK-261231-T2-04_2023-BMW-430i-PC2850_v5",
+ "code": "KK-261231-T2-04",
+ "version": 5,
+ "type": 2,
+ "price_mode": "monthly",
+ "subhead": null,
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 1,
+ "figure_props": "c",
+ "mascot_poses": null,
+ "motif": "newyear",
+ "status": "Pending Review",
+ "generated_at": "2026-12-31T08:48:36.619874-06:00",
+ "template_version": "draft-0.2",
+ "background": "NY04 Sparkler Night",
+ "inventory_snapshot": "2026-12-31T08:46:47.836843-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2850",
+   "vin": "WBA53AP09PCL69230",
+   "year": 2023,
+   "make": "BMW",
+   "model": "4 Series",
+   "trim": "430i",
+   "price": 35000,
+   "mileage": 34159,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-bmw-4-series-430i-edmond-ok/2023-bmw-4-series-430i-wba53ap09pcl69230"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2023_BMW_430i_RWD_BLUE-COGNAC_PC2850\\EXPORT (01, 17 background removed; 08, 11 square-cropped, unedited; 22 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2850": {
+    "amount_financed": 33000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 33000.0,
+    "monthly_payment": 481.92,
+    "total_of_payments": 40481.63,
+    "finance_charge": 7481.63,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "c47cb0d071b71655"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "4e5cd12a16aafd48"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "783edaab93aac4d2"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "87c1e6f517bbe34c"
+  },
+  {
+   "file": "05.png",
+   "template": "specs.html",
+   "sha256": "032c0ee5540e8054"
+  },
+  {
+   "file": "06.png",
+   "template": "sticker.html",
+   "sha256": "57a5b9321392eb0c"
+  }
+ ],
+ "remade": {
+  "reason": "price change",
+  "changes": [
+   {
+    "stock_number": "PC2850",
+    "name": "2023 BMW 4 Series",
+    "old": 35250,
+    "new": 35000
+   }
+  ],
+  "from_version": 4,
+  "at": "2026-12-31T08:48:37-06:00",
+  "note": "Remade automatically for price change: 2023 BMW 4 Series (PC2850) $35,250 → $35,000"
+ }
+}

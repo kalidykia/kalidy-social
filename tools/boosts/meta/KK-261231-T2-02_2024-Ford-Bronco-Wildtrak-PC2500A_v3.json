@@ -1,0 +1,102 @@
+{
+ "post": "KK-261231-T2-02_2024-Ford-Bronco-Wildtrak-PC2500A_v3",
+ "code": "KK-261231-T2-02",
+ "version": 3,
+ "type": 2,
+ "price_mode": "price",
+ "subhead": null,
+ "figure": "owners_right",
+ "figure_pose": "owners_number_1_banner",
+ "figure_turn": 0,
+ "figure_props": "b",
+ "mascot_poses": null,
+ "motif": "newyear",
+ "status": "Pending Review",
+ "generated_at": "2026-12-29T11:17:40.728234-06:00",
+ "template_version": "draft-0.2",
+ "background": "NY05 Gold Fireworks",
+ "inventory_snapshot": "2026-12-29T09:02:38.828673-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2500A",
+   "vin": "1FMEE2BP0RLA23203",
+   "year": 2024,
+   "make": "Ford",
+   "model": "Bronco",
+   "trim": "Wildtrak",
+   "price": 47000,
+   "mileage": 13184,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-wildtrak-edmond-ok/2024-ford-bronco-wildtrak-1fmee2bp0rla23203"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2024_FORD_BRONCO_4WD_WILDTRAK_GRAY-BLACK_PC2500A\\EXPORT (01, 17 background removed; 04, 16, 24 square-cropped, unedited; 22 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2500A": {
+    "amount_financed": 45000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 45000.0,
+    "monthly_payment": 657.17,
+    "total_of_payments": 55202.22,
+    "finance_charge": 10202.22,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "d3909731f6753c9f"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "257119efc42d59c9"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "e97815541034a5cb"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "47d52df1da8411e7"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "1801f0c2b4504724"
+  },
+  {
+   "file": "06.png",
+   "template": "specs.html",
+   "sha256": "2810e4aaa396ff25"
+  },
+  {
+   "file": "07.png",
+   "template": "sticker.html",
+   "sha256": "6d12ef77a08dd748"
+  }
+ ],
+ "remade": {
+  "reason": "window sticker: the build sheet price is the base MSRP - relabeled Base MSRP and the total added",
+  "changes": [],
+  "from_version": 2,
+  "at": "2026-12-29T11:17:40-06:00",
+  "note": "Remade for window sticker: the build sheet price is the base MSRP - relabeled Base MSRP and the total added"
+ }
+}

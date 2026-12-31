@@ -1,0 +1,107 @@
+{
+ "post": "KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860_v2",
+ "code": "KK-261229-T2-04",
+ "version": 2,
+ "type": 2,
+ "price_mode": "monthly",
+ "subhead": null,
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 1,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-29T10:42:09.441208-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG15 Orange Split",
+ "inventory_snapshot": "2026-12-29T09:02:38.828673-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2860",
+   "vin": "KNDNE5KA4S6077996",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Carnival Hybrid",
+   "trim": "SX",
+   "price": 42250,
+   "mileage": 17429,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2025_KIA_CARNIVAL_FWD_SX_METAL-NAVY_PC2860\\EXPORT (01, 19 background removed; 03, 07, 26, 27 square-cropped, unedited; 24 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2860": {
+    "amount_financed": 40250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 40250.0,
+    "monthly_payment": 587.8,
+    "total_of_payments": 49375.32,
+    "finance_charge": 9125.32,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "f107e5c0e6bfd84c"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "fcbef38830b7b057"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "fef1a335e59d0267"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "36cd610b526a5077"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "edaafa2f0a151e5e"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "ef664e0ff97db2fc"
+  },
+  {
+   "file": "07.png",
+   "template": "specs.html",
+   "sha256": "b8e69e695cca0872"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "3774699857cee2e5"
+  }
+ ],
+ "remade": {
+  "reason": "rear 3/4 slide boxed with a bigger car; switched to monthly payment to balance price and payment posts",
+  "changes": [],
+  "from_version": 1,
+  "at": "2026-12-29T10:42:09-06:00",
+  "note": "Remade for rear 3/4 slide boxed with a bigger car; switched to monthly payment to balance price and payment posts"
+ }
+}

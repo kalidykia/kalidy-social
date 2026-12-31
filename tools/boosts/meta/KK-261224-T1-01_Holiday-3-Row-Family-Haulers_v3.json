@@ -1,0 +1,210 @@
+{
+ "post": "KK-261224-T1-01_Holiday-3-Row-Family-Haulers_v3",
+ "code": "KK-261224-T1-01",
+ "version": 3,
+ "type": 1,
+ "price_mode": "monthly",
+ "subhead": "Payments from $282/mo",
+ "figure": "owners_right",
+ "figure_pose": "owners_number_1",
+ "figure_turn": 0,
+ "figure_props": "a",
+ "mascot_poses": null,
+ "motif": "christmas",
+ "status": "Pending Review",
+ "generated_at": "2026-12-24T09:46:09.477844-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG13 Forest",
+ "inventory_snapshot": "2026-12-23T11:34:03.180986-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2714",
+   "vin": "5XYRG4JCXRG300316",
+   "year": 2024,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "LX",
+   "price": 21250,
+   "mileage": 53871,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-lx-edmond-ok/2024-kia-sorento-lx-5xyrg4jcxrg300316"
+  },
+  {
+   "stock_number": "PC2715",
+   "vin": "1FMSK7DH2PGA83231",
+   "year": 2023,
+   "make": "Ford",
+   "model": "Explorer",
+   "trim": "XLT",
+   "price": 25750,
+   "mileage": 39858,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-explorer-xlt-edmond-ok/2023-ford-explorer-xlt-1fmsk7dh2pga83231"
+  },
+  {
+   "stock_number": "K11640A",
+   "vin": "1GNERKKW0PJ310153",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Traverse",
+   "trim": "Premier",
+   "price": 27000,
+   "mileage": 72378,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-traverse-premier-edmond-ok/2023-chevrolet-traverse-premier-1gnerkkw0pj310153"
+  },
+  {
+   "stock_number": "K11240A",
+   "vin": "KNDNE5K3XS6473383",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Carnival",
+   "trim": "SX Prestige",
+   "price": 37000,
+   "mileage": 51979,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-carnival-sx-prestige-edmond-ok/2025-kia-carnival-sx-prestige-kndne5k3xs6473383"
+  },
+  {
+   "stock_number": "PC2776",
+   "vin": "5XYP3DGC1SG711149",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Telluride",
+   "trim": "EX",
+   "price": 42500,
+   "mileage": 6010,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-kia-telluride-ex-edmond-ok/2025-kia-telluride-ex-5xyp3dgc1sg711149"
+  },
+  {
+   "stock_number": "PC2338",
+   "vin": "1GNSKTKL5PR329866",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Tahoe",
+   "trim": "High Country",
+   "price": 44000,
+   "mileage": 72614,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-tahoe-high-country-edmond-ok/2023-chevrolet-tahoe-high-country-1gnsktkl5pr329866"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2714": {
+    "amount_financed": 19250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19250.0,
+    "monthly_payment": 281.12,
+    "total_of_payments": 23614.28,
+    "finance_charge": 4364.28,
+    "method": "standard amortization"
+   },
+   "PC2715": {
+    "amount_financed": 23750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 23750.0,
+    "monthly_payment": 346.84,
+    "total_of_payments": 29134.5,
+    "finance_charge": 5384.5,
+    "method": "standard amortization"
+   },
+   "K11640A": {
+    "amount_financed": 25000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25000.0,
+    "monthly_payment": 365.09,
+    "total_of_payments": 30667.9,
+    "finance_charge": 5667.9,
+    "method": "standard amortization"
+   },
+   "K11240A": {
+    "amount_financed": 35000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 35000.0,
+    "monthly_payment": 511.13,
+    "total_of_payments": 42935.06,
+    "finance_charge": 7935.06,
+    "method": "standard amortization"
+   },
+   "PC2776": {
+    "amount_financed": 40500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 40500.0,
+    "monthly_payment": 591.45,
+    "total_of_payments": 49681.99,
+    "finance_charge": 9181.99,
+    "method": "standard amortization"
+   },
+   "PC2338": {
+    "amount_financed": 42000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 42000.0,
+    "monthly_payment": 613.36,
+    "total_of_payments": 51522.07,
+    "finance_charge": 9522.07,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "ab3d51043b4efa74"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "128105d70bb68425"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "80efb7e2b8599d6b"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "12c3a61f96609884"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "cacc4dfe42d5d52d"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "6c3ca80ada4ef7b9"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "4931ed3a3f000796"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "post": "KK-261229-T2-07_2027-Kia-K4-LXS-K11944_v7",
+ "code": "KK-261229-T2-07",
+ "version": 7,
+ "type": 2,
+ "price_mode": "lease",
+ "subhead": null,
+ "figure": "owners_right",
+ "figure_pose": "owners_number_1_banner",
+ "figure_turn": 0,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-29T11:16:46.894469-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG20 Clear Sky",
+ "inventory_snapshot": "2026-12-29T09:02:38.828673-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "K11944",
+   "vin": "3KPFT4DE9VE461842",
+   "year": 2027,
+   "make": "Kia",
+   "model": "K4",
+   "trim": "LXS",
+   "price": 23971,
+   "mileage": 12,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842"
+  }
+ ],
+ "photo_source": "kalidykia.com listing images for VIN 3KPFT4DE9VE461842 (Kia renders; not on the P: drive). 08, 03 background removed; 14, 10, 09, 23 square-cropped, unedited. 04 cut out onto the background with the Kalidy plate. Image 01 not used (ad overlay with an old phone number).",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {}
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "029090b25fd61b61"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "dbc10e854168a614"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "9bf943aabf5143c5"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "5a38b3aca35305ce"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "d73435a1c6dff3bf"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "323d1e1aa410f40b"
+  },
+  {
+   "file": "07.png",
+   "template": "specs.html",
+   "sha256": "462d4cb407aef7cf"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "f0313e04524ec574"
+  }
+ ],
+ "remade": {
+  "reason": "window sticker: the build sheet price is the base MSRP - relabeled Base MSRP and the total added",
+  "changes": [],
+  "from_version": 6,
+  "at": "2026-12-29T11:16:46-06:00",
+  "note": "Remade for window sticker: the build sheet price is the base MSRP - relabeled Base MSRP and the total added"
+ }
+}

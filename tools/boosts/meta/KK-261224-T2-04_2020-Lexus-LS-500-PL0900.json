@@ -1,0 +1,99 @@
+{
+ "post": "KK-261224-T2-04_2020-Lexus-LS-500-PL0900",
+ "code": "KK-261224-T2-04",
+ "version": 1,
+ "type": 2,
+ "price_mode": "monthly",
+ "subhead": null,
+ "figure": "owners_sides",
+ "figure_pose": "corey_number_1+sabih_number_1",
+ "figure_turn": 2,
+ "mascot_poses": null,
+ "motif": "christmas",
+ "status": "Pending Review",
+ "generated_at": "2026-12-23T17:20:42.479351-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG05 Navy Spotlight",
+ "inventory_snapshot": "2026-12-23T11:34:03.180986-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PL0900",
+   "vin": "JTHD51FF5L5011716",
+   "year": 2020,
+   "make": "Lexus",
+   "model": "LS",
+   "trim": "LS 500",
+   "price": 33500,
+   "mileage": 88591,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-lexus-ls-ls-500-edmond-ok/2020-lexus-ls-ls-500-jthd51ff5l5011716"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2020_LEXUS_LS500_RWD_SILVER-BLACK_PL0900\\EXPORT (01, 18 background removed; 06, 07, 08, 11 square-cropped, unedited; 23 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PL0900": {
+    "amount_financed": 31500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 31500.0,
+    "monthly_payment": 460.02,
+    "total_of_payments": 38641.55,
+    "finance_charge": 7141.55,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "55fb74760103aed6"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "50abac930a27d6c4"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "0aba68c99d633733"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "e1716abf004e4f25"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "45db8d948d5897fe"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "0fe194ed1c2af0b8"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_multi.html",
+   "sha256": "6fcc09a8e820d9de"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "ab99c25ef311bbfe"
+  }
+ ]
+}

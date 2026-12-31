@@ -1,0 +1,210 @@
+{
+ "post": "KK-261229-T1-01_Trucks",
+ "code": "KK-261229-T1-01",
+ "version": 1,
+ "type": 1,
+ "price_mode": "price",
+ "subhead": "Starting at $26,750",
+ "figure": "owners_sides",
+ "figure_pose": "corey_flex+sabih_flex",
+ "figure_turn": 4,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": "trucks",
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T11:00:46.331511-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG03 Graphite",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2736",
+   "vin": "1GTH6BEN9M1212090",
+   "year": 2021,
+   "make": "GMC",
+   "model": "Canyon",
+   "trim": "Elevation Standard",
+   "price": 26750,
+   "mileage": 43842,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-elevation-standard-edmond-ok/2021-gmc-canyon-4wd-elevation-standard-1gth6ben9m1212090"
+  },
+  {
+   "stock_number": "PC2801A",
+   "vin": "1C6SRFHT8MN602922",
+   "year": 2021,
+   "make": "Ram",
+   "model": "1500",
+   "trim": "Limited",
+   "price": 36000,
+   "mileage": 74129,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ram-1500-limited-edmond-ok/2021-ram-1500-limited-1c6srfht8mn602922"
+  },
+  {
+   "stock_number": "PC2790",
+   "vin": "1FTFW1E85PFC72774",
+   "year": 2023,
+   "make": "Ford",
+   "model": "F-150",
+   "trim": "XLT",
+   "price": 38750,
+   "mileage": 35505,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-f150-xlt-edmond-ok/2023-ford-f150-xlt-1ftfw1e85pfc72774"
+  },
+  {
+   "stock_number": "PC2846",
+   "vin": "1C6SRFLT9PN671145",
+   "year": 2023,
+   "make": "Ram",
+   "model": "1500",
+   "trim": "Rebel",
+   "price": 44750,
+   "mileage": 29040,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ram-1500-rebel-edmond-ok/2023-ram-1500-rebel-1c6srflt9pn671145"
+  },
+  {
+   "stock_number": "K11797A",
+   "vin": "1GTP2FEK4T1141660",
+   "year": 2026,
+   "make": "GMC",
+   "model": "Canyon",
+   "trim": "Denali",
+   "price": 47500,
+   "mileage": 6970,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-gmc-canyon-4wd-denali-edmond-ok/2026-gmc-canyon-4wd-denali-1gtp2fek4t1141660"
+  },
+  {
+   "stock_number": "PC2531A",
+   "vin": "3GCUDHE88RG407446",
+   "year": 2024,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "ZR2",
+   "price": 48750,
+   "mileage": 44341,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-zr2-edmond-ok/2024-chevrolet-silverado-1500-zr2-3gcudhe88rg407446"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2736": {
+    "amount_financed": 24750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24750.0,
+    "monthly_payment": 361.44,
+    "total_of_payments": 30361.22,
+    "finance_charge": 5611.22,
+    "method": "standard amortization"
+   },
+   "PC2801A": {
+    "amount_financed": 34000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 34000.0,
+    "monthly_payment": 496.53,
+    "total_of_payments": 41708.34,
+    "finance_charge": 7708.34,
+    "method": "standard amortization"
+   },
+   "PC2790": {
+    "amount_financed": 36750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 36750.0,
+    "monthly_payment": 536.69,
+    "total_of_payments": 45081.81,
+    "finance_charge": 8331.81,
+    "method": "standard amortization"
+   },
+   "PC2846": {
+    "amount_financed": 42750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 42750.0,
+    "monthly_payment": 624.31,
+    "total_of_payments": 52442.11,
+    "finance_charge": 9692.11,
+    "method": "standard amortization"
+   },
+   "K11797A": {
+    "amount_financed": 45500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 45500.0,
+    "monthly_payment": 664.47,
+    "total_of_payments": 55815.57,
+    "finance_charge": 10315.57,
+    "method": "standard amortization"
+   },
+   "PC2531A": {
+    "amount_financed": 46750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 46750.0,
+    "monthly_payment": 682.73,
+    "total_of_payments": 57348.97,
+    "finance_charge": 10598.97,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "889d1ff847290931"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "8df3c0ee8cd31a64"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "b452a5d6e0d2d987"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "eda9976552463904"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "ec14ced8e556122e"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "2bdd942e2141c025"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "4209e7a944974067"
+  }
+ ]
+}

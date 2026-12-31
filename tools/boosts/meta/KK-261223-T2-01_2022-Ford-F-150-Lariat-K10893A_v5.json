@@ -1,0 +1,99 @@
+{
+ "post": "KK-261223-T2-01_2022-Ford-F-150-Lariat-K10893A_v5",
+ "code": "KK-261223-T2-01",
+ "version": 5,
+ "type": 2,
+ "price_mode": "price",
+ "subhead": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-23T12:06:32.959940-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG17 Lime Pop",
+ "inventory_snapshot": "2026-12-23T11:34:03.180986-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "K10893A",
+   "vin": "1FTFW1E57NKE87101",
+   "year": 2022,
+   "make": "Ford",
+   "model": "F-150",
+   "trim": "LARIAT",
+   "price": 46000,
+   "mileage": 39976,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2022_FORD_F150_4WD_LARIAT_SILVER-BLACK_K10893A\\EXPORT (01, 17 background removed; 04, 06, 07, 13, 15 square-cropped, unedited; 22 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "K10893A": {
+    "amount_financed": 44000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 44000.0,
+    "monthly_payment": 642.57,
+    "total_of_payments": 53975.5,
+    "finance_charge": 9975.5,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "5796943f8a9150f0"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "1738356379e68e3e"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "b954886c7d8fb764"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "9476ef028e08f60d"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_multi.html",
+   "sha256": "f04a9db365e26234"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "116e5c3fddbed672"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_photo.html",
+   "sha256": "8f9c32f4a084cbed"
+  },
+  {
+   "file": "08.png",
+   "template": "feature_multi.html",
+   "sha256": "1a09c864122ac72a"
+  },
+  {
+   "file": "09.png",
+   "template": "sticker.html",
+   "sha256": "04b1c3ddcaef182a"
+  }
+ ]
+}

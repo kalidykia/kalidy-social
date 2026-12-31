@@ -1,0 +1,100 @@
+{
+ "post": "KK-261230-T2-02_2022-Lincoln-Navigator-Reserve-PC2691A",
+ "code": "KK-261230-T2-02",
+ "version": 1,
+ "type": 2,
+ "price_mode": "price",
+ "subhead": null,
+ "figure": "owners_sides",
+ "figure_pose": "corey_number_1+sabih_number_1",
+ "figure_turn": 2,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T11:09:51.185891-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG25 Peach Coral",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2691A",
+   "vin": "5LMJJ2KT1NEL01903",
+   "year": 2022,
+   "make": "Lincoln",
+   "model": "Navigator",
+   "trim": "Reserve",
+   "price": 43500,
+   "mileage": 50002,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-lincoln-navigator-reserve-edmond-ok/2022-lincoln-navigator-reserve-5lmjj2kt1nel01903"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2022_LINCOLN_NAVIGATOR_RWD_RESERVE_BLUE-BLACK_PC2691A\\EXPORT (01, 18 background removed; 08, 11, 15, 17 square-cropped, unedited; 23 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2691A": {
+    "amount_financed": 41500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 41500.0,
+    "monthly_payment": 606.06,
+    "total_of_payments": 50908.71,
+    "finance_charge": 9408.71,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "6b8619178e1c9063"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "20b33216fac45252"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "50de0eff8d53b70e"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "7dc640e49fe18413"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "033332e62e402c1a"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "18fc6e3c8baa2ede"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_photo.html",
+   "sha256": "792e287424067338"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "4269f2b7d243b4dd"
+  }
+ ]
+}

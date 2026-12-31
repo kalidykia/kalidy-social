@@ -1,0 +1,210 @@
+{
+ "post": "KK-261228-T1-02_Luxury-for-Less",
+ "code": "KK-261228-T1-02",
+ "version": 1,
+ "type": 1,
+ "price_mode": "monthly",
+ "subhead": "Payments from $289/mo",
+ "figure": "bigfoot",
+ "figure_pose": "bigfoot_waving",
+ "figure_turn": 1,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": "default",
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T08:54:21.503170-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG18 Royal Stripes",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2839",
+   "vin": "1GYAZAR45KF178437",
+   "year": 2019,
+   "make": "Cadillac",
+   "model": "XT4",
+   "trim": "FWD Luxury",
+   "price": 21750,
+   "mileage": 31946,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-cadillac-xt4-fwd-luxury-edmond-ok/2019-cadillac-xt4-fwd-luxury-1gyazar45kf178437"
+  },
+  {
+   "stock_number": "PC2779",
+   "vin": "WAUHUDGY4NA095476",
+   "year": 2022,
+   "make": "Audi",
+   "model": "A3",
+   "trim": "Premium Plus",
+   "price": 24000,
+   "mileage": 34413,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-audi-a3-premium-plus-edmond-ok/2022-audi-a3-premium-plus-wauhudgy4na095476"
+  },
+  {
+   "stock_number": "K11819A",
+   "vin": "YV4L12UX9P2106603",
+   "year": 2023,
+   "make": "Volvo",
+   "model": "XC40",
+   "trim": "Ultimate Dark Theme",
+   "price": 26000,
+   "mileage": 55416,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-volvo-xc40-ultimate-dark-theme-edmond-ok/2023-volvo-xc40-ultimate-dark-theme-yv4l12ux9p2106603"
+  },
+  {
+   "stock_number": "PC2412",
+   "vin": "2LMPJ8K93NBL25737",
+   "year": 2022,
+   "make": "Lincoln",
+   "model": "Nautilus",
+   "trim": "Reserve",
+   "price": 30000,
+   "mileage": 45555,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-lincoln-nautilus-reserve-edmond-ok/2022-lincoln-nautilus-reserve-2lmpj8k93nbl25737"
+  },
+  {
+   "stock_number": "PC2819",
+   "vin": "2T2AGCEZ0PC026991",
+   "year": 2023,
+   "make": "Lexus",
+   "model": "NX",
+   "trim": "NX 350",
+   "price": 31000,
+   "mileage": 67852,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-lexus-nx-nx-350-edmond-ok/2023-lexus-nx-nx-350-2t2agcez0pc026991"
+  },
+  {
+   "stock_number": "PC2615",
+   "vin": "3MW89FF07R8E16890",
+   "year": 2024,
+   "make": "BMW",
+   "model": "3 Series",
+   "trim": "330i xDrive",
+   "price": 33250,
+   "mileage": 11816,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-bmw-3-series-330i-xdrive-edmond-ok/2024-bmw-3-series-330i-xdrive-3mw89ff07r8e16890"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2839": {
+    "amount_financed": 19750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19750.0,
+    "monthly_payment": 288.42,
+    "total_of_payments": 24227.64,
+    "finance_charge": 4477.64,
+    "method": "standard amortization"
+   },
+   "PC2779": {
+    "amount_financed": 22000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22000.0,
+    "monthly_payment": 321.28,
+    "total_of_payments": 26987.75,
+    "finance_charge": 4987.75,
+    "method": "standard amortization"
+   },
+   "K11819A": {
+    "amount_financed": 24000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24000.0,
+    "monthly_payment": 350.49,
+    "total_of_payments": 29441.18,
+    "finance_charge": 5441.18,
+    "method": "standard amortization"
+   },
+   "PC2412": {
+    "amount_financed": 28000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 28000.0,
+    "monthly_payment": 408.91,
+    "total_of_payments": 34348.05,
+    "finance_charge": 6348.05,
+    "method": "standard amortization"
+   },
+   "PC2819": {
+    "amount_financed": 29000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 29000.0,
+    "monthly_payment": 423.51,
+    "total_of_payments": 35574.76,
+    "finance_charge": 6574.76,
+    "method": "standard amortization"
+   },
+   "PC2615": {
+    "amount_financed": 31250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 31250.0,
+    "monthly_payment": 456.37,
+    "total_of_payments": 38334.87,
+    "finance_charge": 7084.87,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "57293943cc2a0838"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "9f37760284f995f3"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "ffba06497680d53e"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "b17bbda9378d23dc"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "7d413521af5ba059"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "244a6397e838cb15"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "1622377009d01b3b"
+  }
+ ]
+}

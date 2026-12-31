@@ -1,0 +1,210 @@
+{
+ "post": "KK-261231-T1-06_4x4-Adventure",
+ "code": "KK-261231-T1-06",
+ "version": 1,
+ "type": 1,
+ "price_mode": "price",
+ "subhead": "Starting at $22,750",
+ "figure": "bigfoot",
+ "figure_pose": "bigfoot_newyear_party_hat",
+ "figure_turn": 1,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": "newyear",
+ "status": "Pending Review",
+ "generated_at": "2026-12-29T09:54:11.091733-06:00",
+ "template_version": "draft-0.2",
+ "background": "NY01 Sparkler Bokeh",
+ "inventory_snapshot": "2026-12-29T09:02:38.828673-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "K11848A",
+   "vin": "1C4GJXAG8LW274208",
+   "year": 2020,
+   "make": "Jeep",
+   "model": "Wrangler",
+   "trim": "Sport S",
+   "price": 22750,
+   "mileage": 34076,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-wrangler-sport-s-edmond-ok/2020-jeep-wrangler-sport-s-1c4gjxag8lw274208"
+  },
+  {
+   "stock_number": "PC2729",
+   "vin": "3FMCR9B60PRD49190",
+   "year": 2023,
+   "make": "Ford",
+   "model": "Bronco Sport",
+   "trim": "Big Bend",
+   "price": 22750,
+   "mileage": 33177,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-sport-big-bend-edmond-ok/2023-ford-bronco-sport-big-bend-3fmcr9b60prd49190"
+  },
+  {
+   "stock_number": "PC2842",
+   "vin": "1C4RJHBG7P8899156",
+   "year": 2023,
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "trim": "Limited",
+   "price": 27250,
+   "mileage": 36897,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-grand-cherokee-limited-edmond-ok/2023-jeep-grand-cherokee-limited-1c4rjhbg7p8899156"
+  },
+  {
+   "stock_number": "PC2636",
+   "vin": "1FMSK8JH5NGC15406",
+   "year": 2022,
+   "make": "Ford",
+   "model": "Explorer",
+   "trim": "Timberline",
+   "price": 29000,
+   "mileage": 27744,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-explorer-timberline-edmond-ok/2022-ford-explorer-timberline-1fmsk8jh5ngc15406"
+  },
+  {
+   "stock_number": "PC2338",
+   "vin": "1GNSKTKL5PR329866",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Tahoe",
+   "trim": "High Country",
+   "price": 43500,
+   "mileage": 72615,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-tahoe-high-country-edmond-ok/2023-chevrolet-tahoe-high-country-1gnsktkl5pr329866"
+  },
+  {
+   "stock_number": "PC2794A",
+   "vin": "1FMEE4DPXSLB45226",
+   "year": 2025,
+   "make": "Ford",
+   "model": "Bronco",
+   "trim": "Heritage Edition",
+   "price": 49000,
+   "mileage": 14786,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-heritage-edition-edmond-ok/2025-ford-bronco-heritage-edition-1fmee4dpxslb45226"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "K11848A": {
+    "amount_financed": 20750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 20750.0,
+    "monthly_payment": 303.03,
+    "total_of_payments": 25454.36,
+    "finance_charge": 4704.36,
+    "method": "standard amortization"
+   },
+   "PC2729": {
+    "amount_financed": 20750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 20750.0,
+    "monthly_payment": 303.03,
+    "total_of_payments": 25454.36,
+    "finance_charge": 4704.36,
+    "method": "standard amortization"
+   },
+   "PC2842": {
+    "amount_financed": 25250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25250.0,
+    "monthly_payment": 368.74,
+    "total_of_payments": 30974.58,
+    "finance_charge": 5724.58,
+    "method": "standard amortization"
+   },
+   "PC2636": {
+    "amount_financed": 27000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 27000.0,
+    "monthly_payment": 394.3,
+    "total_of_payments": 33121.33,
+    "finance_charge": 6121.33,
+    "method": "standard amortization"
+   },
+   "PC2338": {
+    "amount_financed": 41500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 41500.0,
+    "monthly_payment": 606.06,
+    "total_of_payments": 50908.71,
+    "finance_charge": 9408.71,
+    "method": "standard amortization"
+   },
+   "PC2794A": {
+    "amount_financed": 47000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 47000.0,
+    "monthly_payment": 686.38,
+    "total_of_payments": 57655.65,
+    "finance_charge": 10655.65,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "cdd6f6ac2756f9fc"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "153cb04b4837c40d"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "1fbe10ef0d8cfb94"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "9842612cea794f7c"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "c570e627b5f0d921"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "1025413fa186219e"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "6fe0ea39d6f20b18"
+  }
+ ]
+}

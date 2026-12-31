@@ -1,0 +1,83 @@
+{
+ "post": "KK-261229-T2-07_2027-Kia-K4-LXS-K11944",
+ "code": "KK-261229-T2-07",
+ "version": 1,
+ "type": 2,
+ "price_mode": "lease",
+ "subhead": null,
+ "figure": "owners_right",
+ "figure_pose": "owners_number_1_banner",
+ "figure_turn": 0,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-29T10:16:43.599600-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG06 Pink Glow",
+ "inventory_snapshot": "2026-12-29T09:02:38.828673-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "K11944",
+   "vin": "3KPFT4DE9VE461842",
+   "year": 2027,
+   "make": "Kia",
+   "model": "K4",
+   "trim": "LXS",
+   "price": 23971,
+   "mileage": 12,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/kia-k4-lxs-edmond-ok/2027-kia-k4-lxs-3kpft4de9ve461842"
+  }
+ ],
+ "photo_source": "kalidykia.com listing images for VIN 3KPFT4DE9VE461842 (Kia renders; not on the P: drive). 08, 03 background removed; 14, 10, 09, 23 square-cropped, unedited. Image 01 not used (ad overlay with an old phone number).",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {}
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "ed703a8ef381a328"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "7a123e39d04d888b"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "5e3cacb3cb05b4ec"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "fe5f636bd4cf021e"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "2fd43cf7fcb75826"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "ea2ba08bfdd02894"
+  },
+  {
+   "file": "07.png",
+   "template": "cta.html",
+   "sha256": "b4af16aa24a596b9"
+  }
+ ]
+}

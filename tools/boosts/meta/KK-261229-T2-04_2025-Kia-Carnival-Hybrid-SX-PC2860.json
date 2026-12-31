@@ -1,0 +1,100 @@
+{
+ "post": "KK-261229-T2-04_2025-Kia-Carnival-Hybrid-SX-PC2860",
+ "code": "KK-261229-T2-04",
+ "version": 1,
+ "type": 2,
+ "price_mode": "price",
+ "subhead": null,
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 1,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T11:09:44.798068-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG15 Orange Split",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2860",
+   "vin": "KNDNE5KA4S6077996",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Carnival Hybrid",
+   "trim": "SX",
+   "price": 42250,
+   "mileage": 17429,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-carnival-hybrid-sx-edmond-ok/2025-kia-carnival-hybrid-sx-kndne5ka4s6077996"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2025_KIA_CARNIVAL_FWD_SX_METAL-NAVY_PC2860\\EXPORT (01, 19 background removed; 03, 07, 26, 27 square-cropped, unedited; 24 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2860": {
+    "amount_financed": 40250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 40250.0,
+    "monthly_payment": 587.8,
+    "total_of_payments": 49375.32,
+    "finance_charge": 9125.32,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "1dbc7d7c09e567fb"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "fcbef38830b7b057"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "fef1a335e59d0267"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "36cd610b526a5077"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "edaafa2f0a151e5e"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "ef664e0ff97db2fc"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_photo.html",
+   "sha256": "cb7fbc2f62fd3f2b"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "3774699857cee2e5"
+  }
+ ]
+}

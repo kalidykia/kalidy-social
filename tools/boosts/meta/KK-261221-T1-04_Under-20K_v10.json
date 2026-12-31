@@ -1,0 +1,209 @@
+{
+ "post": "KK-261221-T1-04_Under-20K_v10",
+ "code": "KK-261221-T1-04",
+ "version": 10,
+ "type": 1,
+ "price_mode": "price",
+ "subhead": "Starting at $10,000",
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 2,
+ "mascot_poses": null,
+ "motif": "savings",
+ "status": "Pending Review",
+ "generated_at": "2026-12-23T16:37:58.769747-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG22 Mint",
+ "inventory_snapshot": "2026-12-23T11:34:03.180986-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2810",
+   "vin": "KNDPM3AC5M7895432",
+   "year": 2021,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "LX",
+   "price": 14750,
+   "mileage": 86838,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-kia-sportage-lx-edmond-ok/2021-kia-sportage-lx-kndpm3ac5m7895432"
+  },
+  {
+   "stock_number": "PC2638",
+   "vin": "1FMCU9G61MUA73954",
+   "year": 2021,
+   "make": "Ford",
+   "model": "Escape",
+   "trim": "SE",
+   "price": 14500,
+   "mileage": 32847,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-escape-se-edmond-ok/2021-ford-escape-se-1fmcu9g61mua73954"
+  },
+  {
+   "stock_number": "K11809A",
+   "vin": "1C4PJLCB3KD348204",
+   "year": 2019,
+   "make": "Jeep",
+   "model": "Cherokee",
+   "trim": "Latitude",
+   "price": 15000,
+   "mileage": 75703,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-cherokee-latitude-edmond-ok/2019-jeep-cherokee-latitude-1c4pjlcb3kd348204"
+  },
+  {
+   "stock_number": "PC2840",
+   "vin": "3C4NJCBB8JT488931",
+   "year": 2018,
+   "make": "Jeep",
+   "model": "Compass",
+   "trim": "Latitude",
+   "price": 16750,
+   "mileage": 56765,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-compass-latitude-edmond-ok/2018-jeep-compass-latitude-3c4njcbb8jt488931"
+  },
+  {
+   "stock_number": "PC2670",
+   "vin": "1GKKNMLS6KZ191246",
+   "year": 2019,
+   "make": "GMC",
+   "model": "Acadia",
+   "trim": "SLT",
+   "price": 16500,
+   "mileage": 86290,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-gmc-acadia-slt-edmond-ok/2019-gmc-acadia-slt-1gkknmls6kz191246"
+  },
+  {
+   "stock_number": "PC2618A",
+   "vin": "2C3CDXBGXHH602999",
+   "year": 2017,
+   "make": "Dodge",
+   "model": "Charger",
+   "trim": "SE",
+   "price": 10000,
+   "mileage": 145935,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-dodge-charger-se-edmond-ok/2017-dodge-charger-se-2c3cdxbgxhh602999"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2810": {
+    "amount_financed": 12750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 12750.0,
+    "monthly_payment": 186.2,
+    "total_of_payments": 15640.63,
+    "finance_charge": 2890.63,
+    "method": "standard amortization"
+   },
+   "PC2638": {
+    "amount_financed": 12500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 12500.0,
+    "monthly_payment": 182.55,
+    "total_of_payments": 15333.95,
+    "finance_charge": 2833.95,
+    "method": "standard amortization"
+   },
+   "K11809A": {
+    "amount_financed": 13000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 13000.0,
+    "monthly_payment": 189.85,
+    "total_of_payments": 15947.31,
+    "finance_charge": 2947.31,
+    "method": "standard amortization"
+   },
+   "PC2840": {
+    "amount_financed": 14750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 14750.0,
+    "monthly_payment": 215.41,
+    "total_of_payments": 18094.06,
+    "finance_charge": 3344.06,
+    "method": "standard amortization"
+   },
+   "PC2670": {
+    "amount_financed": 14500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 14500.0,
+    "monthly_payment": 211.75,
+    "total_of_payments": 17787.38,
+    "finance_charge": 3287.38,
+    "method": "standard amortization"
+   },
+   "PC2618A": {
+    "amount_financed": 8000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 8000.0,
+    "monthly_payment": 116.83,
+    "total_of_payments": 9813.73,
+    "finance_charge": 1813.73,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "f37ca5152aa1279e"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "f9f83f83980a37b3"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "de1477c5ae22c6c4"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "18d1b71fc44d56ed"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "003b70109cc60f3c"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "07867d7bac444036"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "085af3833d06d898"
+  }
+ ]
+}

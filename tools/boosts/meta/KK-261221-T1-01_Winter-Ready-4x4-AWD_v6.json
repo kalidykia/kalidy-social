@@ -1,0 +1,204 @@
+{
+ "post": "KK-261221-T1-01_Winter-Ready-4x4-AWD_v6",
+ "code": "KK-261221-T1-01",
+ "version": 6,
+ "type": 1,
+ "price_mode": "monthly",
+ "subhead": "Payments from $311/mo",
+ "status": "Pending Review",
+ "generated_at": "2026-12-22T13:51:03.950591-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG20 Clear Sky",
+ "inventory_snapshot": "2026-12-22T13:48:03.118878-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "K11572A",
+   "vin": "4T3T6RFV1NU064893",
+   "year": 2022,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid SE",
+   "price": 26000,
+   "mileage": 83796,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-toyota-rav4-hybrid-se-edmond-ok/2022-toyota-rav4-hybrid-se-4t3t6rfv1nu064893"
+  },
+  {
+   "stock_number": "K11674B",
+   "vin": "2HKRW2H96KH633760",
+   "year": 2019,
+   "make": "Honda",
+   "model": "CR-V",
+   "trim": "Touring",
+   "price": 24250,
+   "mileage": 62408,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-honda-cr-v-touring-edmond-ok/2019-honda-cr-v-touring-2hkrw2h96kh633760"
+  },
+  {
+   "stock_number": "K11324B",
+   "vin": "WBX57DP02NN178505",
+   "year": 2022,
+   "make": "BMW",
+   "model": "X3",
+   "trim": "xDrive30i",
+   "price": 23250,
+   "mileage": 63152,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-bmw-x3-xdrive30i-edmond-ok/2022-bmw-x3-xdrive30i-wbx57dp02nn178505"
+  },
+  {
+   "stock_number": "K11481B",
+   "vin": "1GCUYEEL0MZ453773",
+   "year": 2021,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "RST",
+   "price": 34500,
+   "mileage": 74903,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-rst-edmond-ok/2021-chevrolet-silverado-1500-rst-1gcuyeel0mz453773"
+  },
+  {
+   "stock_number": "K10893A",
+   "vin": "1FTFW1E57NKE87101",
+   "year": 2022,
+   "make": "Ford",
+   "model": "F-150",
+   "trim": "LARIAT",
+   "price": 46000,
+   "mileage": 39976,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-f150-lariat-edmond-ok/2022-ford-f150-lariat-1ftfw1e57nke87101"
+  },
+  {
+   "stock_number": "K11570A",
+   "vin": "2GCUKGED9S1200852",
+   "year": 2025,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "LTZ",
+   "price": 43250,
+   "mileage": 36553,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-silverado-1500-ltz-edmond-ok/2025-chevrolet-silverado-1500-ltz-2gcukged9s1200852"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "K11572A": {
+    "amount_financed": 24000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 24000.0,
+    "monthly_payment": 350.49,
+    "total_of_payments": 29441.18,
+    "finance_charge": 5441.18,
+    "method": "standard amortization"
+   },
+   "K11674B": {
+    "amount_financed": 22250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22250.0,
+    "monthly_payment": 324.93,
+    "total_of_payments": 27294.43,
+    "finance_charge": 5044.43,
+    "method": "standard amortization"
+   },
+   "K11324B": {
+    "amount_financed": 21250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 21250.0,
+    "monthly_payment": 310.33,
+    "total_of_payments": 26067.71,
+    "finance_charge": 4817.71,
+    "method": "standard amortization"
+   },
+   "K11481B": {
+    "amount_financed": 32500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 32500.0,
+    "monthly_payment": 474.62,
+    "total_of_payments": 39868.27,
+    "finance_charge": 7368.27,
+    "method": "standard amortization"
+   },
+   "K10893A": {
+    "amount_financed": 44000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 44000.0,
+    "monthly_payment": 642.57,
+    "total_of_payments": 53975.5,
+    "finance_charge": 9975.5,
+    "method": "standard amortization"
+   },
+   "K11570A": {
+    "amount_financed": 41250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 41250.0,
+    "monthly_payment": 602.41,
+    "total_of_payments": 50602.03,
+    "finance_charge": 9352.03,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover.html",
+   "sha256": "1a98d8e212a3b8db"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "acbbf2812958c7ae"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "67d481a0c7f977aa"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "419b23b09f3c463c"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "07d9a84f7c28fc65"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "4e5c51525de6e23a"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "ce21e6c198c905cc"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "post": "KK-261230-T1-04_Under-300-a-Month",
+ "code": "KK-261230-T1-04",
+ "version": 1,
+ "type": 1,
+ "price_mode": "monthly",
+ "subhead": "Payments from $249/mo",
+ "figure": "bigfoot",
+ "figure_pose": "bigfoot_piggy_bank",
+ "figure_turn": 1,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": "savings",
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T11:00:52.223413-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG22 Mint",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2547",
+   "vin": "3C4NJDCB8NT224179",
+   "year": 2022,
+   "make": "Jeep",
+   "model": "Compass",
+   "trim": "Limited",
+   "price": 19000,
+   "mileage": 41673,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-compass-limited-edmond-ok/2022-jeep-compass-limited-3c4njdcb8nt224179"
+  },
+  {
+   "stock_number": "PC2752",
+   "vin": "3N1CP5DV6PL574128",
+   "year": 2023,
+   "make": "Nissan",
+   "model": "Kicks",
+   "trim": "SR",
+   "price": 19250,
+   "mileage": 25991,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-nissan-kicks-sr-edmond-ok/2023-nissan-kicks-sr-3n1cp5dv6pl574128"
+  },
+  {
+   "stock_number": "PC2501A",
+   "vin": "KL77LKE26RC208064",
+   "year": 2024,
+   "make": "Chevrolet",
+   "model": "Trax",
+   "trim": "ACTIV",
+   "price": 19750,
+   "mileage": 60358,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-trax-activ-edmond-ok/2024-chevrolet-trax-activ-kl77lke26rc208064"
+  },
+  {
+   "stock_number": "PC2560A",
+   "vin": "3GNAXMEV0NS120836",
+   "year": 2022,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "RS",
+   "price": 20000,
+   "mileage": 43834,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-chevrolet-equinox-rs-edmond-ok/2022-chevrolet-equinox-rs-3gnaxmev0ns120836"
+  },
+  {
+   "stock_number": "PC2706",
+   "vin": "1C4RJEBG9MC784484",
+   "year": 2021,
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "trim": "80th Anniversary",
+   "price": 20000,
+   "mileage": 63036,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-grand-cherokee-80th-anniversary-edmond-ok/2021-jeep-grand-cherokee-80th-anniversary-1c4rjebg9mc784484"
+  },
+  {
+   "stock_number": "KRL10557A",
+   "vin": "KMHLM4DG6SU047718",
+   "year": 2025,
+   "make": "Hyundai",
+   "model": "Elantra",
+   "trim": "SEL Sport",
+   "price": 21500,
+   "mileage": 12116,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-hyundai-elantra-sel-sport-edmond-ok/2025-hyundai-elantra-sel-sport-kmhlm4dg6su047718"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2547": {
+    "amount_financed": 17000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 17000.0,
+    "monthly_payment": 248.26,
+    "total_of_payments": 20854.17,
+    "finance_charge": 3854.17,
+    "method": "standard amortization"
+   },
+   "PC2752": {
+    "amount_financed": 17250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 17250.0,
+    "monthly_payment": 251.91,
+    "total_of_payments": 21160.85,
+    "finance_charge": 3910.85,
+    "method": "standard amortization"
+   },
+   "PC2501A": {
+    "amount_financed": 17750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 17750.0,
+    "monthly_payment": 259.22,
+    "total_of_payments": 21774.21,
+    "finance_charge": 4024.21,
+    "method": "standard amortization"
+   },
+   "PC2560A": {
+    "amount_financed": 18000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 18000.0,
+    "monthly_payment": 262.87,
+    "total_of_payments": 22080.89,
+    "finance_charge": 4080.89,
+    "method": "standard amortization"
+   },
+   "PC2706": {
+    "amount_financed": 18000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 18000.0,
+    "monthly_payment": 262.87,
+    "total_of_payments": 22080.89,
+    "finance_charge": 4080.89,
+    "method": "standard amortization"
+   },
+   "KRL10557A": {
+    "amount_financed": 19500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19500.0,
+    "monthly_payment": 284.77,
+    "total_of_payments": 23920.96,
+    "finance_charge": 4420.96,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "8b923c55ec413481"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "288c1e011698d5fb"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "c144910b1f9f1eb2"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "e9269010f815de8c"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "df22da414e787cb1"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "4906978d5cbfb48a"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "8cdc14597c179f66"
+  }
+ ]
+}

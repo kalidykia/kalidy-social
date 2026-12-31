@@ -1,0 +1,210 @@
+{
+ "post": "KK-261231-T1-01_New-Year-New-Ride",
+ "code": "KK-261231-T1-01",
+ "version": 1,
+ "type": 1,
+ "price_mode": "monthly",
+ "subhead": "Payments from $322/mo",
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 2,
+ "figure_props": "a",
+ "mascot_poses": null,
+ "motif": "newyear",
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T11:00:58.265006-06:00",
+ "template_version": "draft-0.2",
+ "background": "NY01 Sparkler Bokeh",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2758",
+   "vin": "3C4NJDBN0TT163144",
+   "year": 2026,
+   "make": "Jeep",
+   "model": "Compass",
+   "trim": "Latitude Altitude",
+   "price": 24000,
+   "mileage": 12241,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-jeep-compass-latitude-altitude-edmond-ok/2026-jeep-compass-latitude-altitude-3c4njdbn0tt163144"
+  },
+  {
+   "stock_number": "RL1175",
+   "vin": "5XYK33DF0TG441240",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "EX",
+   "price": 29500,
+   "mileage": 6656,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df0tg441240"
+  },
+  {
+   "stock_number": "PC2811A",
+   "vin": "3FMCR9BN6SRF21738",
+   "year": 2025,
+   "make": "Ford",
+   "model": "Bronco Sport",
+   "trim": "Big Bend",
+   "price": 25750,
+   "mileage": 34790,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-ford-bronco-sport-big-bend-edmond-ok/2025-ford-bronco-sport-big-bend-3fmcr9bn6srf21738"
+  },
+  {
+   "stock_number": "PC2798",
+   "vin": "4T3RWRFV2SU164670",
+   "year": 2025,
+   "make": "Toyota",
+   "model": "RAV4",
+   "trim": "Hybrid XLE",
+   "price": 30500,
+   "mileage": 57126,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-toyota-rav4-hybrid-xle-edmond-ok/2025-toyota-rav4-hybrid-xle-4t3rwrfv2su164670"
+  },
+  {
+   "stock_number": "PC2768",
+   "vin": "5XYRK4JF8TG429073",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "SX",
+   "price": 36000,
+   "mileage": 16909,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-sx-edmond-ok/2026-kia-sorento-sx-5xyrk4jf8tg429073"
+  },
+  {
+   "stock_number": "K11074B",
+   "vin": "4T1DAACKXTU279189",
+   "year": 2026,
+   "make": "Toyota",
+   "model": "Camry",
+   "trim": "XSE",
+   "price": 38000,
+   "mileage": 4121,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-toyota-camry-xse-edmond-ok/2026-toyota-camry-xse-4t1daackxtu279189"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2758": {
+    "amount_financed": 22000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 22000.0,
+    "monthly_payment": 321.28,
+    "total_of_payments": 26987.75,
+    "finance_charge": 4987.75,
+    "method": "standard amortization"
+   },
+   "RL1175": {
+    "amount_financed": 27500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 27500.0,
+    "monthly_payment": 401.6,
+    "total_of_payments": 33734.69,
+    "finance_charge": 6234.69,
+    "method": "standard amortization"
+   },
+   "PC2811A": {
+    "amount_financed": 23750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 23750.0,
+    "monthly_payment": 346.84,
+    "total_of_payments": 29134.5,
+    "finance_charge": 5384.5,
+    "method": "standard amortization"
+   },
+   "PC2798": {
+    "amount_financed": 28500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 28500.0,
+    "monthly_payment": 416.21,
+    "total_of_payments": 34961.4,
+    "finance_charge": 6461.4,
+    "method": "standard amortization"
+   },
+   "PC2768": {
+    "amount_financed": 34000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 34000.0,
+    "monthly_payment": 496.53,
+    "total_of_payments": 41708.34,
+    "finance_charge": 7708.34,
+    "method": "standard amortization"
+   },
+   "K11074B": {
+    "amount_financed": 36000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 36000.0,
+    "monthly_payment": 525.74,
+    "total_of_payments": 44161.77,
+    "finance_charge": 8161.77,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "96be8965713ce20b"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "7b14ca7a6b65b909"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "f4604ee857b36b61"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "0e47d0a9165f693e"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "6cfde8bb070b86fe"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "672858dabd94b8eb"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "c3bffc4fddec7c29"
+  }
+ ]
+}

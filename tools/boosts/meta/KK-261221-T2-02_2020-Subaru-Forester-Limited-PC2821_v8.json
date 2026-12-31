@@ -1,0 +1,95 @@
+{
+ "post": "KK-261221-T2-02_2020-Subaru-Forester-Limited-PC2821_v33",
+ "code": "KK-261221-T2-02",
+ "version": 8,
+ "type": 2,
+ "price_mode": "monthly",
+ "subhead": null,
+ "status": "Pending Review",
+ "generated_at": "2026-12-22T18:16:33.386649-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG03 Graphite",
+ "inventory_snapshot": "2026-12-22T13:48:03.118878-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2821",
+   "vin": "JF2SKASC3LH599256",
+   "year": 2020,
+   "make": "Subaru",
+   "model": "Forester",
+   "trim": "Limited",
+   "price": 23250,
+   "mileage": 41435,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-subaru-forester-limited-edmond-ok/2020-subaru-forester-limited-jf2skasc3lh599256"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\...PC2821\\EXPORT (01, 17, 19 background removed; 13, 07, 25 square-cropped, unedited). Callout features verified visually in the photos.",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2821": {
+    "amount_financed": 21250.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 21250.0,
+    "monthly_payment": 310.33,
+    "total_of_payments": 26067.71,
+    "finance_charge": 4817.71,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "7f9298b38f2266ea"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "570b5aa24220b881"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "e646c8dc2b6bb3f0"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "6bdfce50788cebad"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_multi.html",
+   "sha256": "48ce620ba4cb48c5"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "7d7ee92f999cfd8f"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_photo.html",
+   "sha256": "94db090fe062f2cc"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "9ad5fd0a07e2be44"
+  }
+ ],
+ "folder_note": "Built as test v33; saved as v8 (next after the v7 draft)"
+}

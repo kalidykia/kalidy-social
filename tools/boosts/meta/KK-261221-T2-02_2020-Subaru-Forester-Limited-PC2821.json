@@ -1,0 +1,80 @@
+{
+ "post": "2026-12-21_TYPE-02_2020-Subaru-Forester-Limited-PC2821_v5",
+ "type": 2,
+ "status": "Pending Review",
+ "generated_at": "2026-12-21T14:59:02.189509-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG03 Graphite",
+ "inventory_snapshot": "2026-12-21T14:16:25.798356-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2821",
+   "vin": "JF2SKASC3LH599256",
+   "year": 2020,
+   "make": "Subaru",
+   "model": "Forester",
+   "trim": "Limited",
+   "price": 23750,
+   "mileage": 41435,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-subaru-forester-limited-edmond-ok/2020-subaru-forester-limited-jf2skasc3lh599256"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\...PC2821\\EXPORT (01, 17, 19 background removed; 13, 07, 25 square-cropped, unedited). Callout features verified visually in the photos.",
+ "financing_used": true,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2821": {
+    "amount_financed": 21750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 21750.0,
+    "monthly_payment": 317.63,
+    "total_of_payments": 26681.07,
+    "finance_charge": 4931.07,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "5f262cc57f34e7d2"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "0482339a38cb8219"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_photo.html",
+   "sha256": "8210e8848b2dd6a4"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "34c0a96f4ea4d37f"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_photo.html",
+   "sha256": "87c2f2dd27421f7c"
+  },
+  {
+   "file": "06.png",
+   "template": "cta.html",
+   "sha256": "8239edfb343b1e95"
+  }
+ ]
+}

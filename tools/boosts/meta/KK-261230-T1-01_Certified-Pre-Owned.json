@@ -1,0 +1,210 @@
+{
+ "post": "KK-261230-T1-01_Certified-Pre-Owned",
+ "code": "KK-261230-T1-01",
+ "version": 1,
+ "type": 1,
+ "price_mode": "price",
+ "subhead": "Starting at $21,000",
+ "figure": "bigfoot",
+ "figure_pose": "bigfoot_thumbs_up",
+ "figure_turn": 3,
+ "figure_props": null,
+ "mascot_poses": null,
+ "motif": "default",
+ "status": "Pending Review",
+ "generated_at": "2026-12-28T10:59:27.474960-06:00",
+ "template_version": "draft-0.2",
+ "background": "BG07 Electric Blue",
+ "inventory_snapshot": "2026-12-28T08:46:52.290389-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2686A",
+   "vin": "KNDEU2AA4S7715435",
+   "year": 2025,
+   "make": "Kia",
+   "model": "Seltos",
+   "trim": "S",
+   "price": 21000,
+   "mileage": 36511,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-seltos-s-edmond-ok/2025-kia-seltos-s-kndeu2aa4s7715435"
+  },
+  {
+   "stock_number": "K11485A",
+   "vin": "5XYK53AF0PG104040",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "SX-Prestige",
+   "price": 22750,
+   "mileage": 70999,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sportage-sx-prestige-edmond-ok/2023-kia-sportage-sx-prestige-5xyk53af0pg104040"
+  },
+  {
+   "stock_number": "PC2767",
+   "vin": "5XYRL4LCXPG211450",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "S",
+   "price": 27500,
+   "mileage": 72,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-s-edmond-ok/2023-kia-sorento-s-5xyrl4lcxpg211450"
+  },
+  {
+   "stock_number": "K11541AA",
+   "vin": "3KPFW4DE4TE349891",
+   "year": 2026,
+   "make": "Kia",
+   "model": "K4",
+   "trim": "GT-Line",
+   "price": 27750,
+   "mileage": 9052,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-k4-gt-line-edmond-ok/2026-kia-k4-gt-line-3kpfw4de4te349891"
+  },
+  {
+   "stock_number": "PC2834",
+   "vin": "5XYK33DF4TG378367",
+   "year": 2026,
+   "make": "Kia",
+   "model": "Sportage",
+   "trim": "EX",
+   "price": 30500,
+   "mileage": 3299,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sportage-ex-edmond-ok/2026-kia-sportage-ex-5xyk33df4tg378367"
+  },
+  {
+   "stock_number": "PC2837",
+   "vin": "5XYRKDLF6PG225293",
+   "year": 2023,
+   "make": "Kia",
+   "model": "Sorento",
+   "trim": "X-Line SX Prestige",
+   "price": 31500,
+   "mileage": 28394,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/certified-kia-sorento-x-line-sx-prestige-edmond-ok/2023-kia-sorento-x-line-sx-prestige-5xyrkdlf6pg225293"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED (EXPORT/01.jpg, background removed)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2686A": {
+    "amount_financed": 19000.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 19000.0,
+    "monthly_payment": 277.47,
+    "total_of_payments": 23307.6,
+    "finance_charge": 4307.6,
+    "method": "standard amortization"
+   },
+   "K11485A": {
+    "amount_financed": 20750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 20750.0,
+    "monthly_payment": 303.03,
+    "total_of_payments": 25454.36,
+    "finance_charge": 4704.36,
+    "method": "standard amortization"
+   },
+   "PC2767": {
+    "amount_financed": 25500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25500.0,
+    "monthly_payment": 372.4,
+    "total_of_payments": 31281.26,
+    "finance_charge": 5781.26,
+    "method": "standard amortization"
+   },
+   "K11541AA": {
+    "amount_financed": 25750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 25750.0,
+    "monthly_payment": 376.05,
+    "total_of_payments": 31587.94,
+    "finance_charge": 5837.94,
+    "method": "standard amortization"
+   },
+   "PC2834": {
+    "amount_financed": 28500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 28500.0,
+    "monthly_payment": 416.21,
+    "total_of_payments": 34961.4,
+    "finance_charge": 6461.4,
+    "method": "standard amortization"
+   },
+   "PC2837": {
+    "amount_financed": 29500.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 29500.0,
+    "monthly_payment": 430.81,
+    "total_of_payments": 36188.12,
+    "finance_charge": 6688.12,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": true,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "cover_grid.html",
+   "sha256": "b3f09a1d150010a4"
+  },
+  {
+   "file": "02.png",
+   "template": "offer.html",
+   "sha256": "5445e8686f95db6d"
+  },
+  {
+   "file": "03.png",
+   "template": "offer.html",
+   "sha256": "d9aa026b2e523fb7"
+  },
+  {
+   "file": "04.png",
+   "template": "offer.html",
+   "sha256": "d3b0229abde812fe"
+  },
+  {
+   "file": "05.png",
+   "template": "offer.html",
+   "sha256": "4d0c8ca05baeb00f"
+  },
+  {
+   "file": "06.png",
+   "template": "offer.html",
+   "sha256": "52c04d5fe99968f3"
+  },
+  {
+   "file": "07.png",
+   "template": "offer.html",
+   "sha256": "3cc96f9a6064007d"
+  }
+ ]
+}

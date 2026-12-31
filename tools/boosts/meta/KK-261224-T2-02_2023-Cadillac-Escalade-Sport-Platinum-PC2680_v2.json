@@ -1,0 +1,99 @@
+{
+ "post": "KK-261224-T2-02_2023-Cadillac-Escalade-Sport-Platinum-PC2680_v2",
+ "code": "KK-261224-T2-02",
+ "version": 2,
+ "type": 2,
+ "price_mode": "price",
+ "subhead": null,
+ "figure": "owners_heads",
+ "figure_pose": "corey_face_illustrated+sabih_face_illustrated",
+ "figure_turn": 1,
+ "mascot_poses": null,
+ "motif": "christmas",
+ "status": "Pending Review",
+ "generated_at": "2026-12-23T17:35:24.553488-06:00",
+ "template_version": "draft-0.2",
+ "background": "XM01 Golden Lights",
+ "inventory_snapshot": "2026-12-23T11:34:03.180986-06:00",
+ "inventory_source": "https://kalidykia.com/mcp-search",
+ "vehicles": [
+  {
+   "stock_number": "PC2680",
+   "vin": "1GYS4GKL8PR411692",
+   "year": 2023,
+   "make": "Cadillac",
+   "model": "Escalade",
+   "trim": "4WD Sport Platinum",
+   "price": 69750,
+   "mileage": 37770,
+   "availability": "available",
+   "url": "https://kalidykia.com/for-sale/used-cadillac-escalade-4wd-sport-platinum-edmond-ok/2023-cadillac-escalade-4wd-sport-platinum-1gys4gkl8pr411692"
+  }
+ ],
+ "photo_source": "P:\\Neely - USED\\2023_CADILLAC_ESCALADE_4WD_SPORT-PLATINUM_BLACK-AUBURN_PC2680\\EXPORT (01, 18 background removed; 06, 08, 10, 17 square-cropped, unedited; 23 cut out onto the background, real Kalidy plate kept)",
+ "financing_used": false,
+ "financing": {
+  "apr_pct": 5.99,
+  "term_months": 84,
+  "down_payment": 2000,
+  "verified": true,
+  "source": "GM, verbal; label removed at Marketing's direction 2026-12-18",
+  "payments": {
+   "PC2680": {
+    "amount_financed": 67750.0,
+    "apr_pct": 5.99,
+    "months": 84,
+    "defer_days": 0,
+    "balance_after_deferral": 67750.0,
+    "monthly_payment": 989.4,
+    "total_of_payments": 83110.0,
+    "finance_charge": 15360.0,
+    "method": "standard amortization"
+   }
+  }
+ },
+ "disclaimer": "Price excludes tax, title, license and dealer fees. Vehicle subject to prior sale.",
+ "disclaimer_approved": false,
+ "graphics": [
+  {
+   "file": "01.png",
+   "template": "offer.html",
+   "sha256": "41308d93d69a4ed2"
+  },
+  {
+   "file": "02.png",
+   "template": "specs.html",
+   "sha256": "7d969c08b2e047f1"
+  },
+  {
+   "file": "03.png",
+   "template": "feature_multi.html",
+   "sha256": "85219303afe83985"
+  },
+  {
+   "file": "04.png",
+   "template": "feature_photo.html",
+   "sha256": "22eccf223c103cd7"
+  },
+  {
+   "file": "05.png",
+   "template": "feature_multi.html",
+   "sha256": "86ee9537bd0e45af"
+  },
+  {
+   "file": "06.png",
+   "template": "feature_photo.html",
+   "sha256": "35528c157da77826"
+  },
+  {
+   "file": "07.png",
+   "template": "feature_multi.html",
+   "sha256": "bb9b782c6526b0f6"
+  },
+  {
+   "file": "08.png",
+   "template": "sticker.html",
+   "sha256": "7ce9f2781cd412a7"
+  }
+ ]
+}
